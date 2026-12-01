@@ -6,7 +6,6 @@
 export const site = {
   name: "Wasim Fayaz",
   role: "Brand designer",
-  company: "ELYNT Technologies",
   title: "Wasim Fayaz — Brand Design",
   description:
     "Brand identity, social media design and editable brand kits for small businesses, startups and agencies in the US and the Gulf.",
@@ -33,11 +32,27 @@ export const nav = {
 export const hero = {
   titleLines: ["Brand", "design"],
   about:
-    "I'm Wasim Fayaz, brand designer and founder of ELYNT Technologies. I build identities, social media and brand kits that look like one company everywhere.",
+    "I'm Wasim Fayaz, a brand designer. I build identities, social media and brand kits that look like one company everywhere.",
   availability: "Available for new projects",
   where: "Based in India. Working with clients in the US and the Gulf.",
-  packagesCount: 3,
-  packagesNote: "Packages: identity, social, brand kits",
+  featuredWork: [
+    {
+      name: "ZeroGrid",
+      meta: "HVAC · US",
+      href: "/work/zerogrid",
+      image: "/images/work/zerogrid/massave-01-hi-were-zerogrid.webp",
+      alt: "ZeroGrid Instagram carousel cover on deep green",
+    },
+    {
+      name: "Cinmach",
+      meta: "Identity · BH",
+      href: "/work/cinmach",
+      image: "/images/work/cinmach/03-twelve-services-three-jobs.webp",
+      alt: "Cinmach Productions Instagram launch graphic",
+    },
+  ],
+  scopeLabel: "Fixed-scope USD",
+  scopeValue: "Identity · Social · Brand kits",
   regions: ["US", "UAE", "KSA", "BH"],
 } as const;
 
@@ -235,7 +250,7 @@ export const work = {
     },
     {
       name: "ELYNT Technologies",
-      tag: "Own company · Identity system",
+      tag: "Identity system",
       summary:
         "Positioning, logo with four lockups and six colourways, five-colour palette, three typefaces and 38-page guidelines.",
     },
@@ -311,6 +326,6 @@ export const contact = {
 } as const;
 
 export const footer = {
-  left: "Founder, ELYNT Technologies",
+  left: "Brand Designer",
   right: "Based in India · Clients in the US, UAE, Saudi Arabia and Bahrain",
 } as const;
