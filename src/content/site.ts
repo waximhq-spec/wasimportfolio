@@ -37,7 +37,6 @@ export const hero = {
   packagesCount: 3,
   packagesNote: "Packages: identity, social, brand kits",
   regions: ["US", "UAE", "KSA", "BH"],
-  latestWork: { year: 2026, label: "ELYNT Technologies brand identity" },
 } as const;
 
 /**
@@ -81,18 +80,14 @@ export const marqueeWords = [
   "Logo design",
 ] as const;
 
-export type CaseTone = "dark" | "light" | "graphite";
-
 export type CaseStudy = {
   name: string;
   tag: string;
   summary: string;
-  tone: CaseTone;
-  /** Show the official ELYNT logo instead of a project image */
-  elyntLogo?: boolean;
-  /** Card image (16:10 works best). Files live in /public/images/work */
-  image?: WorkImage;
-  /** Full case study page at /work/[id], linked from the card */
+  /**
+   * Full case study page at /work/[id]. Cases with a showcase are shown as large clickable
+   * cards (in this order); the rest are listed under "More projects".
+   */
   showcase?: Showcase;
 };
 
@@ -130,6 +125,8 @@ const post = (src: string, alt: string): WorkImage => ({ src, alt, width: 864, h
 export const work = {
   label: "Selected work",
   heading: "Brands built to stay consistent.",
+  moreLabel: "More projects",
+  moreNote: "Case study coming soon",
   intro:
     "Brand guidelines, identity systems and social carousels, for clients in energy, HVAC, production and technology.",
   cases: [
@@ -137,13 +134,6 @@ export const work = {
       name: "ZeroGrid",
       tag: "HVAC · Massachusetts",
       summary: "Social media carousels and a colour palette for a heat pump and HVAC company.",
-      tone: "light",
-      image: {
-        src: "/images/work/zerogrid/brand-card.webp",
-        alt: "ZeroGrid logo in white and green on dark green",
-        width: 960,
-        height: 600,
-      },
       showcase: {
         id: "zerogrid",
         headline: "A calm, plain-spoken Instagram presence for a Massachusetts heat pump company.",
@@ -193,24 +183,9 @@ export const work = {
       },
     },
     {
-      name: "ELYNT Technologies",
-      tag: "Own company · Identity system",
-      summary:
-        "Positioning, logo with four lockups and six colourways, five-colour palette, three typefaces and 38-page guidelines.",
-      tone: "dark",
-      elyntLogo: true,
-    },
-    {
       name: "Cinmach Productions",
       tag: "Brand identity · Instagram",
       summary: "Identity, brand guidelines and a 50-post Instagram launch for a Bahrain production house.",
-      tone: "graphite",
-      image: {
-        src: "/images/work/cinmach/brand-card.webp",
-        alt: "Cinmach Productions horizontal logo on black",
-        width: 960,
-        height: 600,
-      },
       showcase: {
         id: "cinmach",
         headline: "An identity and Instagram launch for a production house in Bahrain.",
@@ -257,16 +232,20 @@ export const work = {
       },
     },
     {
+      name: "ELYNT Technologies",
+      tag: "Own company · Identity system",
+      summary:
+        "Positioning, logo with four lockups and six colourways, five-colour palette, three typefaces and 38-page guidelines.",
+    },
+    {
       name: "Spitzer Atomics",
       tag: "Brand guidelines · Logo pack",
       summary: "A 20-page brand guidelines PDF and a complete logo pack.",
-      tone: "light",
     },
     {
       name: "Solgrid",
       tag: "Solar · Roofing · HVAC",
       summary: "Carousel graphics and a reel cover.",
-      tone: "graphite",
     },
   ] satisfies CaseStudy[],
 };

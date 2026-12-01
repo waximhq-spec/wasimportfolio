@@ -27,7 +27,6 @@ Import the repo in Vercel (framework preset: Next.js) and deploy. No environment
 | Sections | `src/components/*` |
 | Case study pages (`/work/zerogrid`, `/work/cinmach`) | content in each case's `showcase` in `src/content/site.ts`, layout in `src/components/CaseStudyPage.tsx` |
 | Portrait | `public/images/portrait.jpg` |
-| Official ELYNT logo (do not edit) | `public/brand/elynt-horizontal.svg` |
 
 The default Tailwind colour palette is switched off, so only brand colours exist as utilities
 (`bg-obsidian`, `text-off-white`, `bg-lime`, `text-lime-ink`, `border-line`, ...).

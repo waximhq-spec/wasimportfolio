@@ -1,115 +1,83 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, type KeyboardEvent } from "react";
-import { work, type CaseStudy, type CaseTone } from "@/content/site";
-import { ElyntLogo } from "./ElyntLogo";
-import { ChevronLeft, ChevronRight } from "./icons";
+import type { CSSProperties } from "react";
+import { casePages } from "@/content/cases";
+import { work, type CaseStudy } from "@/content/site";
 
-const tones: Record<CaseTone, string> = {
-  dark: "border border-line bg-obsidian text-off-white",
-  light: "bg-paper text-obsidian",
-  graphite: "bg-graphite text-off-white",
-};
-
-function CaseCard({ item }: { item: CaseStudy }) {
-  return (
-    <article
-      className={`lift group relative flex aspect-[3/4] w-[clamp(240px,24vw,300px)] shrink-0 snap-start flex-col justify-between rounded-sm p-5 transition-[translate] duration-250 hover:-translate-y-1.5 ${tones[item.tone]}`}
-    >
-      <div>
-        <span className="mono opacity-75">{item.tag}</span>
-        {item.elyntLogo && <ElyntLogo className="mt-4" />}
-        {item.image && (
-          <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xs">
-            <Image src={item.image.src} alt={item.image.alt} fill sizes="300px" className="object-cover" />
-          </div>
-        )}
-      </div>
-      <div>
-        <h3 className="text-2xl leading-[1.1]">
-          {item.showcase ? (
-            <Link
-              href={`/work/${item.showcase.id}`}
-              className="no-underline after:absolute after:inset-0 after:rounded-sm after:content-['']"
-            >
-              {item.name}
-            </Link>
-          ) : (
-            item.name
-          )}
-        </h3>
-        <p className="mt-2 leading-[1.45] opacity-80">{item.summary}</p>
-        {item.showcase && (
-          <span className="mono mt-2 block opacity-75" aria-hidden="true">
-            View case study →
-          </span>
-        )}
-        {!item.elyntLogo && !item.image && <span className="mono mt-2 block opacity-70">Image coming</span>}
-      </div>
-    </article>
-  );
-}
+// Projects without their own page yet: listed as plain (non-clickable) rows
+const otherProjects = (work.cases as CaseStudy[]).filter((c) => !c.showcase);
 
 export function Work() {
-  const rowRef = useRef<HTMLDivElement>(null);
-
-  const step = (dir: 1 | -1) => {
-    const row = rowRef.current;
-    const card = row?.querySelector("article");
-    if (!row || !card) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    row.scrollBy({ left: dir * (card.getBoundingClientRect().width + 16), behavior: reduce ? "auto" : "smooth" });
-  };
-
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      step(e.key === "ArrowRight" ? 1 : -1);
-    }
-  };
-
-  const ctrl =
-    "grid size-11 cursor-pointer place-items-center rounded-sm border border-line bg-transparent text-off-white transition-colors hover:border-off-white";
-
   return (
-    <section id="work" aria-labelledby="h-work" className="py-[clamp(64px,8vw,120px)]">
-      <div className="wrap">
-        <div
-          data-reveal
-          className="grid grid-cols-1 gap-8 rounded-md border border-line p-5 sm:p-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
-        >
-          <div className="flex flex-col justify-between gap-6">
-            <div>
-              <span className="mono text-muted">{work.label}</span>
-              <h2 id="h-work" className="mt-4 text-[clamp(32px,3.4vw,48px)] leading-[1.02] tracking-[-0.02em]">
-                {work.heading}
-              </h2>
-            </div>
-            <p className="max-w-[36ch] text-muted">{work.intro}</p>
-            <div className="flex gap-2">
-              <button type="button" className={ctrl} aria-label="Previous project" onClick={() => step(-1)}>
-                <ChevronLeft className="size-4" />
-              </button>
-              <button type="button" className={ctrl} aria-label="Next project" onClick={() => step(1)}>
-                <ChevronRight className="size-4" />
-              </button>
-            </div>
+    <section id="work" aria-labelledby="h-work" className="on-light bg-white text-obsidian">
+      <div className="wrap py-[clamp(72px,9vw,128px)]">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <span className="mono text-ink-soft">{work.label}</span>
+            <h2 id="h-work" className="mt-4 max-w-[16ch] text-[clamp(36px,4.6vw,64px)] leading-[1.02] tracking-[-0.02em]">
+              {work.heading}
+            </h2>
           </div>
-          <div
-            ref={rowRef}
-            role="region"
-            tabIndex={0}
-            aria-label="Projects, scroll sideways"
-            onKeyDown={onKeyDown}
-            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pt-2 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {work.cases.map((item) => (
-              <CaseCard key={item.name} item={item} />
-            ))}
-          </div>
+          <p className="max-w-[40ch] text-ink-soft">{work.intro}</p>
         </div>
+
+        {/* Case studies: the whole card is one link */}
+        <ul className="m-0 mt-12 grid list-none gap-5 p-0 md:grid-cols-2 lg:mt-16 lg:gap-6">
+          {casePages.map((item, i) => (
+            <li key={item.showcase.id} data-reveal style={{ "--d": `${i * 0.08}s` } as CSSProperties}>
+              <Link
+                href={`/work/${item.showcase.id}`}
+                className="group flex h-full flex-col rounded-2xl bg-mist p-2 text-obsidian no-underline transition-shadow duration-250 hover:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.35)]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-paper">
+                  <Image
+                    src={item.showcase.hero.src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col px-4 pt-6 sm:px-6">
+                  <span className="mono text-ink-soft">{item.tag}</span>
+                  <h3 className="mt-2 text-[clamp(26px,2.6vw,34px)] leading-tight tracking-[-0.01em]">{item.name}</h3>
+                  <p className="mt-2 max-w-[44ch] text-ink-soft">{item.summary}</p>
+                </div>
+                <div className="mx-4 mt-6 flex items-center justify-between border-t border-paper-2 py-4 sm:mx-6">
+                  <span className="font-medium">View case study</span>
+                  <span
+                    aria-hidden="true"
+                    className="grid size-11 place-items-center rounded-full bg-obsidian text-off-white transition-transform duration-250 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Other projects: plain rows, clearly not links */}
+        {otherProjects.length > 0 && (
+          <div data-reveal className="mt-16 lg:mt-24">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-paper-2 pb-4">
+              <h3 className="text-xl">{work.moreLabel}</h3>
+              <span className="mono text-ink-soft">{work.moreNote}</span>
+            </div>
+            <ul className="m-0 list-none p-0">
+              {otherProjects.map((p) => (
+                <li
+                  key={p.name}
+                  className="grid gap-1 border-b border-paper-2 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline sm:gap-6"
+                >
+                  <span className="font-display text-xl font-medium">{p.name}</span>
+                  <span className="mono text-ink-soft">{p.tag}</span>
+                  <span className="text-ink-soft">{p.summary}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { hero, nav, site } from "@/content/site";
-import { ElyntLogo } from "./ElyntLogo";
 import { ArrowUpRight } from "./icons";
 import { IndiaDate } from "./IndiaDate";
 import { LeadForm } from "./LeadForm";
@@ -100,28 +99,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Side column (large screens only): latest work and quick facts */}
-        <div className="hidden lg:col-span-4 lg:col-start-9 lg:flex lg:max-w-[360px] lg:justify-self-end lg:flex-col lg:justify-center lg:gap-6">
-          <div data-reveal style={delay(".55s")}>
-            <div className="mb-2.5 flex items-center justify-between">
-              <b className="font-display text-lg leading-none font-semibold">Latest work</b>
-              <span className="rounded-xs bg-obsidian px-2.5 py-1 text-xs text-off-white">{hero.latestWork.year}</span>
-            </div>
-            <a
-              href="#work"
-              aria-label={`Latest work: ${hero.latestWork.label}`}
-              className="group relative block rounded-sm bg-obsidian p-5 no-underline"
-            >
-              <ElyntLogo decorative />
-              <span
-                aria-hidden="true"
-                className="absolute right-3.5 bottom-3.5 grid size-9 place-items-center rounded-xs bg-raised text-off-white transition-colors group-hover:bg-off-white group-hover:text-obsidian"
-              >
-                <ArrowUpRight className="size-3.5" />
-              </span>
-            </a>
-          </div>
-
+        {/* Side column (large screens only): quick facts */}
+        <div className="hidden lg:col-span-4 lg:col-start-9 lg:flex lg:w-full lg:max-w-[360px] lg:justify-self-end lg:flex-col lg:justify-center">
           <div data-reveal style={delay(".65s")} className="grid grid-cols-2 gap-2 rounded-sm bg-paper p-2">
             <div className="flex min-h-[132px] flex-col justify-between rounded-xs bg-obsidian p-3.5 text-off-white">
               <b className="font-display text-4xl leading-none font-medium">{hero.packagesCount}</b>
