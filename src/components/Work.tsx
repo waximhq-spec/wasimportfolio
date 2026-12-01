@@ -16,30 +16,41 @@ function CaseCard({ item }: { item: CaseStudy }) {
   const tone = tones[item.tone];
   return (
     <article
-      className={`lift group relative flex aspect-[3/4] w-[clamp(240px,24vw,300px)] shrink-0 snap-start flex-col justify-between rounded-sm p-5 transition-[translate] duration-250 hover:-translate-y-1.5 ${tone.card}`}
+      className={`lift group relative isolate flex aspect-[3/4] w-[clamp(240px,24vw,300px)] shrink-0 snap-start flex-col justify-between rounded-sm p-5 transition-[translate] duration-250 hover:-translate-y-1.5 ${tone.card}`}
     >
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-sm">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-sm">
         <span
           className={`absolute inset-y-0 -right-[30%] w-[60%] skew-brand transition-[translate] duration-500 group-hover:-translate-x-[12%] ${tone.cut}`}
         />
       </span>
-      <div className="relative">
+      <div>
         <span className="mono opacity-75">{item.tag}</span>
         {item.elyntLogo && <ElyntLogo className="mt-4" />}
         {item.image && (
-          <Image
-            src={item.image.src}
-            alt={item.image.alt}
-            width={item.image.width}
-            height={item.image.height}
-            sizes="300px"
-            className="mt-4 h-auto w-full rounded-xs"
-          />
+          <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xs">
+            <Image src={item.image.src} alt={item.image.alt} fill sizes="300px" className="object-cover" />
+          </div>
         )}
       </div>
-      <div className="relative">
-        <h3 className="text-2xl leading-[1.1]">{item.name}</h3>
+      <div>
+        <h3 className="text-2xl leading-[1.1]">
+          {item.showcase ? (
+            <a
+              href={`#${item.showcase.id}`}
+              className="no-underline after:absolute after:inset-0 after:rounded-sm after:content-['']"
+            >
+              {item.name}
+            </a>
+          ) : (
+            item.name
+          )}
+        </h3>
         <p className="mt-2 leading-[1.45] opacity-80">{item.summary}</p>
+        {item.showcase && (
+          <span className="mono mt-2 block opacity-75" aria-hidden="true">
+            View case study ↓
+          </span>
+        )}
         {!item.elyntLogo && !item.image && <span className="mono mt-2 block opacity-70">Image coming</span>}
       </div>
     </article>
