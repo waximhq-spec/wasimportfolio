@@ -162,6 +162,7 @@ export const work = {
             width: 864,
             height: 1080,
           },
+          post("/images/work/cinmach/01-growth-is-the-plot.webp", "Instagram post: Growth is the plot. Creative is the camera."),
           post("/images/work/cinmach/03-twelve-services-three-jobs.webp", "Instagram post: Twelve services. Three jobs. with a red race car"),
           post("/images/work/cinmach/04-four-steps-no-surprises.webp", "Instagram post: Four steps. No surprises. drawn as an edit timeline"),
           post("/images/work/cinmach/11-the-event-ends.webp", "Event coverage post: The event ends. The content shouldn't. over a red exhibition stand"),
