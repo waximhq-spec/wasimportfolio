@@ -16,6 +16,38 @@ export function FloatingQuote() {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const openModal = () => setOpen(true);
+
+    const checkHash = () => {
+      if (window.location.hash === "#quote") {
+        setOpen(true);
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    };
+
+    const onAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>("a[href='#quote'], a[href='/#quote']");
+      if (!anchor) return;
+      if (window.location.pathname === "/") {
+        e.preventDefault();
+        setOpen(true);
+      }
+    };
+
+    checkHash();
+    window.addEventListener("wf-open-quote", openModal);
+    window.addEventListener("hashchange", checkHash);
+    document.addEventListener("click", onAnchorClick);
+
+    return () => {
+      window.removeEventListener("wf-open-quote", openModal);
+      window.removeEventListener("hashchange", checkHash);
+      document.removeEventListener("click", onAnchorClick);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
 
     const prevOverflow = document.body.style.overflow;

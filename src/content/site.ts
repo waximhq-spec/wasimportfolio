@@ -29,22 +29,28 @@ export const nav = {
 } as const;
 
 export const hero = {
-  titleLines: ["Brand", "design"],
+  headlineLines: ["Building brands", "that look like", "they mean business."],
   about:
-    "I'm Wasim Fayaz, a brand designer. I build identities, social media and brand kits that look like one company everywhere.",
+    "I'm Wasim Fayaz, an independent brand designer helping businesses build distinctive identities, cohesive visual systems and content that makes them stand out.",
   availability: "Taking select brand projects",
   where: "Based in India. Working with clients in the US and the Gulf.",
+  primaryCta: "Explore selected work",
+  secondaryCta: "Get a quote",
   featuredWork: [
     {
       name: "ZeroGrid",
-      meta: "HVAC · US",
+      category: "Social · HVAC",
+      year: 2026,
+      location: "Massachusetts, US",
       href: "/work/zerogrid",
       image: "/images/work/zerogrid/massave-01-hi-were-zerogrid.webp",
       alt: "ZeroGrid Instagram carousel cover on deep green",
     },
     {
-      name: "Cinmach",
-      meta: "Identity · BH",
+      name: "Cinmach Productions",
+      category: "Identity · Launch",
+      year: 2026,
+      location: "Manama, Bahrain",
       href: "/work/cinmach",
       image: "/images/work/cinmach/03-twelve-services-three-jobs.webp",
       alt: "Cinmach Productions Instagram launch graphic",
