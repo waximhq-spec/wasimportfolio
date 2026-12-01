@@ -26,14 +26,14 @@ export function Contact() {
               <CopyEmail email={site.email} />
             </span>
           </div>
-          <a href={site.upwork} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-lime`}>
+          <a href={site.upwork} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-off-white`}>
             Upwork
             <small className="text-sm text-muted">
               Profile ↗<span className="sr-only"> (opens in a new tab)</span>
             </small>
           </a>
           {site.behance ? (
-            <a href={site.behance} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-lime`}>
+            <a href={site.behance} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-off-white`}>
               Behance
               <small className="text-sm text-muted">
                 Portfolio ↗<span className="sr-only"> (opens in a new tab)</span>

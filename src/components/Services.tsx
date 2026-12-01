@@ -23,7 +23,7 @@ export function Services() {
             >
               <div className="group grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-x-3 gap-y-2 py-7 transition-[padding] duration-250 hover:pl-3 sm:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-6">
                 <span className="mono text-muted">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-2xl transition-colors duration-250 group-hover:text-lime">{s.name}</h3>
+                <h3 className="text-2xl transition-colors duration-250 group-hover:text-white">{s.name}</h3>
                 <p className="col-start-2 text-muted sm:col-start-auto">{s.summary}</p>
               </div>
             </li>

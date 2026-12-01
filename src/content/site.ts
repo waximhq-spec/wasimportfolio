@@ -92,20 +92,36 @@ export type CaseStudy = {
   elyntLogo?: boolean;
   /** Card image (16:10 works best). Files live in /public/images/work */
   image?: WorkImage;
-  /** Full case study shown below the work row, linked from the card */
+  /** Full case study page at /work/[id], linked from the card */
   showcase?: Showcase;
 };
 
 export type WorkImage = { src: string; alt: string; width: number; height: number };
 
+/** One block of images on a case study page */
+export type GallerySection =
+  | { kind: "trio"; caption?: string; images: [WorkImage, WorkImage, WorkImage] }
+  | { kind: "pair"; caption?: string; images: [WorkImage, WorkImage] };
+
 export type Showcase = {
-  /** Section id, used as the #anchor */
+  /** URL slug: the page lives at /work/[id] */
   id: string;
-  intro: string;
+  /** One-line summary shown under the title */
+  headline: string;
+  services: string[];
+  year: number;
+  location: string;
+  challenge: string;
+  approach: string;
+  result: string;
+  /** Wide 16:9 image at the top of the page */
+  hero: WorkImage;
+  sections: GallerySection[];
   deliverables: string[];
-  /** 4:5 images, shown in a grid. Keep to multiples of 4 so rows fill. */
-  gallery: WorkImage[];
 };
+
+/** Wide case study heroes are exported at 2400x1350 WebP (16:9). */
+const wide = (src: string, alt: string): WorkImage => ({ src, alt, width: 2400, height: 1350 });
 
 /** Social posts are exported at 864x1080 WebP (4:5). */
 const post = (src: string, alt: string): WorkImage => ({ src, alt, width: 864, height: 1080 });
@@ -130,24 +146,50 @@ export const work = {
       },
       showcase: {
         id: "zerogrid",
-        intro:
-          "ZeroGrid installs heat pumps and HVAC across Massachusetts. I designed their Instagram carousels in the brand's deep green and cream: a Mass Save introduction series and a logo story that explains the Z, the sphere and the bolt in plain language.",
-        deliverables: ["Instagram carousels", "Colour palette", "Logo story series"],
-        gallery: [
+        headline: "A calm, plain-spoken Instagram presence for a Massachusetts heat pump company.",
+        services: ["Social media design", "Colour palette"],
+        year: 2026,
+        location: "Massachusetts, USA",
+        challenge:
+          "ZeroGrid installs heat pumps and HVAC systems across Massachusetts. Homeowners looking into Mass Save rebates meet a lot of jargon, and most HVAC feeds look alike. ZeroGrid needed a social presence that felt local, calm and easy to trust, built on their deep green and cream palette.",
+        approach:
+          "I built a carousel system on one fixed grid: a single headline per slide, a small monospace label for context and the brand green used sparingly. A Mass Save series introduces the team and what they install. A second series tells the story behind the logo: the Z, the sphere and the bolt.",
+        result:
+          "A consistent style for every future post: the same grid, the same type and the same tone of voice. Each slide says one thing in plain language, the way ZeroGrid talks to its customers.",
+        hero: wide("/images/work/zerogrid/hero.webp", "ZeroGrid logo in white and green on the brand's deep green"),
+        sections: [
           {
-            src: "/images/work/zerogrid/brand-tile.webp",
-            alt: "ZeroGrid logo: a lime circle cut into a Z, above the wordmark, on dark green",
-            width: 864,
-            height: 1080,
+            kind: "trio",
+            caption: "Mass Save series: introducing the team",
+            images: [
+              post("/images/work/zerogrid/massave-01-hi-were-zerogrid.webp", "Carousel slide: Hi, we're ZeroGrid. Heat pumps and HVAC for Massachusetts homes and businesses."),
+              post("/images/work/zerogrid/massave-02-hvac-team.webp", "Carousel slide: A Massachusetts HVAC team, listing heat pumps, ductless, commercial HVAC and clean air"),
+              post("/images/work/zerogrid/massave-03-do-it-once.webp", "Carousel slide: Do it once. Do it right. Explain it plainly."),
+            ],
           },
-          post("/images/work/zerogrid/massave-01-hi-were-zerogrid.webp", "Carousel slide: Hi, we're ZeroGrid. Heat pumps and HVAC for Massachusetts homes and businesses."),
-          post("/images/work/zerogrid/massave-02-hvac-team.webp", "Carousel slide: A Massachusetts HVAC team, listing heat pumps, ductless, commercial HVAC and clean air"),
-          post("/images/work/zerogrid/massave-03-do-it-once.webp", "Carousel slide: Do it once. Do it right. Explain it plainly."),
-          post("/images/work/zerogrid/massave-04-right-system.webp", "Carousel slide: The right system. Not the biggest one."),
-          post("/images/work/zerogrid/massave-07-follow.webp", "Carousel slide: Follow for the smarter way to home."),
-          post("/images/work/zerogrid/logo-story-01-z-in-our-logo.webp", "Logo story slide: There's a Z in our logo. Can you see it?"),
-          post("/images/work/zerogrid/logo-story-04-gap-spells-z.webp", "Logo story slide: The gap the bolt leaves spells Z."),
+          {
+            kind: "pair",
+            images: [
+              {
+                src: "/images/work/zerogrid/brand-tile.webp",
+                alt: "ZeroGrid logo: a lime circle cut into a Z, above the wordmark, on dark green",
+                width: 864,
+                height: 1080,
+              },
+              post("/images/work/zerogrid/massave-04-right-system.webp", "Carousel slide: The right system. Not the biggest one."),
+            ],
+          },
+          {
+            kind: "trio",
+            caption: "Logo story series and a closing slide",
+            images: [
+              post("/images/work/zerogrid/logo-story-01-z-in-our-logo.webp", "Logo story slide: There's a Z in our logo. Can you see it?"),
+              post("/images/work/zerogrid/logo-story-04-gap-spells-z.webp", "Logo story slide: The gap the bolt leaves spells Z."),
+              post("/images/work/zerogrid/massave-07-follow.webp", "Carousel slide: Follow for the smarter way to home."),
+            ],
+          },
         ],
+        deliverables: ["Instagram carousels", "Colour palette", "Logo story series"],
       },
     },
     {
@@ -171,20 +213,47 @@ export const work = {
       },
       showcase: {
         id: "cinmach",
-        intro:
-          "A production house in Manama needed to look as considered as the work it shoots. I built the identity around a film-reel CP mark with one red accent, wrote the guidelines and colour palette, then planned and designed a 50-post Instagram launch on the same grid and type system.",
-        deliverables: ["Logo and lockups", "Brand guidelines", "Colour palette", "50-post Instagram launch"],
-        gallery: [
+        headline: "An identity and Instagram launch for a production house in Bahrain.",
+        services: ["Brand identity", "Brand guidelines", "Social media design"],
+        year: 2026,
+        location: "Manama, Bahrain",
+        challenge:
+          "Cinmach Productions is a new production house in Manama. They needed a brand as considered as the work they shoot, and an Instagram presence to launch it, so that every post felt like it came from one studio.",
+        approach:
+          "I designed a film-reel CP mark with a single red accent, then wrote the brand guidelines and colour palette around it. The same grid and type system carry into a 50-post Instagram launch plan, from introductions to process explainers and event coverage.",
+        result:
+          "One identity that holds up from a favicon to a billboard, and a launch feed where every post is recognisably Cinmach.",
+        hero: wide("/images/work/cinmach/hero.webp", "Cinmach Productions horizontal logo on black"),
+        sections: [
           {
-            src: "/images/work/cinmach/brand-tile.webp",
-            alt: "Cinmach Productions logo: a film-reel CP mark with a red tail, above the wordmark",
-            width: 864,
-            height: 1080,
+            kind: "pair",
+            caption: "The mark on dark and light",
+            images: [
+              {
+                src: "/images/work/cinmach/brand-tile.webp",
+                alt: "Cinmach Productions logo in white on black: a film-reel CP mark with a red tail",
+                width: 864,
+                height: 1080,
+              },
+              {
+                src: "/images/work/cinmach/brand-tile-light.webp",
+                alt: "Cinmach Productions logo in black on white",
+                width: 864,
+                height: 1080,
+              },
+            ],
           },
-          post("/images/work/cinmach/03-twelve-services-three-jobs.webp", "Instagram post: Twelve services. Three jobs. with a red race car"),
-          post("/images/work/cinmach/04-four-steps-no-surprises.webp", "Instagram post: Four steps. No surprises. drawn as an edit timeline"),
-          post("/images/work/cinmach/11-the-event-ends.webp", "Event coverage post: The event ends. The content shouldn't. over a red exhibition stand"),
+          {
+            kind: "trio",
+            caption: "Instagram launch: services, process and event coverage",
+            images: [
+              post("/images/work/cinmach/03-twelve-services-three-jobs.webp", "Instagram post: Twelve services. Three jobs. with a red race car"),
+              post("/images/work/cinmach/04-four-steps-no-surprises.webp", "Instagram post: Four steps. No surprises. drawn as an edit timeline"),
+              post("/images/work/cinmach/11-the-event-ends.webp", "Event coverage post: The event ends. The content shouldn't. over a red exhibition stand"),
+            ],
+          },
         ],
+        deliverables: ["Logo and lockups", "Brand guidelines", "Colour palette", "50-post Instagram launch"],
       },
     },
     {

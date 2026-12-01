@@ -1,28 +1,23 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, type KeyboardEvent } from "react";
 import { work, type CaseStudy, type CaseTone } from "@/content/site";
 import { ElyntLogo } from "./ElyntLogo";
 import { ChevronLeft, ChevronRight } from "./icons";
 
-const tones: Record<CaseTone, { card: string; cut: string }> = {
-  dark: { card: "border border-line bg-obsidian text-off-white", cut: "bg-off-white/5" },
-  light: { card: "bg-paper text-obsidian", cut: "bg-obsidian/5" },
-  graphite: { card: "bg-graphite text-off-white", cut: "bg-off-white/5" },
+const tones: Record<CaseTone, string> = {
+  dark: "border border-line bg-obsidian text-off-white",
+  light: "bg-paper text-obsidian",
+  graphite: "bg-graphite text-off-white",
 };
 
 function CaseCard({ item }: { item: CaseStudy }) {
-  const tone = tones[item.tone];
   return (
     <article
-      className={`lift group relative isolate flex aspect-[3/4] w-[clamp(240px,24vw,300px)] shrink-0 snap-start flex-col justify-between rounded-sm p-5 transition-[translate] duration-250 hover:-translate-y-1.5 ${tone.card}`}
+      className={`lift group relative flex aspect-[3/4] w-[clamp(240px,24vw,300px)] shrink-0 snap-start flex-col justify-between rounded-sm p-5 transition-[translate] duration-250 hover:-translate-y-1.5 ${tones[item.tone]}`}
     >
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-sm">
-        <span
-          className={`absolute inset-y-0 -right-[30%] w-[60%] skew-brand transition-[translate] duration-500 group-hover:-translate-x-[12%] ${tone.cut}`}
-        />
-      </span>
       <div>
         <span className="mono opacity-75">{item.tag}</span>
         {item.elyntLogo && <ElyntLogo className="mt-4" />}
@@ -35,12 +30,12 @@ function CaseCard({ item }: { item: CaseStudy }) {
       <div>
         <h3 className="text-2xl leading-[1.1]">
           {item.showcase ? (
-            <a
-              href={`#${item.showcase.id}`}
+            <Link
+              href={`/work/${item.showcase.id}`}
               className="no-underline after:absolute after:inset-0 after:rounded-sm after:content-['']"
             >
               {item.name}
-            </a>
+            </Link>
           ) : (
             item.name
           )}
@@ -48,7 +43,7 @@ function CaseCard({ item }: { item: CaseStudy }) {
         <p className="mt-2 leading-[1.45] opacity-80">{item.summary}</p>
         {item.showcase && (
           <span className="mono mt-2 block opacity-75" aria-hidden="true">
-            View case study ↓
+            View case study →
           </span>
         )}
         {!item.elyntLogo && !item.image && <span className="mono mt-2 block opacity-70">Image coming</span>}

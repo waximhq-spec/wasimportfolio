@@ -1,10 +1,8 @@
 @import "tailwindcss";
 
 /*
-  ELYNT Technologies Brand Guidelines v1.1
-  Colour: Obsidian ~60%, Off White ~20%, Graphite ~10%, Muted Grey ~5%, Electric Lime <=5% (accents only).
-  Never lime text on Off White (use Lime Ink). Lime never means "success".
-  The default Tailwind palette is removed so only brand colours can be used.
+  Monochrome system: black, white and neutral greys only (no accent colour).
+  The default Tailwind palette is removed so only these colours can be used.
 */
 @theme {
   --color-*: initial;
@@ -12,27 +10,28 @@
   --color-off-white: #f4f5f0;
   --color-graphite: #2b2e2b;
   --color-muted: #92978d;
-  --color-lime: #b6ff00;
-  /* Extended tones */
-  --color-lime-ink: #577a00;
   --color-raised: #383c38;
   --color-line: #3f443e;
-  /* Light-surface tints used by the approved design (cover and process sections) */
+  /* Light surfaces */
   --color-paper: #e9eae4;
   --color-paper-2: #dcddd6;
   --color-white: #ffffff;
+  --color-mist: #f5f5f7; /* soft grey panels on white pages */
   --color-ink-soft: #4f534c; /* secondary text on light surfaces, 7.4:1 on Off White */
   --color-ink-mid: #6b6f67; /* large display text only */
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Square corners: 2-6px max */
   --radius-*: initial;
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
+  /* Larger, softer corners for case study panels */
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
 
-  /* Motion: 150-250ms UI, 400-600ms brand transitions */
+  /* Motion: 150-250ms for UI, 400-600ms for larger transitions */
   --ease-brand: cubic-bezier(0.2, 0, 0, 1);
   --default-transition-timing-function: var(--ease-brand);
   --default-transition-duration: 200ms;
@@ -85,11 +84,6 @@
   letter-spacing: 0.04em;
 }
 
-/* Brand diagonal: 46.6deg angle, cuts use skewX(-43.4deg) */
-@utility skew-brand {
-  transform: skewX(-43.4deg);
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -111,14 +105,17 @@
     font-weight: 500;
     text-wrap: balance;
   }
+  /* Focus ring: white on dark surfaces, black on light ones */
   :focus-visible {
-    outline: 2px solid var(--color-lime);
+    outline: 2px solid var(--color-off-white);
     outline-offset: 3px;
     border-radius: 2px;
   }
-  /* Lime is never used on light surfaces; Lime Ink takes its place */
   .on-light :focus-visible {
-    outline-color: var(--color-lime-ink);
+    outline-color: var(--color-obsidian);
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-off-white);
   }
 }
 
@@ -155,12 +152,12 @@
   .btn-dark:hover {
     background: var(--color-graphite);
   }
-  .btn-lime {
-    background: var(--color-lime);
+  .btn-light {
+    background: var(--color-off-white);
     color: var(--color-obsidian);
   }
-  .btn-lime:hover {
-    background: var(--color-off-white);
+  .btn-light:hover {
+    background: var(--color-white);
   }
 }
 
@@ -200,8 +197,7 @@
   translate: 0 0;
 }
 
-/* Portrait: the circle opens from its centre, then the signature move:
-   two bands slide in from opposite directions */
+/* Portrait: the circle opens from its centre */
 .js .portrait {
   clip-path: circle(0% at 50% 50%);
   transition: clip-path 600ms var(--ease-brand) 150ms;
@@ -216,26 +212,6 @@
 .js.ready .portrait img {
   scale: 1;
 }
-.js [data-portrait] .band-a {
-  opacity: 0;
-  translate: -140% 0;
-  transition:
-    translate 500ms var(--ease-brand) 600ms,
-    opacity 200ms var(--ease-brand) 600ms;
-}
-.js [data-portrait] .band-b {
-  opacity: 0;
-  translate: 160% 0;
-  transition:
-    translate 500ms var(--ease-brand) 700ms,
-    opacity 200ms var(--ease-brand) 700ms;
-}
-.js.ready [data-portrait] .band-a,
-.js.ready [data-portrait] .band-b {
-  opacity: 1;
-  translate: 0 0;
-}
-
 /* Statement: words light up as the heading scrolls through */
 .statement .w {
   transition: color 250ms var(--ease-brand);
@@ -274,9 +250,7 @@
   .js [data-reveal],
   .js .hero-line > span,
   .js .portrait,
-  .js .portrait img,
-  .js [data-portrait] .band-a,
-  .js [data-portrait] .band-b {
+  .js .portrait img {
     opacity: 1;
     translate: none !important;
     clip-path: none !important;

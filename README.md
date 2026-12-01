@@ -1,7 +1,7 @@
 # Wasim Fayaz — portfolio
 
 Next.js (App Router) + TypeScript + Tailwind CSS v4. Fully static: `next build` exports plain HTML/CSS/JS to `out/`.
-Follows ELYNT Technologies Brand Guidelines v1.1.
+Monochrome black and white design. Case studies have their own pages at `/work/[slug]`.
 
 ## Commands
 
@@ -25,6 +25,7 @@ Import the repo in Vercel (framework preset: Next.js) and deploy. No environment
 | Fonts (Space Grotesk, Inter, IBM Plex Mono) | `src/app/layout.tsx` via `next/font/google` |
 | Motion (hero entrance, scroll reveal, statement words, parallax) | `src/components/PageMotion.tsx` + bottom of `globals.css` |
 | Sections | `src/components/*` |
+| Case study pages (`/work/zerogrid`, `/work/cinmach`) | content in each case's `showcase` in `src/content/site.ts`, layout in `src/components/CaseStudyPage.tsx` |
 | Portrait | `public/images/portrait.jpg` |
 | Official ELYNT logo (do not edit) | `public/brand/elynt-horizontal.svg` |
 

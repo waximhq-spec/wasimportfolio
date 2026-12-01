@@ -76,7 +76,7 @@ export function LeadForm({ className }: { className?: string }) {
           inputMode="email"
           spellCheck={false}
           placeholder={leadForm.emailPlaceholder}
-          className="min-h-12 min-w-0 flex-1 rounded-xs border border-ink-soft bg-off-white px-3.5 text-base text-obsidian placeholder:text-ink-soft focus:border-obsidian focus:outline-2 focus:outline-offset-2 focus:outline-lime-ink"
+          className="min-h-12 min-w-0 flex-1 rounded-xs border border-ink-soft bg-off-white px-3.5 text-base text-obsidian placeholder:text-ink-soft focus:border-obsidian focus:outline-2 focus:outline-offset-2 focus:outline-obsidian"
         />
         <button
           type="submit"
@@ -103,7 +103,7 @@ export function LeadForm({ className }: { className?: string }) {
           {leadForm.needs.map((need) => (
             <label key={need} className="relative shrink-0 cursor-pointer whitespace-nowrap">
               <input type="radio" name="need" value={need} className="peer sr-only" />
-              <span className="flex min-h-11 items-center rounded-xs border border-ink-soft/70 px-2.5 text-sm text-obsidian transition-colors hover:border-obsidian peer-checked:border-obsidian peer-checked:bg-obsidian peer-checked:text-off-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime-ink">
+              <span className="flex min-h-11 items-center rounded-xs border border-ink-soft/70 px-2.5 text-sm text-obsidian transition-colors hover:border-obsidian peer-checked:border-obsidian peer-checked:bg-obsidian peer-checked:text-off-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-obsidian">
                 {need}
               </span>
             </label>

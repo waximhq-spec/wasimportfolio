@@ -24,7 +24,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="min-h-11 cursor-pointer rounded-xs border-0 bg-lime px-3.5 text-sm font-medium text-obsidian transition-colors hover:bg-off-white"
+        className="min-h-11 cursor-pointer rounded-xs border-0 bg-off-white px-3.5 text-sm font-medium text-obsidian transition-colors hover:bg-white"
       >
         {label}
         {label === "Copy" && <span className="sr-only"> email address</span>}

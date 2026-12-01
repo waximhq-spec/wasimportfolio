@@ -56,9 +56,6 @@ export function Hero() {
                   className="size-full object-cover object-[50%_28%]"
                 />
               </div>
-              {/* Signature move: two bands slide in from opposite sides */}
-              <div aria-hidden="true" className="band-a absolute -bottom-1 -left-3 h-2.5 w-[55%] bg-lime skew-brand sm:h-3" />
-              <div aria-hidden="true" className="band-b absolute -right-3 -bottom-1 h-2.5 w-[30%] bg-obsidian skew-brand sm:h-3" />
               <figcaption className="sr-only">
                 {site.name}, {site.role}
               </figcaption>
@@ -118,7 +115,7 @@ export function Hero() {
               <ElyntLogo decorative />
               <span
                 aria-hidden="true"
-                className="absolute right-3.5 bottom-3.5 grid size-9 place-items-center rounded-xs bg-raised text-off-white transition-colors group-hover:bg-lime group-hover:text-obsidian"
+                className="absolute right-3.5 bottom-3.5 grid size-9 place-items-center rounded-xs bg-raised text-off-white transition-colors group-hover:bg-off-white group-hover:text-obsidian"
               >
                 <ArrowUpRight className="size-3.5" />
               </span>

@@ -1,4 +1,3 @@
-import { CaseStudies } from "@/components/CaseStudies";
 import { Contact, Footer } from "@/components/Contact";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
@@ -18,7 +17,6 @@ export default function Home() {
         <Statement />
         <Marquee words={marqueeWords} />
         <Work />
-        <CaseStudies />
         <Services />
         <Process />
         <Contact />
