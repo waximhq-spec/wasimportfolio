@@ -15,8 +15,7 @@ export const site = {
   timeZone: "Asia/Kolkata",
   location: "India",
 
-  // TODO: replace with your real email address.
-  email: "your@email.com",
+  email: "contact@wasimpakhtoon.com",
   upwork: "https://www.upwork.com/freelancers/~018ec59ae676bb269f",
   // TODO: add your Behance profile URL. While null, the row shows "Add link".
   behance: null as string | null,
@@ -39,6 +38,25 @@ export const hero = {
   packagesNote: "Packages: identity, social, brand kits",
   regions: ["US", "UAE", "KSA", "BH"],
   latestWork: { year: 2026, label: "ELYNT Technologies brand identity" },
+} as const;
+
+/**
+ * Hero lead form. Submissions are emailed to `site.email` through FormSubmit (formsubmit.co),
+ * which works on a static site with no server or API key.
+ * The first submission sends an activation email to that address: click the link once to start receiving leads.
+ */
+export const leadForm = {
+  endpoint: `https://formsubmit.co/ajax/${site.email}`,
+  subject: "New project enquiry from your portfolio",
+  label: "Get a fixed-price quote",
+  emailLabel: "Work email",
+  emailPlaceholder: "you@company.com",
+  needLabel: "What do you need?",
+  needs: ["Brand identity", "Social media design", "Editable brand kit", "Not sure yet"],
+  submit: "Get my quote",
+  note: "Email only. No phone calls, no spam. Quote in USD.",
+  success: "Thanks. I'll email you a package, a price and a timeline.",
+  error: "That didn't send. Please email me directly at",
 } as const;
 
 export const strip = {

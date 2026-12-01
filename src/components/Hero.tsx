@@ -4,6 +4,7 @@ import { hero, nav, site } from "@/content/site";
 import { ElyntLogo } from "./ElyntLogo";
 import { ArrowUpRight } from "./icons";
 import { IndiaDate } from "./IndiaDate";
+import { LeadForm } from "./LeadForm";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 
@@ -58,14 +59,9 @@ export function Hero() {
             <p className="text-ink-soft">{hero.about}</p>
           </div>
 
-          <a
-            className="btn btn-dark order-4 self-start sm:order-none sm:mt-7"
-            data-reveal
-            style={delay(".45s")}
-            href="#contact"
-          >
-            Start a project <ArrowUpRight />
-          </a>
+          <div data-reveal style={delay(".45s")} id="quote" className="order-4 scroll-mt-6 sm:order-none sm:mt-7">
+            <LeadForm />
+          </div>
 
           <div
             data-reveal

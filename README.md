@@ -31,9 +31,15 @@ Import the repo in Vercel (framework preset: Next.js) and deploy. No environment
 The default Tailwind colour palette is switched off, so only brand colours exist as utilities
 (`bg-obsidian`, `text-off-white`, `bg-lime`, `text-lime-ink`, `border-line`, ...).
 
+## Lead form
+
+The hero form sends each enquiry (work email + optional service) to `site.email` via [FormSubmit](https://formsubmit.co).
+No server or API key is needed. The first submission triggers an activation email to that address:
+click the link in it once, and every later submission arrives as an email you can reply to directly.
+Copy and the endpoint live in `leadForm` in `src/content/site.ts`.
+
 ## Still to fill in (`src/content/site.ts`)
 
-- `email`: replace `your@email.com` (the "Add email" note disappears once it changes)
 - `behance`: set your profile URL (the row becomes a link)
 - Project images: put files in `public/images/work/` and add `image: { src, alt, width, height }` to a case.
   Confirm you're allowed to show each client's work publicly first.

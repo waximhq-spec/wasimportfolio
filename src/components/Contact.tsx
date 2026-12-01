@@ -2,9 +2,6 @@ import type { CSSProperties } from "react";
 import { contact, footer, site } from "@/content/site";
 import { CopyEmail } from "./CopyEmail";
 
-// Placeholder until the real address is set in src/content/site.ts
-const emailIsPlaceholder = site.email === "your@email.com";
-
 const row =
   "flex min-h-16 items-center justify-between gap-3 border-b border-line text-[17px] no-underline transition-colors";
 
@@ -26,7 +23,6 @@ export function Contact() {
               {site.email}
             </a>
             <span className="flex shrink-0 items-center gap-3">
-              {emailIsPlaceholder && <small className="text-sm text-muted">Add email</small>}
               <CopyEmail email={site.email} />
             </span>
           </div>
