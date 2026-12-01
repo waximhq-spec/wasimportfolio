@@ -99,53 +99,6 @@ export const work = {
     "Brand guidelines, identity direction, social carousels and print, for clients in energy, HVAC, production and technology.",
   cases: [
     {
-      name: "ELYNT Technologies",
-      tag: "Own company · Identity system",
-      summary:
-        "Positioning, logo with four lockups and six colourways, five-colour palette, three typefaces and 38-page guidelines.",
-      tone: "dark",
-      elyntLogo: true,
-    },
-    {
-      name: "Cinmach Productions",
-      tag: "Brand identity · Instagram",
-      summary: "Identity, brand guidelines and a 50-post Instagram launch for a Bahrain production house.",
-      tone: "graphite",
-      image: {
-        src: "/images/work/cinmach/brand-card.webp",
-        alt: "Cinmach Productions horizontal logo on black",
-        width: 960,
-        height: 600,
-      },
-      showcase: {
-        id: "cinmach",
-        intro:
-          "A production house in Manama needed to look as considered as the work it shoots. I built the identity around a film-reel CP mark with one red accent, wrote the guidelines and colour palette, then planned and designed a 50-post Instagram launch on the same grid and type system.",
-        deliverables: ["Logo and lockups", "Brand guidelines", "Colour palette", "50-post Instagram launch"],
-        gallery: [
-          {
-            src: "/images/work/cinmach/brand-tile.webp",
-            alt: "Cinmach Productions logo: a film-reel CP mark with a red tail, above the wordmark",
-            width: 864,
-            height: 1080,
-          },
-          post("/images/work/cinmach/01-growth-is-the-plot.webp", "Instagram post: Growth is the plot. Creative is the camera."),
-          post("/images/work/cinmach/02-hello-bahrain.webp", "Instagram post on red: Hello, Bahrain. This is Cinmach."),
-          post("/images/work/cinmach/07-ez-burgers.webp", "Food case study post: a burger with the headline Built for the craving"),
-          post("/images/work/cinmach/06-pretty-photos-empty-tables.webp", "Instagram post: Pretty photos. Empty tables. over a plated dish"),
-          post("/images/work/cinmach/21-food-shoot.webp", "Instagram post: You get 1 second to make them hungry"),
-          post("/images/work/cinmach/24-rafeeq-tea-brand.webp", "Brand concept post: We built a tea brand you can read from the car"),
-          post("/images/work/cinmach/25-no-plan-no-shoot.webp", "Instagram post: No plan, no shoot. with iced coffee and a croissant"),
-        ],
-      },
-    },
-    {
-      name: "Spitzer Atomics",
-      tag: "Brand guidelines · Logo pack",
-      summary: "A 20-page brand guidelines PDF and a complete logo pack.",
-      tone: "light",
-    },
-    {
       name: "ZeroGrid",
       tag: "HVAC · Massachusetts",
       summary: "Social media carousels and a colour palette for a heat pump and HVAC company.",
@@ -177,6 +130,52 @@ export const work = {
           post("/images/work/zerogrid/logo-story-04-gap-spells-z.webp", "Logo story slide: The gap the bolt leaves spells Z."),
         ],
       },
+    },
+    {
+      name: "ELYNT Technologies",
+      tag: "Own company · Identity system",
+      summary:
+        "Positioning, logo with four lockups and six colourways, five-colour palette, three typefaces and 38-page guidelines.",
+      tone: "dark",
+      elyntLogo: true,
+    },
+    {
+      name: "Cinmach Productions",
+      tag: "Brand identity · Instagram",
+      summary: "Identity, brand guidelines and a 50-post Instagram launch for a Bahrain production house.",
+      tone: "graphite",
+      image: {
+        src: "/images/work/cinmach/brand-card.webp",
+        alt: "Cinmach Productions horizontal logo on black",
+        width: 960,
+        height: 600,
+      },
+      showcase: {
+        id: "cinmach",
+        intro:
+          "A production house in Manama needed to look as considered as the work it shoots. I built the identity around a film-reel CP mark with one red accent, wrote the guidelines and colour palette, then planned and designed a 50-post Instagram launch on the same grid and type system.",
+        deliverables: ["Logo and lockups", "Brand guidelines", "Colour palette", "50-post Instagram launch"],
+        gallery: [
+          {
+            src: "/images/work/cinmach/brand-tile.webp",
+            alt: "Cinmach Productions logo: a film-reel CP mark with a red tail, above the wordmark",
+            width: 864,
+            height: 1080,
+          },
+          post("/images/work/cinmach/03-twelve-services-three-jobs.webp", "Instagram post: Twelve services. Three jobs. with a red race car"),
+          post("/images/work/cinmach/04-four-steps-no-surprises.webp", "Instagram post: Four steps. No surprises. drawn as an edit timeline"),
+          post("/images/work/cinmach/11-the-event-ends.webp", "Event coverage post: The event ends. The content shouldn't. over a red exhibition stand"),
+          post("/images/work/cinmach/07-ez-burgers.webp", "Food case study post: a burger with the headline Built for the craving"),
+          post("/images/work/cinmach/24-rafeeq-tea-brand.webp", "Brand concept post: We built a tea brand you can read from the car"),
+          post("/images/work/cinmach/25-no-plan-no-shoot.webp", "Instagram post: No plan, no shoot. with iced coffee and a croissant"),
+        ],
+      },
+    },
+    {
+      name: "Spitzer Atomics",
+      tag: "Brand guidelines · Logo pack",
+      summary: "A 20-page brand guidelines PDF and a complete logo pack.",
+      tone: "light",
     },
     {
       name: "Solgrid",
