@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
+import { CookieBanner } from "@/components/CookieBanner";
+import { FloatingQuote } from "@/components/FloatingQuote";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -56,7 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <FloatingQuote />
+        <CookieBanner />
+      </body>
     </html>
   );
 }

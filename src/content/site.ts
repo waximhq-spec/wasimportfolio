@@ -15,8 +15,7 @@ export const site = {
 
   email: "contact@wasimpakhtoon.com",
   upwork: "https://www.upwork.com/freelancers/~018ec59ae676bb269f",
-  // TODO: add your Behance profile URL. While null, the row shows "Add link".
-  behance: null as string | null,
+  behance: "https://www.behance.net/wasimpakhtoon",
 } as const;
 
 /** Floating pill nav, used on every page. `hide` drops a link on narrow screens to keep the pill on one line. */
@@ -33,7 +32,7 @@ export const hero = {
   titleLines: ["Brand", "design"],
   about:
     "I'm Wasim Fayaz, a brand designer. I build identities, social media and brand kits that look like one company everywhere.",
-  availability: "Available for new projects",
+  availability: "Taking select brand projects",
   where: "Based in India. Working with clients in the US and the Gulf.",
   featuredWork: [
     {
@@ -79,6 +78,22 @@ export const leadForm = {
 export const strip = {
   left: "Brand · Social · Kits",
   right: "Fixed price · USD",
+} as const;
+
+export type ToolId = "figma" | "illustrator" | "photoshop" | "indesign" | "canva" | "after-effects";
+
+export const tools = {
+  label: "Tools & workflow",
+  heading: "Built with industry-standard tools.",
+  note: "Vector · Print · Digital · Motion",
+  items: [
+    { id: "illustrator", name: "Illustrator", role: "Vector logos & marks" },
+    { id: "figma", name: "Figma", role: "Brand systems & kits" },
+    { id: "photoshop", name: "Photoshop", role: "Mockups & retouching" },
+    { id: "indesign", name: "InDesign", role: "Guidelines & print PDFs" },
+    { id: "canva", name: "Canva", role: "Editable client templates" },
+    { id: "after-effects", name: "After Effects", role: "Motion & reel covers" },
+  ] satisfies { id: ToolId; name: string; role: string }[],
 } as const;
 
 export const statement = {
@@ -328,4 +343,16 @@ export const contact = {
 export const footer = {
   left: "Brand Designer",
   right: "Based in India · Clients in the US, UAE, Saudi Arabia and Bahrain",
+} as const;
+
+export const floatingQuote = {
+  trigger: "Get a quote",
+  title: "Request a project quote",
+} as const;
+
+export const cookieConsent = {
+  label: "Cookies & privacy",
+  body: "This site uses essential cookies and collects the email you share in the quote form only to send your project estimate.",
+  accept: "Accept",
+  decline: "Decline",
 } as const;

@@ -6,6 +6,7 @@ import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
 import { SiteNav } from "@/components/SiteNav";
 import { Statement, Strip } from "@/components/Statement";
+import { Tools } from "@/components/Tools";
 import { Work } from "@/components/Work";
 import { marqueeWords } from "@/content/site";
 
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
       <Strip />
       <main>
+        <Tools />
         <Statement />
         <Marquee words={marqueeWords} />
         <Work />

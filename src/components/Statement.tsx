@@ -18,7 +18,7 @@ export function Strip() {
     <div className="border-y border-line">
       <div className="wrap mono flex min-h-16 items-center justify-between gap-4 text-muted">
         <span>{strip.left}</span>
-        <a href="#statement" className="group flex min-h-11 items-center gap-2.5 text-off-white no-underline">
+        <a href="#tools" className="group flex min-h-11 items-center gap-2.5 text-off-white no-underline">
           Scroll down
           <i
             aria-hidden="true"
@@ -38,7 +38,7 @@ export function Statement() {
     <section
       id="statement"
       aria-label="Approach"
-      className="statement pt-[clamp(96px,14vw,200px)] pb-[clamp(64px,8vw,120px)] text-center"
+      className="statement pt-[clamp(72px,10vw,140px)] pb-[clamp(64px,8vw,120px)] text-center"
     >
       <div className="wrap">
         <h2

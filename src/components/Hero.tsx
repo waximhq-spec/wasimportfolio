@@ -16,7 +16,7 @@ export function Hero() {
   return (
     // Top padding leaves room for the fixed pill nav (SiteNav)
     <header id="top" className="on-light relative flex min-h-svh flex-col bg-off-white px-(--m) pt-16 text-obsidian sm:pt-[72px]">
-      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 content-center items-center gap-x-(--g) gap-y-10 py-6 sm:py-[clamp(12px,3svh,40px)] lg:grid-cols-12 lg:gap-x-10 xl:gap-x-12">
+      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 content-center items-center gap-x-(--g) gap-y-6 py-6 sm:gap-y-8 sm:py-[clamp(12px,3svh,40px)] lg:grid-cols-12 lg:gap-x-10 xl:gap-x-12">
         {/* Main column: portrait, title, about, quote form. Sizes scale with screen height too. */}
         <div className="flex flex-col lg:col-span-7">
           <div className="flex items-center gap-4 sm:gap-5">
@@ -76,12 +76,12 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right column (large screens): selected work preview + fixed-scope regions */}
+        {/* Right column (stacks below form on mobile/tablet): selected work preview + fixed-scope regions */}
         <aside
           aria-label="Selected work and regions"
           data-reveal
           style={delay(".5s")}
-          className="hidden lg:col-span-5 lg:flex lg:flex-col lg:rounded-md lg:bg-white lg:p-4 lg:ring-1 lg:ring-obsidian/6"
+          className="flex flex-col rounded-md bg-white p-3.5 ring-1 ring-obsidian/6 sm:p-4 lg:col-span-5"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="mono text-ink-soft">Selected work</span>
@@ -93,7 +93,7 @@ export function Hero() {
             </Link>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
             {hero.featuredWork.map((item) => (
               <Link
                 key={item.href}
@@ -106,22 +106,22 @@ export function Hero() {
                     alt={item.alt}
                     fill
                     preload
-                    sizes="(min-width: 1024px) 240px, 50vw"
+                    sizes="(min-width: 1024px) 240px, 45vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                <div className="flex items-center justify-between gap-1.5 px-2 py-2 sm:gap-2 sm:px-3 sm:py-2.5">
                   <div className="min-w-0">
                     <span className="block truncate font-display text-sm leading-tight font-medium text-obsidian">
                       {item.name}
                     </span>
-                    <span className="mono mt-0.5 block truncate text-[11px] leading-tight text-ink-soft">
+                    <span className="mt-0.5 block truncate font-mono text-[10px] leading-tight font-medium tracking-[0.03em] text-ink-soft uppercase sm:text-[11px] sm:tracking-[0.04em]">
                       {item.meta}
                     </span>
                   </div>
                   <span
                     aria-hidden="true"
-                    className="grid size-7 shrink-0 place-items-center rounded-full bg-obsidian text-xs text-off-white transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="grid size-6 shrink-0 place-items-center rounded-full bg-obsidian text-xs text-off-white transition-transform duration-200 group-hover:translate-x-0.5 sm:size-7"
                   >
                     →
                   </span>
@@ -130,7 +130,7 @@ export function Hero() {
             ))}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm bg-obsidian px-3.5 py-3 text-off-white">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-sm bg-obsidian px-3 py-2.5 text-off-white sm:gap-3 sm:px-3.5 sm:py-3">
             <div className="min-w-0">
               <span className="mono block text-[11px] text-muted">{hero.scopeLabel}</span>
               <span className="mt-0.5 block text-sm font-medium text-off-white">{hero.scopeValue}</span>
