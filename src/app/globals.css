@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/*
+  ELYNT Technologies Brand Guidelines v1.1
+  Colour: Obsidian ~60%, Off White ~20%, Graphite ~10%, Muted Grey ~5%, Electric Lime <=5% (accents only).
+  Never lime text on Off White (use Lime Ink). Lime never means "success".
+  The default Tailwind palette is removed so only brand colours can be used.
+*/
+@theme {
+  --color-*: initial;
+  --color-obsidian: #191919;
+  --color-off-white: #f4f5f0;
+  --color-graphite: #2b2e2b;
+  --color-muted: #92978d;
+  --color-lime: #b6ff00;
+  /* Extended tones */
+  --color-lime-ink: #577a00;
+  --color-raised: #383c38;
+  --color-line: #3f443e;
+  /* Light-surface tints used by the approved design (cover and process sections) */
+  --color-paper: #e9eae4;
+  --color-paper-2: #dcddd6;
+  --color-white: #ffffff;
+  --color-ink-soft: #4f534c; /* secondary text on light surfaces, 7.4:1 on Off White */
+  --color-ink-mid: #6b6f67; /* large display text only */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Square corners: 2-6px max */
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Motion: 150-250ms UI, 400-600ms brand transitions */
+  --ease-brand: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-timing-function: var(--ease-brand);
+  --default-transition-duration: 200ms;
+
+  /* 4px spacing scale (Tailwind default: 1 unit = 4px) */
+  --spacing: 4px;
+}
+
+@theme inline {
+  --font-*: initial;
+  --font-display: var(--font-space-grotesk), "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* Grid: 12 / 24 / 64 desktop, 8 / 24 / 40 tablet, 4 / 16 / 20 mobile */
+:root {
+  --m: 20px;
+  --g: 16px;
+  --cols: 4;
+  color-scheme: dark;
+}
+@media (min-width: 40rem) {
+  :root {
+    --m: 40px;
+    --g: 24px;
+    --cols: 8;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --m: 64px;
+    --cols: 12;
+  }
+}
+
+@utility wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--m);
+}
+
+/* Plex Mono label: the only place uppercase and letter-spacing are allowed */
+@utility mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Brand diagonal: 46.6deg angle, cuts use skewX(-43.4deg) */
+@utility skew-brand {
+  transform: skewX(-43.4deg);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-obsidian);
+    color: var(--color-off-white);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* Lime is never used on light surfaces; Lime Ink takes its place */
+  .on-light :focus-visible {
+    outline-color: var(--color-lime-ink);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius-xs);
+    border: 1px solid transparent;
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 200ms var(--ease-brand),
+      color 200ms var(--ease-brand),
+      border-color 200ms var(--ease-brand);
+  }
+  .btn svg {
+    width: 14px;
+    height: 14px;
+    transition: translate 200ms var(--ease-brand);
+  }
+  .btn:hover svg {
+    translate: 2px -2px;
+  }
+  .btn-dark {
+    background: var(--color-obsidian);
+    color: var(--color-off-white);
+  }
+  .btn-dark:hover {
+    background: var(--color-graphite);
+  }
+  .btn-lime {
+    background: var(--color-lime);
+    color: var(--color-obsidian);
+  }
+  .btn-lime:hover {
+    background: var(--color-off-white);
+  }
+}
+
+/* ---------- Motion ----------
+   `js` is set by an inline script before paint, so without JavaScript everything is visible.
+   `ready` is set once the portrait has loaded and starts the hero entrance. */
+
+/* Scroll reveal */
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 600ms var(--ease-brand),
+    translate 600ms var(--ease-brand);
+  transition-delay: var(--d, 0s);
+}
+.js [data-reveal].in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Hero title: each line rises out of a mask */
+.hero-line {
+  display: block;
+}
+.js .hero-line {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.js .hero-line > span {
+  display: block;
+  translate: 0 105%;
+  transition: translate 600ms var(--ease-brand) var(--d, 0s);
+}
+.js.ready .hero-line > span {
+  translate: 0 0;
+}
+
+/* Portrait: diagonal wipe from the bottom-left corner, then the signature move:
+   two bands slide in from opposite directions */
+.js .portrait {
+  clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
+  transition: clip-path 600ms var(--ease-brand) 150ms;
+}
+.js.ready .portrait {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.js .portrait img {
+  scale: 1.08;
+  transition: scale 600ms var(--ease-brand) 150ms;
+}
+.js.ready .portrait img {
+  scale: 1;
+}
+.js .portrait .band-a {
+  translate: -140% 0;
+  transition: translate 500ms var(--ease-brand) 700ms;
+}
+.js .portrait .band-b {
+  translate: 160% 0;
+  transition: translate 500ms var(--ease-brand) 800ms;
+}
+.js.ready .portrait .band-a,
+.js.ready .portrait .band-b {
+  translate: 0 0;
+}
+
+/* Statement: words light up as the heading scrolls through */
+.statement .w {
+  transition: color 250ms var(--ease-brand);
+}
+.js .statement .w {
+  color: #4a4d48;
+}
+.js .statement .w.on {
+  color: var(--color-off-white);
+}
+
+/* Marquee */
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .js [data-reveal],
+  .js .hero-line > span,
+  .js .portrait,
+  .js .portrait img,
+  .js .portrait .band-a,
+  .js .portrait .band-b {
+    opacity: 1;
+    translate: none !important;
+    clip-path: none !important;
+    scale: none !important;
+  }
+  .js .statement .w {
+    color: var(--color-off-white);
+  }
+  .lift:hover {
+    translate: none !important;
+  }
+}

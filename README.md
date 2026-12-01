@@ -1,0 +1,39 @@
+# Wasim Fayaz — portfolio
+
+Next.js (App Router) + TypeScript + Tailwind CSS v4. Fully static: `next build` exports plain HTML/CSS/JS to `out/`.
+Follows ELYNT Technologies Brand Guidelines v1.1.
+
+## Commands
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static export to out/
+npm run lint
+```
+
+## Deploy to Vercel
+
+Import the repo in Vercel (framework preset: Next.js) and deploy. No environment variables are needed.
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| All copy, links and project list | `src/content/site.ts` |
+| Brand tokens (colours, fonts, radii, easing, grid) | `src/app/globals.css` (`@theme`) |
+| Fonts (Space Grotesk, Inter, IBM Plex Mono) | `src/app/layout.tsx` via `next/font/google` |
+| Motion (hero entrance, scroll reveal, statement words, parallax) | `src/components/PageMotion.tsx` + bottom of `globals.css` |
+| Sections | `src/components/*` |
+| Portrait | `public/images/portrait.jpg` |
+| Official ELYNT logo (do not edit) | `public/brand/elynt-horizontal.svg` |
+
+The default Tailwind colour palette is switched off, so only brand colours exist as utilities
+(`bg-obsidian`, `text-off-white`, `bg-lime`, `text-lime-ink`, `border-line`, ...).
+
+## Still to fill in (`src/content/site.ts`)
+
+- `email`: replace `your@email.com` (the "Add email" note disappears once it changes)
+- `behance`: set your profile URL (the row becomes a link)
+- Project images: put files in `public/images/work/` and add `image: { src, alt, width, height }` to a case.
+  Confirm you're allowed to show each client's work publicly first.
