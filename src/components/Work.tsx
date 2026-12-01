@@ -47,7 +47,7 @@ export function Work() {
                   <span className="font-medium">View case study</span>
                   <span
                     aria-hidden="true"
-                    className="grid size-11 place-items-center rounded-full bg-obsidian text-off-white transition-transform duration-250 group-hover:translate-x-1"
+                    className="grid size-11 place-items-center rounded-full bg-obsidian text-off-white transition-[transform,background-color] duration-250 group-hover:translate-x-1 group-hover:bg-accent group-hover:text-white"
                   >
                     →
                   </span>

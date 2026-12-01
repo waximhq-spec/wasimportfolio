@@ -48,7 +48,7 @@ export function LeadForm({ className }: { className?: string }) {
     return (
       <div className={`rounded-sm bg-white p-5 ${className ?? ""}`} role="status">
         <span className="mono flex items-center gap-2.5 text-obsidian">
-          <span aria-hidden="true" className="size-2 rounded-full bg-obsidian" />
+          <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
           Received
         </span>
         <p className="mt-2 text-obsidian">{leadForm.success}</p>
@@ -76,11 +76,11 @@ export function LeadForm({ className }: { className?: string }) {
           inputMode="email"
           spellCheck={false}
           placeholder={leadForm.emailPlaceholder}
-          className="min-h-12 min-w-0 flex-1 rounded-xs border border-ink-soft bg-off-white px-3.5 text-base text-obsidian placeholder:text-ink-soft focus:border-obsidian focus:outline-2 focus:outline-offset-2 focus:outline-obsidian"
+          className="min-h-12 min-w-0 flex-1 rounded-xs border border-ink-soft bg-off-white px-3.5 text-base text-obsidian placeholder:text-ink-soft focus:border-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent"
         />
         <button
           type="submit"
-          className="btn btn-dark shrink-0 justify-center px-4 sm:px-5"
+          className="btn btn-accent shrink-0 justify-center px-4 sm:px-5"
           disabled={status === "sending"}
         >
           {status === "sending" ? (
@@ -103,7 +103,7 @@ export function LeadForm({ className }: { className?: string }) {
           {leadForm.needs.map((need) => (
             <label key={need} className="relative shrink-0 cursor-pointer whitespace-nowrap">
               <input type="radio" name="need" value={need} className="peer sr-only" />
-              <span className="flex min-h-11 items-center rounded-xs border border-ink-soft/70 px-2.5 text-sm text-obsidian transition-colors hover:border-obsidian peer-checked:border-obsidian peer-checked:bg-obsidian peer-checked:text-off-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-obsidian">
+              <span className="flex min-h-11 items-center rounded-xs border border-ink-soft/70 px-2.5 text-sm text-obsidian transition-colors hover:border-accent peer-checked:border-accent peer-checked:bg-accent peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
                 {need}
               </span>
             </label>

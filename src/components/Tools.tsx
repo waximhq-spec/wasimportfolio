@@ -19,7 +19,7 @@ export function Tools() {
         <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-6">
           {tools.items.map((tool, i) => (
             <li key={tool.id} data-reveal style={{ "--d": `${i * 0.05}s` } as CSSProperties}>
-              <div className="lift flex h-full flex-col justify-between gap-5 rounded-sm border border-line bg-graphite/60 p-4 transition-[border-color,background-color,translate] duration-200 hover:-translate-y-0.5 hover:border-muted/60 hover:bg-raised">
+              <div className="lift flex h-full flex-col justify-between gap-5 rounded-sm border border-line bg-graphite/60 p-4 transition-[border-color,background-color,translate] duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-raised">
                 <div className="flex items-center justify-between gap-2">
                   <span className="grid size-10 place-items-center rounded-xs bg-obsidian text-off-white ring-1 ring-line">
                     <ToolIcon id={tool.id} className="size-6" />

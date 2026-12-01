@@ -35,7 +35,7 @@ export function SiteNav({ current }: { current?: string }) {
         })}
         <Link
           href={nav.cta.href}
-          className="ml-1 flex min-h-11 items-center rounded-full bg-obsidian px-4 text-sm font-medium text-off-white no-underline transition-colors hover:bg-graphite"
+          className="ml-1 flex min-h-11 items-center rounded-full bg-accent px-4 text-sm font-medium text-white no-underline transition-colors hover:bg-accent-hover"
         >
           {nav.cta.label}
         </Link>

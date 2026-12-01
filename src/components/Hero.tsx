@@ -2,9 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { hero, site } from "@/content/site";
-import { ArrowUpRight } from "./icons";
+import { ArrowUpRight, MailIcon } from "./icons";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
+const brandIconBtn = "block size-12 shrink-0 overflow-hidden transition-transform duration-200 hover:-translate-y-0.5";
+const mailIconBtn =
+  "grid size-12 shrink-0 place-items-center rounded-xs border border-obsidian/15 bg-white text-obsidian transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-obsidian hover:bg-paper";
 
 /**
  * Editorial two-column hero: personal introduction + primary CTA on the left,
@@ -44,8 +47,8 @@ export function Hero() {
                 style={delay(".25s")}
                 className="inline-flex items-center gap-2.5 rounded-sm bg-white py-1.5 pr-3.5 pl-2 text-sm ring-1 ring-obsidian/5"
               >
-                <i aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-obsidian">
-                  <span className="size-2 rounded-full bg-off-white" />
+                <i aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-accent">
+                  <span className="size-2 rounded-full bg-white" />
                 </i>
                 <span>{hero.availability}</span>
               </span>
@@ -81,11 +84,57 @@ export function Hero() {
             {hero.about}
           </p>
 
-          <div data-reveal style={delay(".42s")} className="mt-7 flex sm:mt-8">
+          <div data-reveal style={delay(".42s")} className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
             <a href="#work" className="btn btn-dark w-full justify-center sm:w-auto">
               {hero.primaryCta}
               <ArrowUpRight />
             </a>
+            <div className="flex items-center gap-2.5" aria-label="Direct profiles and email">
+              {site.behance && (
+                <a
+                  href={site.behance}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Behance portfolio (opens in a new tab)"
+                  title="Behance"
+                  className={brandIconBtn}
+                  style={{ backgroundColor: "#0057FF" }}
+                >
+                  <Image
+                    src="/images/icons/behance.png"
+                    width={225}
+                    height={225}
+                    alt=""
+                    className="size-full object-cover"
+                  />
+                </a>
+              )}
+              <a
+                href={site.upwork}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Upwork profile (opens in a new tab)"
+                title="Upwork"
+                className={brandIconBtn}
+                style={{ backgroundColor: "#14A800" }}
+              >
+                <Image
+                  src="/images/icons/upwork.png"
+                  width={1023}
+                  height={1024}
+                  alt=""
+                  className="size-full object-contain"
+                />
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                aria-label={`Email ${site.email}`}
+                title={`Email ${site.email}`}
+                className={mailIconBtn}
+              >
+                <MailIcon className="size-6" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -100,7 +149,7 @@ export function Hero() {
             <span className="mono text-ink-soft">Selected work</span>
             <Link
               href="/#work"
-              className="mono inline-flex items-center gap-1.5 text-obsidian no-underline transition-colors hover:text-ink-soft"
+              className="mono inline-flex items-center gap-1.5 text-obsidian no-underline transition-colors hover:text-accent"
             >
               All projects <span aria-hidden="true">↓</span>
             </Link>
@@ -141,7 +190,7 @@ export function Hero() {
                     </div>
                     <span
                       aria-hidden="true"
-                      className="grid size-8 shrink-0 place-items-center rounded-full bg-obsidian text-off-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="grid size-8 shrink-0 place-items-center rounded-full bg-obsidian text-off-white transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-accent group-hover:text-white"
                     >
                       <ArrowUpRight className="size-3.5" />
                     </span>

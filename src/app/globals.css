@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  Monochrome system: black, white and neutral greys only (no accent colour).
-  The default Tailwind palette is removed so only these colours can be used.
+  Monochrome foundation (black, white and neutral greys) with a single blue accent (#1A73E8).
+  The default Tailwind palette is removed so only these tokens can be used.
 */
 @theme {
   --color-*: initial;
@@ -19,6 +19,8 @@
   --color-mist: #f5f5f7; /* soft grey panels on white pages */
   --color-ink-soft: #4f534c; /* secondary text on light surfaces, 7.4:1 on Off White */
   --color-ink-mid: #6b6f67; /* large display text only */
+  --color-accent: #1a73e8;
+  --color-accent-hover: #1557b0;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -160,6 +162,13 @@
   }
   .btn-light:hover {
     background: var(--color-white);
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: var(--color-white);
+  }
+  .btn-accent:hover {
+    background: var(--color-accent-hover);
   }
 }
 

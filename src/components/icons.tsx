@@ -10,6 +10,22 @@ export function ArrowUpRight({ className }: IconProps) {
   );
 }
 
+export function MailIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <rect x="2.5" y="4.75" width="19" height="14.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="m3.5 6.25 8.5 6.5 8.5-6.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function AdobeBadge({ code, className }: { code: string; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>

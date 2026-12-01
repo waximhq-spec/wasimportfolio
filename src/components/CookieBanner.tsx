@@ -65,7 +65,7 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="min-h-10 flex-1 cursor-pointer rounded-xs bg-off-white px-4 text-sm font-medium text-obsidian transition-colors hover:bg-white"
+          className="min-h-10 flex-1 cursor-pointer rounded-xs bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
         >
           {cookieConsent.accept}
         </button>
