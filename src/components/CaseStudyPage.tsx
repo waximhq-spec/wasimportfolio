@@ -5,40 +5,10 @@ import { nextCase, type CaseWithPage } from "@/content/cases";
 import type { GallerySection } from "@/content/site";
 import { site } from "@/content/site";
 import { ArrowUpRight } from "./icons";
+import { SiteNav } from "./SiteNav";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 const shadow = "shadow-[0_24px_48px_-24px_rgba(0,0,0,0.35)]";
-
-function CaseNav() {
-  const link = "flex min-h-11 items-center rounded-full px-4 text-sm text-ink-soft no-underline transition-colors hover:text-obsidian";
-  return (
-    <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-(--m) sm:top-4">
-      <nav
-        aria-label="Main"
-        className="flex items-center gap-0.5 rounded-full bg-white/85 p-1 shadow-[0_8px_30px_rgba(0,0,0,0.08)] ring-1 ring-obsidian/5 backdrop-blur-xl"
-      >
-        <Link href="/" className="flex min-h-11 items-center rounded-full px-4 font-display text-[15px] font-semibold text-obsidian no-underline">
-          {site.name}
-        </Link>
-        <Link href="/#work" className={`${link} font-medium text-obsidian`} aria-current="page">
-          Work
-        </Link>
-        <Link href="/#services" className={`${link} max-sm:hidden`}>
-          Services
-        </Link>
-        <Link href="/#process" className={`${link} max-md:hidden`}>
-          Process
-        </Link>
-        <Link
-          href="/#quote"
-          className="ml-1 flex min-h-11 items-center rounded-full bg-obsidian px-4 text-sm font-medium text-off-white no-underline transition-colors hover:bg-graphite"
-        >
-          Get a quote
-        </Link>
-      </nav>
-    </header>
-  );
-}
 
 function Gallery({ section }: { section: GallerySection }) {
   if (section.kind === "trio") {
@@ -95,7 +65,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
 
   return (
     <div className="on-light min-h-svh bg-white text-obsidian">
-      <CaseNav />
+      <SiteNav current="Work" />
 
       <main className="mx-auto w-full max-w-[1200px] px-(--m) pt-24 sm:pt-32">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">

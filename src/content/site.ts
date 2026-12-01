@@ -12,7 +12,6 @@ export const site = {
     "Brand identity, social media design and editable brand kits for small businesses, startups and agencies in the US and the Gulf.",
   /** Shown as the hero superscript, e.g. ('26) */
   year: 2026,
-  timeZone: "Asia/Kolkata",
   location: "India",
 
   email: "contact@wasimpakhtoon.com",
@@ -21,12 +20,15 @@ export const site = {
   behance: null as string | null,
 } as const;
 
-export const nav = [
-  { label: "Home", href: "#top" },
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-] as const;
+/** Floating pill nav, used on every page. `hide` drops a link on narrow screens to keep the pill on one line. */
+export const nav = {
+  links: [
+    { label: "Work", href: "/#work" },
+    { label: "Services", href: "/#services", hide: "max-sm:hidden" },
+    { label: "Process", href: "/#process", hide: "max-md:hidden" },
+  ],
+  cta: { label: "Get a quote", href: "/#quote" },
+} as const;
 
 export const hero = {
   titleLines: ["Brand", "design"],

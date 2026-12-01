@@ -87,6 +87,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Anchor jumps stop below the fixed pill nav */
+    scroll-padding-top: 88px;
   }
   body {
     margin: 0;

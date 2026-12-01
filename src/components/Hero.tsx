@@ -1,8 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { hero, nav, site } from "@/content/site";
-import { ArrowUpRight } from "./icons";
-import { IndiaDate } from "./IndiaDate";
+import { hero, site } from "@/content/site";
 import { LeadForm } from "./LeadForm";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
@@ -15,29 +13,8 @@ export function Hero() {
   const shortYear = String(site.year).slice(-2);
 
   return (
-    <header id="top" className="on-light relative flex min-h-svh flex-col bg-off-white px-(--m) pt-4 text-obsidian sm:pt-5">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Main" className="flex gap-1 rounded-sm bg-white p-1">
-          {nav.map((item, i) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={i === 0 ? "page" : undefined}
-              className={`flex min-h-11 items-center rounded-xs px-4 text-sm no-underline transition-colors ${
-                i === 0 ? "bg-obsidian text-off-white" : "text-ink-soft hover:text-obsidian"
-              } ${i >= 2 ? "max-sm:hidden" : ""}`}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-6">
-          <IndiaDate className="hidden text-right text-[13px] leading-[1.35] text-ink-soft sm:block" />
-          <a className="btn btn-dark" href="#contact">
-            Contact <ArrowUpRight />
-          </a>
-        </div>
-      </div>
+    // Top padding leaves room for the fixed pill nav (SiteNav)
+    <header id="top" className="on-light relative flex min-h-svh flex-col bg-off-white px-(--m) pt-16 text-obsidian sm:pt-[72px]">
 
       <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 content-center gap-x-(--g) gap-y-10 py-6 sm:py-[clamp(12px,3svh,40px)] lg:grid-cols-12">
         {/* Main column: portrait, title, about, quote form. Sizes scale with screen height too. */}
