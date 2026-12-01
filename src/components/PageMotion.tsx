@@ -6,7 +6,7 @@ import { useEffect } from "react";
  * Page-level motion, kept in one place:
  * - starts the hero entrance (`html.ready`) once the portrait has loaded
  * - reveals `[data-reveal]` elements as they scroll into view
- * - lights up the statement words and adds a light parallax to the portrait
+ * - lights up the statement words as the heading scrolls through
  * Respects prefers-reduced-motion (the CSS also disables all of it).
  */
 export function PageMotion() {
@@ -22,7 +22,8 @@ export function PageMotion() {
     };
     const portrait = document.querySelector<HTMLElement>("[data-portrait]");
     const img = portrait?.querySelector("img");
-    const fallback = window.setTimeout(ready, 1200);
+    // Safety net: never leave the hero hidden, even if animation frames are paused
+    const fallback = window.setTimeout(() => root.classList.add("ready"), 1200);
     if (!img || img.complete) ready();
     else {
       img.addEventListener("load", ready, { once: true });
@@ -42,7 +43,7 @@ export function PageMotion() {
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => revealer.observe(el));
 
-    // Statement words + portrait parallax
+    // Statement words
     const heading = document.querySelector<HTMLElement>("[data-words]");
     const words = heading ? Array.from(heading.querySelectorAll(".w")) : [];
     let ticking = false;
@@ -56,10 +57,6 @@ export function PageMotion() {
         const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
         const n = Math.round(p * words.length);
         words.forEach((w, i) => w.classList.toggle("on", i < n));
-      }
-      if (portrait && img) {
-        const pr = portrait.getBoundingClientRect();
-        if (pr.bottom > 0) img.style.transform = `translateY(${Math.max(-40, Math.min(40, -pr.top * 0.12))}px)`;
       }
     };
     const onScroll = () => {

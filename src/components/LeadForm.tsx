@@ -58,12 +58,15 @@ export function LeadForm({ className }: { className?: string }) {
 
   return (
     <form onSubmit={onSubmit} className={`@container rounded-sm bg-white p-4 sm:p-5 ${className ?? ""}`}>
-      <p className="mb-3 font-display text-lg leading-tight font-medium text-obsidian">{leadForm.label}</p>
+      <p className="mb-3 hidden font-display text-lg leading-tight font-medium text-obsidian sm:block">
+        {leadForm.label}
+      </p>
 
       <label htmlFor={`${id}-email`} className="mono mb-1.5 block text-ink-soft">
+        <span className="sm:hidden">{leadForm.label} · </span>
         {leadForm.emailLabel}
       </label>
-      <div className="flex flex-col gap-2 @sm:flex-row">
+      <div className="flex gap-2">
         <input
           id={`${id}-email`}
           name="email"
@@ -75,20 +78,32 @@ export function LeadForm({ className }: { className?: string }) {
           placeholder={leadForm.emailPlaceholder}
           className="min-h-12 min-w-0 flex-1 rounded-xs border border-ink-soft bg-off-white px-3.5 text-base text-obsidian placeholder:text-ink-soft focus:border-obsidian focus:outline-2 focus:outline-offset-2 focus:outline-lime-ink"
         />
-        <button type="submit" className="btn btn-dark justify-center" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : leadForm.submit} <ArrowUpRight />
+        <button
+          type="submit"
+          className="btn btn-dark shrink-0 justify-center px-4 sm:px-5"
+          disabled={status === "sending"}
+        >
+          {status === "sending" ? (
+            "Sending…"
+          ) : (
+            <>
+              <span className="sm:hidden">{leadForm.submitShort}</span>
+              <span className="hidden sm:inline">{leadForm.submit}</span>
+            </>
+          )}
+          <ArrowUpRight />
         </button>
       </div>
 
-      <fieldset className="m-0 mt-3 border-0 p-0">
+      <fieldset className="m-0 mt-3 min-w-0 border-0 p-0">
         <legend className="mono mb-1.5 text-ink-soft">
           {leadForm.needLabel} <span className="normal-case">(optional)</span>
         </legend>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="relative -mx-4 flex gap-1.5 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {leadForm.needs.map((need) => (
-            <label key={need} className="cursor-pointer">
+            <label key={need} className="relative shrink-0 cursor-pointer whitespace-nowrap">
               <input type="radio" name="need" value={need} className="peer sr-only" />
-              <span className="flex min-h-11 items-center rounded-xs border border-ink-soft/70 px-3 text-sm text-obsidian transition-colors hover:border-obsidian peer-checked:border-obsidian peer-checked:bg-obsidian peer-checked:text-off-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime-ink">
+              <span className="flex min-h-11 items-center rounded-xs border border-ink-soft/70 px-2.5 text-sm text-obsidian transition-colors hover:border-obsidian peer-checked:border-obsidian peer-checked:bg-obsidian peer-checked:text-off-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime-ink">
                 {need}
               </span>
             </label>

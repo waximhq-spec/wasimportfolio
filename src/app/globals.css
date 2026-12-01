@@ -184,11 +184,12 @@
 
 /* Hero title: each line rises out of a mask */
 .hero-line {
-  display: block;
+  display: inline-block;
+  vertical-align: top;
 }
 .js .hero-line {
   overflow: hidden;
-  padding-bottom: 0.06em;
+  padding-bottom: 0.08em;
 }
 .js .hero-line > span {
   display: block;
@@ -199,14 +200,14 @@
   translate: 0 0;
 }
 
-/* Portrait: diagonal wipe from the bottom-left corner, then the signature move:
+/* Portrait: the circle opens from its centre, then the signature move:
    two bands slide in from opposite directions */
 .js .portrait {
-  clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
+  clip-path: circle(0% at 50% 50%);
   transition: clip-path 600ms var(--ease-brand) 150ms;
 }
 .js.ready .portrait {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: circle(50% at 50% 50%);
 }
 .js .portrait img {
   scale: 1.08;
@@ -215,16 +216,23 @@
 .js.ready .portrait img {
   scale: 1;
 }
-.js .portrait .band-a {
+.js [data-portrait] .band-a {
+  opacity: 0;
   translate: -140% 0;
-  transition: translate 500ms var(--ease-brand) 700ms;
+  transition:
+    translate 500ms var(--ease-brand) 600ms,
+    opacity 200ms var(--ease-brand) 600ms;
 }
-.js .portrait .band-b {
+.js [data-portrait] .band-b {
+  opacity: 0;
   translate: 160% 0;
-  transition: translate 500ms var(--ease-brand) 800ms;
+  transition:
+    translate 500ms var(--ease-brand) 700ms,
+    opacity 200ms var(--ease-brand) 700ms;
 }
-.js.ready .portrait .band-a,
-.js.ready .portrait .band-b {
+.js.ready [data-portrait] .band-a,
+.js.ready [data-portrait] .band-b {
+  opacity: 1;
   translate: 0 0;
 }
 
@@ -267,8 +275,8 @@
   .js .hero-line > span,
   .js .portrait,
   .js .portrait img,
-  .js .portrait .band-a,
-  .js .portrait .band-b {
+  .js [data-portrait] .band-a,
+  .js [data-portrait] .band-b {
     opacity: 1;
     translate: none !important;
     clip-path: none !important;

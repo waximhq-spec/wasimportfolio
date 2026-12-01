@@ -31,7 +31,7 @@ export const nav = [
 export const hero = {
   titleLines: ["Brand", "design"],
   about:
-    "I'm Wasim Fayaz, a brand and graphic designer and founder of ELYNT Technologies. I build identities, social media and brand kits that look like one company everywhere.",
+    "I'm Wasim Fayaz, brand designer and founder of ELYNT Technologies. I build identities, social media and brand kits that look like one company everywhere.",
   availability: "Available for new projects",
   where: "Based in India. Working with clients in the US and the Gulf.",
   packagesCount: 3,
@@ -50,11 +50,12 @@ export const leadForm = {
   subject: "New project enquiry from your portfolio",
   label: "Get a fixed-price quote",
   emailLabel: "Work email",
-  emailPlaceholder: "you@company.com",
+  emailPlaceholder: "you@work.com",
   needLabel: "What do you need?",
   needs: ["Brand identity", "Social media design", "Editable brand kit", "Not sure yet"],
   submit: "Get my quote",
-  note: "Email only. No phone calls, no spam. Quote in USD.",
+  submitShort: "Get quote",
+  note: "Email only. No calls, no spam. Quotes in USD.",
   success: "Thanks. I'll email you a package, a price and a timeline.",
   error: "That didn't send. Please email me directly at",
 } as const;

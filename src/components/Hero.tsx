@@ -8,11 +8,15 @@ import { LeadForm } from "./LeadForm";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 
+/**
+ * One-screen hero (100svh): sized so the quote form is visible without scrolling,
+ * down to a 375x667 phone. Secondary cards only show on large screens.
+ */
 export function Hero() {
   const shortYear = String(site.year).slice(-2);
 
   return (
-    <header id="top" className="on-light relative bg-off-white px-(--m) pt-5 text-obsidian">
+    <header id="top" className="on-light relative flex min-h-svh flex-col bg-off-white px-(--m) pt-4 text-obsidian sm:pt-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <nav aria-label="Main" className="flex gap-1 rounded-sm bg-white p-1">
           {nav.map((item, i) => (
@@ -36,11 +40,48 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-5 pt-6 sm:grid-cols-2 sm:gap-(--g) lg:min-h-[min(780px,calc(100svh-88px))] lg:grid-cols-12">
-        {/* Left column: title, about, call to action, mini cards. On mobile its children join the main flow. */}
-        <div className="contents sm:flex sm:flex-col sm:pb-8 lg:col-span-4">
-          <div className="order-1 mt-6 flex items-start gap-2 sm:order-none sm:mt-[clamp(40px,8vh,96px)]">
-            <h1 className="text-[clamp(56px,7.4vw,112px)] leading-[0.9] tracking-[-0.03em]">
+      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 content-center gap-x-(--g) gap-y-10 py-6 sm:py-[clamp(12px,3svh,40px)] lg:grid-cols-12">
+        {/* Main column: portrait, title, about, quote form. Sizes scale with screen height too. */}
+        <div className="flex flex-col lg:col-span-8">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <figure data-portrait className="relative m-0 shrink-0">
+              <div className="portrait relative size-16 overflow-hidden rounded-full bg-obsidian sm:size-[clamp(72px,12svh,128px)]">
+                <Image
+                  src="/images/portrait.jpg"
+                  width={900}
+                  height={1599}
+                  alt="Portrait of Wasim Fayaz"
+                  preload
+                  sizes="112px"
+                  className="size-full object-cover object-[50%_28%]"
+                />
+              </div>
+              {/* Signature move: two bands slide in from opposite sides */}
+              <div aria-hidden="true" className="band-a absolute -bottom-1 -left-3 h-2.5 w-[55%] bg-lime skew-brand sm:h-3" />
+              <div aria-hidden="true" className="band-b absolute -right-3 -bottom-1 h-2.5 w-[30%] bg-obsidian skew-brand sm:h-3" />
+              <figcaption className="sr-only">
+                {site.name}, {site.role}
+              </figcaption>
+            </figure>
+            <div className="flex min-w-0 flex-col items-start gap-2">
+              <span
+                data-reveal
+                style={delay(".3s")}
+                className="inline-flex items-center gap-2.5 rounded-sm bg-white py-2 pr-3.5 pl-2 text-sm"
+              >
+                <i aria-hidden="true" className="grid size-6 place-items-center rounded-full bg-obsidian">
+                  <span className="size-2 rounded-full bg-off-white" />
+                </i>
+                {hero.availability}
+              </span>
+              <p data-reveal style={delay(".38s")} className="hidden text-sm text-ink-soft sm:block">
+                {hero.where}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-start gap-2 sm:mt-[clamp(16px,3svh,32px)]">
+            <h1 className="text-[clamp(44px,min(8vw,9.5svh),104px)] leading-[0.95] tracking-[-0.03em] whitespace-nowrap">
               <span className="hero-line">
                 <span>{hero.titleLines[0]}</span>
               </span>{" "}
@@ -48,87 +89,23 @@ export function Hero() {
                 <span>{hero.titleLines[1]}</span>
               </span>
             </h1>
-            <sup className="mt-2.5 font-display text-lg leading-none font-medium">(&apos;{shortYear})</sup>
+            <sup className="mt-1 font-display text-base leading-none font-medium sm:mt-2.5 sm:text-lg">
+              (&apos;{shortYear})
+            </sup>
           </div>
 
-          <div data-reveal style={delay(".35s")} className="order-3 mt-1 max-w-[34ch] sm:order-none sm:mt-10">
-            <span className="mono mb-2.5 flex items-center gap-2.5 text-obsidian">
-              <span aria-hidden="true" className="size-2 rounded-full bg-obsidian" />
-              About
-            </span>
-            <p className="text-ink-soft">{hero.about}</p>
-          </div>
+          <p data-reveal style={delay(".35s")} className="mt-4 max-w-[52ch] text-ink-soft sm:mt-[clamp(14px,2.5svh,24px)]">
+            {hero.about}
+          </p>
 
-          <div data-reveal style={delay(".45s")} id="quote" className="order-4 scroll-mt-6 sm:order-none sm:mt-7">
+          <div data-reveal style={delay(".45s")} id="quote" className="mt-5 max-w-[600px] scroll-mt-6 sm:mt-[clamp(16px,3svh,28px)]">
             <LeadForm />
           </div>
-
-          <div
-            data-reveal
-            style={delay(".55s")}
-            className="order-5 mt-6 grid grid-cols-2 gap-2 rounded-sm bg-paper p-2 sm:order-none sm:mt-8 sm:max-w-[360px] lg:mt-auto"
-          >
-            <div className="flex min-h-[150px] flex-col justify-between rounded-xs bg-obsidian p-3.5 text-off-white">
-              <b className="font-display text-4xl leading-none font-medium">{hero.packagesCount}</b>
-              <small className="text-sm leading-[1.35] text-muted">{hero.packagesNote}</small>
-            </div>
-            <div className="flex min-h-[150px] flex-col justify-between rounded-xs bg-paper-2 p-3.5">
-              <b className="font-display text-base leading-tight font-medium">Working with</b>
-              <ul className="m-0 flex list-none flex-wrap gap-1 p-0" aria-label="Regions">
-                {hero.regions.map((r) => (
-                  <li key={r} className="mono rounded-xs bg-off-white px-1.5 py-1">
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
 
-        {/* Centre: portrait cut with the brand bands */}
-        <div className="relative order-2 min-h-[480px] sm:order-none sm:min-h-[520px] lg:col-span-4 lg:min-h-0">
-          <figure data-portrait className="portrait absolute inset-0 m-0 overflow-hidden bg-obsidian">
-            <Image
-              src="/images/portrait.jpg"
-              width={900}
-              height={1599}
-              alt="Portrait of Wasim Fayaz"
-              preload
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="absolute inset-x-0 top-[-6%] h-[112%] w-full max-w-none object-cover object-[50%_22%] will-change-transform"
-            />
-            <div aria-hidden="true" className="band-a absolute top-[74%] left-[-8%] h-11 w-[34%] bg-lime skew-brand" />
-            <div
-              aria-hidden="true"
-              className="band-b absolute top-[calc(74%+56px)] right-[-8%] h-11 w-[22%] bg-off-white opacity-90 skew-brand"
-            />
-            <figcaption className="absolute inset-x-6 bottom-6 z-10 flex items-end justify-between text-off-white">
-              <b className="font-display text-[28px] leading-none font-medium">{site.name}</b>
-              <span className="mono text-muted">{site.role}</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        {/* Right column: availability, location, latest work */}
-        <div className="order-6 flex flex-col gap-6 pb-8 sm:order-none sm:col-span-2 sm:grid sm:grid-cols-2 sm:items-end sm:justify-items-start sm:gap-x-6 sm:gap-y-3 lg:col-span-4 lg:flex lg:flex-col lg:items-end">
-          <span
-            data-reveal
-            style={delay(".5s")}
-            className="inline-flex items-center gap-2.5 self-start rounded-sm bg-white py-2 pr-3.5 pl-2 text-sm sm:col-start-1 lg:mt-[clamp(40px,8vh,96px)] lg:self-auto"
-          >
-            <i aria-hidden="true" className="grid size-6 place-items-center rounded-full bg-obsidian">
-              <span className="size-2 rounded-full bg-off-white" />
-            </i>
-            {hero.availability}
-          </span>
-          <p data-reveal style={delay(".6s")} className="max-w-[24ch] text-ink-soft sm:col-start-1 lg:text-right">
-            {hero.where}
-          </p>
-          <div
-            data-reveal
-            style={delay(".7s")}
-            className="w-full sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:w-[min(100%,340px)] sm:justify-self-end lg:mt-auto"
-          >
+        {/* Side column (large screens only): latest work and quick facts */}
+        <div className="hidden lg:col-span-4 lg:col-start-9 lg:flex lg:max-w-[360px] lg:justify-self-end lg:flex-col lg:justify-center lg:gap-6">
+          <div data-reveal style={delay(".55s")}>
             <div className="mb-2.5 flex items-center justify-between">
               <b className="font-display text-lg leading-none font-semibold">Latest work</b>
               <span className="rounded-xs bg-obsidian px-2.5 py-1 text-xs text-off-white">{hero.latestWork.year}</span>
@@ -146,6 +123,23 @@ export function Hero() {
                 <ArrowUpRight className="size-3.5" />
               </span>
             </a>
+          </div>
+
+          <div data-reveal style={delay(".65s")} className="grid grid-cols-2 gap-2 rounded-sm bg-paper p-2">
+            <div className="flex min-h-[132px] flex-col justify-between rounded-xs bg-obsidian p-3.5 text-off-white">
+              <b className="font-display text-4xl leading-none font-medium">{hero.packagesCount}</b>
+              <small className="text-sm leading-[1.35] text-muted">{hero.packagesNote}</small>
+            </div>
+            <div className="flex min-h-[132px] flex-col justify-between rounded-xs bg-paper-2 p-3.5">
+              <b className="font-display text-base leading-tight font-medium">Working with</b>
+              <ul className="m-0 flex list-none flex-wrap gap-1 p-0" aria-label="Regions">
+                {hero.regions.map((r) => (
+                  <li key={r} className="mono rounded-xs bg-off-white px-1.5 py-1">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
