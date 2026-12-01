@@ -9,7 +9,7 @@ export const site = {
   company: "ELYNT Technologies",
   title: "Wasim Fayaz — Brand Design",
   description:
-    "Brand identity, social media and print design for small businesses, startups and agencies in the US and the Gulf.",
+    "Brand identity, social media design and editable brand kits for small businesses, startups and agencies in the US and the Gulf.",
   /** Shown as the hero superscript, e.g. ('26) */
   year: 2026,
   timeZone: "Asia/Kolkata",
@@ -32,24 +32,24 @@ export const nav = [
 export const hero = {
   titleLines: ["Brand", "design"],
   about:
-    "I'm Wasim Fayaz, a brand and graphic designer and founder of ELYNT Technologies. I build identities, social media and print that look like one company everywhere.",
+    "I'm Wasim Fayaz, a brand and graphic designer and founder of ELYNT Technologies. I build identities, social media and brand kits that look like one company everywhere.",
   availability: "Available for new projects",
   where: "Based in India. Working with clients in the US and the Gulf.",
-  packagesCount: 4,
-  packagesNote: "Packages: identity, social, print, brand kits",
+  packagesCount: 3,
+  packagesNote: "Packages: identity, social, brand kits",
   regions: ["US", "UAE", "KSA", "BH"],
   latestWork: { year: 2026, label: "ELYNT Technologies brand identity" },
 } as const;
 
 export const strip = {
-  left: "Brand · Social · Print",
+  left: "Brand · Social · Kits",
   right: "Fixed price · USD",
 } as const;
 
 export const statement = {
   lead: "Strong brands come from clear rules, not just nice visuals.",
-  rest: "Every logo, post and banner I design is built to look like the same company, wherever it shows up.",
-  body: "Identity, social media and print, from first concept to final files.",
+  rest: "Every logo, post and template I design is built to look like the same company, wherever it shows up.",
+  body: "Identity, social media and brand kits, from first concept to final files.",
   bodyMuted: "Built for small businesses that are growing.",
 } as const;
 
@@ -57,7 +57,7 @@ export const marqueeWords = [
   "Brand identity",
   "Brand guidelines",
   "Social media design",
-  "Print-ready files",
+  "Instagram carousels",
   "Editable brand kits",
   "Logo design",
 ] as const;
@@ -96,7 +96,7 @@ export const work = {
   label: "Selected work",
   heading: "Brands built to stay consistent.",
   intro:
-    "Brand guidelines, identity direction, social carousels and print, for clients in energy, HVAC, production and technology.",
+    "Brand guidelines, identity systems and social carousels, for clients in energy, HVAC, production and technology.",
   cases: [
     {
       name: "ZeroGrid",
@@ -113,7 +113,7 @@ export const work = {
         id: "zerogrid",
         intro:
           "ZeroGrid installs heat pumps and HVAC across Massachusetts. I designed their Instagram carousels in the brand's deep green and cream: a Mass Save introduction series and a logo story that explains the Z, the sphere and the bolt in plain language.",
-        deliverables: ["Instagram carousels", "Colour palette", "Logo story series", "Business cards"],
+        deliverables: ["Instagram carousels", "Colour palette", "Logo story series"],
         gallery: [
           {
             src: "/images/work/zerogrid/brand-tile.webp",
@@ -166,9 +166,6 @@ export const work = {
           post("/images/work/cinmach/03-twelve-services-three-jobs.webp", "Instagram post: Twelve services. Three jobs. with a red race car"),
           post("/images/work/cinmach/04-four-steps-no-surprises.webp", "Instagram post: Four steps. No surprises. drawn as an edit timeline"),
           post("/images/work/cinmach/11-the-event-ends.webp", "Event coverage post: The event ends. The content shouldn't. over a red exhibition stand"),
-          post("/images/work/cinmach/07-ez-burgers.webp", "Food case study post: a burger with the headline Built for the craving"),
-          post("/images/work/cinmach/24-rafeeq-tea-brand.webp", "Brand concept post: We built a tea brand you can read from the car"),
-          post("/images/work/cinmach/25-no-plan-no-shoot.webp", "Instagram post: No plan, no shoot. with iced coffee and a croissant"),
         ],
       },
     },
@@ -184,18 +181,12 @@ export const work = {
       summary: "Carousel graphics and a reel cover.",
       tone: "graphite",
     },
-    {
-      name: "Print collection",
-      tag: "Print-ready files",
-      summary: "Business cards, ID cards, door hangers, a retractable banner and a table cloth.",
-      tone: "light",
-    },
   ] satisfies CaseStudy[],
 };
 
 export const services = {
   label: "Services",
-  heading: "Four packages, fixed scope.",
+  heading: "Three packages, fixed scope.",
   intro:
     "Priced in USD per package, never hourly. Scope and revision rounds are agreed in writing before work starts.",
   items: [
@@ -206,11 +197,6 @@ export const services = {
     {
       name: "Social media design",
       summary: "Monthly carousels, reel covers and story templates built from your brand rules.",
-    },
-    {
-      name: "Print-ready design",
-      summary:
-        "Business and ID cards, flyers, door hangers, banners and table cloths, with correct sizes and bleed.",
     },
     {
       name: "Editable brand kits",
@@ -238,7 +224,7 @@ export const process = {
     { name: "Revisions", summary: "We refine the chosen direction within the agreed rounds." },
     {
       name: "Final files",
-      summary: "Every file for screen and print, plus the rules that keep the brand consistent.",
+      summary: "Every file you need, plus the rules that keep the brand consistent.",
     },
   ],
   terms: [
