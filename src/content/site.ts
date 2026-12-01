@@ -35,7 +35,6 @@ export const hero = {
   availability: "Taking select brand projects",
   where: "Based in India. Working with clients in the US and the Gulf.",
   primaryCta: "Explore selected work",
-  secondaryCta: "Get a quote",
   featuredWork: [
     {
       name: "ZeroGrid",
@@ -351,8 +350,7 @@ export const footer = {
   right: "Based in India · Clients in the US, UAE, Saudi Arabia and Bahrain",
 } as const;
 
-export const floatingQuote = {
-  trigger: "Get a quote",
+export const quoteModal = {
   title: "Request a project quote",
 } as const;
 

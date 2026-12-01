@@ -2,13 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { hero, site } from "@/content/site";
-import { HeroQuoteButton } from "./HeroQuoteButton";
 import { ArrowUpRight } from "./icons";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 
 /**
- * Editorial two-column hero: personal introduction + dual CTAs on the left,
+ * Editorial two-column hero: personal introduction + primary CTA on the left,
  * prominent Selected Work showcase on the right.
  */
 export function Hero() {
@@ -82,16 +81,11 @@ export function Hero() {
             {hero.about}
           </p>
 
-          <div
-            data-reveal
-            style={delay(".42s")}
-            className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
-          >
+          <div data-reveal style={delay(".42s")} className="mt-7 flex sm:mt-8">
             <a href="#work" className="btn btn-dark w-full justify-center sm:w-auto">
               {hero.primaryCta}
               <ArrowUpRight />
             </a>
-            <HeroQuoteButton label={hero.secondaryCta} />
           </div>
         </div>
 

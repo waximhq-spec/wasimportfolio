@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import { CookieBanner } from "@/components/CookieBanner";
-import { FloatingQuote } from "@/components/FloatingQuote";
+import { QuoteModal } from "@/components/QuoteModal";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
-        <FloatingQuote />
+        <QuoteModal />
         <CookieBanner />
       </body>
     </html>
