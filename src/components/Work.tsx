@@ -22,7 +22,7 @@ export function Work() {
         </div>
 
         {/* Case studies: the whole card is one link */}
-        <ul className="m-0 mt-12 grid list-none gap-5 p-0 md:grid-cols-2 lg:mt-16 lg:gap-6">
+        <ul className="m-0 mt-12 grid list-none gap-5 p-0 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
           {casePages.map((item, i) => (
             <li key={item.showcase.id} data-reveal style={{ "--d": `${i * 0.08}s` } as CSSProperties}>
               <Link

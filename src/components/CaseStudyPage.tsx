@@ -15,17 +15,45 @@ function Gallery({ section }: { section: GallerySection }) {
     return (
       <figure data-reveal className="m-0 mt-6 rounded-2xl bg-mist px-0 py-8 sm:mt-8 sm:p-10 lg:p-14">
         <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-          {section.images.map((img) => (
-            <Image
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              width={img.width}
-              height={img.height}
-              sizes="(min-width: 1200px) 340px, (min-width: 640px) 30vw, 72vw"
-              className={`h-auto w-[72%] shrink-0 snap-center rounded-xl sm:w-full ${shadow}`}
-            />
-          ))}
+          {section.images.map((img) =>
+            img.href ? (
+              <a
+                key={img.src}
+                href={img.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group relative block aspect-[4/5] w-[72%] shrink-0 snap-center overflow-hidden rounded-xl bg-paper sm:w-full ${shadow}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-obsidian/85 text-off-white backdrop-blur-xs transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-accent group-hover:text-white"
+                >
+                  <ArrowUpRight className="size-3.5" />
+                </span>
+                <span className="sr-only"> (opens in Google Drive)</span>
+              </a>
+            ) : (
+              <Image
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                sizes="(min-width: 1200px) 340px, (min-width: 640px) 30vw, 72vw"
+                className={`h-auto w-[72%] shrink-0 snap-center rounded-xl sm:w-full ${shadow}`}
+              />
+            ),
+          )}
         </div>
         {section.caption && (
           <figcaption className="mt-6 px-6 text-center text-sm text-ink-soft sm:mt-8 sm:px-0">{section.caption}</figcaption>

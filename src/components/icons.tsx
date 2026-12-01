@@ -10,6 +10,22 @@ export function ArrowUpRight({ className }: IconProps) {
   );
 }
 
+export function BriefcaseIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={className}>
+      <path
+        d="M5.75 4.5V3.4A1.15 1.15 0 0 1 6.9 2.25h2.2a1.15 1.15 0 0 1 1.15 1.15v1.1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <rect x="2" y="4.5" width="12" height="8.75" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M2.2 8.25h11.6" fill="none" stroke="currentColor" strokeWidth="1.25" />
+    </svg>
+  );
+}
+
 export function MailIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
@@ -26,23 +42,13 @@ export function MailIcon({ className }: IconProps) {
   );
 }
 
-function AdobeBadge({ code, className }: { code: string; className?: string }) {
+function AdobeSuiteIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text
-        x="12"
-        y="12.6"
-        textAnchor="middle"
-        dominantBaseline="central"
+      <path
+        d="M14.4 3H22v18L14.4 3ZM9.6 3H2v18L9.6 3ZM12 9.6l4.8 11.4h-3.1l-1.3-3.3H9.2L12 9.6Z"
         fill="currentColor"
-        fontSize="10"
-        fontWeight="600"
-        letterSpacing="-0.02em"
-        style={{ fontFamily: "var(--font-display), sans-serif" }}
-      >
-        {code}
-      </text>
+      />
     </svg>
   );
 }
@@ -76,19 +82,26 @@ function CanvaIcon({ className }: IconProps) {
   );
 }
 
+function DaVinciIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <circle cx="12" cy="12" r="9.75" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="12" cy="7.5" r="2.7" fill="none" stroke="currentColor" strokeWidth="1.45" />
+      <circle cx="8.1" cy="14.25" r="2.7" fill="none" stroke="currentColor" strokeWidth="1.45" />
+      <circle cx="15.9" cy="14.25" r="2.7" fill="none" stroke="currentColor" strokeWidth="1.45" />
+    </svg>
+  );
+}
+
 export function ToolIcon({ id, className }: { id: ToolId; className?: string }) {
   switch (id) {
+    case "adobe":
+      return <AdobeSuiteIcon className={className} />;
     case "figma":
       return <FigmaIcon className={className} />;
-    case "illustrator":
-      return <AdobeBadge code="Ai" className={className} />;
-    case "photoshop":
-      return <AdobeBadge code="Ps" className={className} />;
-    case "indesign":
-      return <AdobeBadge code="Id" className={className} />;
-    case "after-effects":
-      return <AdobeBadge code="Ae" className={className} />;
     case "canva":
       return <CanvaIcon className={className} />;
+    case "davinci":
+      return <DaVinciIcon className={className} />;
   }
 }

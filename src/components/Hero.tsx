@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { hero, site } from "@/content/site";
-import { ArrowUpRight, MailIcon } from "./icons";
+import { ArrowUpRight, BriefcaseIcon, MailIcon } from "./icons";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 const brandIconBtn = "block size-12 shrink-0 overflow-hidden transition-transform duration-200 hover:-translate-y-0.5";
@@ -47,9 +47,9 @@ export function Hero() {
                 style={delay(".25s")}
                 className="inline-flex items-center gap-2.5 rounded-sm bg-white py-1.5 pr-3.5 pl-2 text-sm ring-1 ring-obsidian/5"
               >
-                <i aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-accent">
-                  <span className="size-2 rounded-full bg-white" />
-                </i>
+                <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-white">
+                  <BriefcaseIcon className="size-3.5" />
+                </span>
                 <span>{hero.availability}</span>
               </span>
               <p data-reveal style={delay(".32s")} className="text-xs leading-snug text-ink-soft sm:text-sm">

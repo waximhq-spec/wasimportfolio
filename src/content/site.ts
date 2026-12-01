@@ -85,20 +85,18 @@ export const strip = {
   right: "Fixed price · USD",
 } as const;
 
-export type ToolId = "figma" | "illustrator" | "photoshop" | "indesign" | "canva" | "after-effects";
+export type ToolId = "adobe" | "figma" | "canva" | "davinci";
 
 export const tools = {
-  label: "Tools & workflow",
-  heading: "Built with industry-standard tools.",
-  note: "Vector · Print · Digital · Motion",
+  labelDesktop: "My creative toolkit",
+  labelMobile: "Tools I use",
+  heading: "Tools I work with",
   items: [
-    { id: "illustrator", name: "Illustrator", role: "Vector logos & marks" },
-    { id: "figma", name: "Figma", role: "Brand systems & kits" },
-    { id: "photoshop", name: "Photoshop", role: "Mockups & retouching" },
-    { id: "indesign", name: "InDesign", role: "Guidelines & print PDFs" },
-    { id: "canva", name: "Canva", role: "Editable client templates" },
-    { id: "after-effects", name: "After Effects", role: "Motion & reel covers" },
-  ] satisfies { id: ToolId; name: string; role: string }[],
+    { id: "adobe", name: "Adobe Suite", short: "Adobe Suite" },
+    { id: "figma", name: "Figma", short: "Figma" },
+    { id: "canva", name: "Canva", short: "Canva" },
+    { id: "davinci", name: "DaVinci Resolve", short: "DaVinci" },
+  ] satisfies { id: ToolId; name: string; short: string }[],
 } as const;
 
 export const statement = {
@@ -128,7 +126,7 @@ export type CaseStudy = {
   showcase?: Showcase;
 };
 
-export type WorkImage = { src: string; alt: string; width: number; height: number };
+export type WorkImage = { src: string; alt: string; width: number; height: number; href?: string };
 
 /** One block of images on a case study page */
 export type GallerySection =
@@ -157,6 +155,15 @@ const wide = (src: string, alt: string): WorkImage => ({ src, alt, width: 2400, 
 
 /** Social posts are exported at 864x1080 WebP (4:5). */
 const post = (src: string, alt: string): WorkImage => ({ src, alt, width: 864, height: 1080 });
+
+/** Public Google Drive ad posts streamed directly and linked back to Drive. */
+const driveAd = (id: string, alt: string): WorkImage => ({
+  src: `https://drive.google.com/thumbnail?id=${id}&sz=w1200`,
+  href: `https://drive.google.com/file/d/${id}/view?usp=drive_link`,
+  alt,
+  width: 864,
+  height: 1080,
+});
 
 // Check you have permission to show each client's work publicly before adding images.
 export const work = {
@@ -235,7 +242,7 @@ export const work = {
           "I designed a film-reel CP mark with a single red accent, then wrote the brand guidelines and colour palette around it. The same grid and type system carry into a 50-post Instagram launch plan, from introductions to process explainers and event coverage.",
         result:
           "One identity that holds up from a favicon to a billboard, and a launch feed where every post is recognisably Cinmach.",
-        hero: wide("/images/work/cinmach/hero.webp", "Cinmach Productions horizontal logo on black"),
+        hero: wide("/images/work/cinmach/hero.webp", "Cinmach Productions horizontal logo on white"),
         sections: [
           {
             kind: "pair",
@@ -282,7 +289,86 @@ export const work = {
     {
       name: "Solgrid",
       tag: "Solar · Roofing · HVAC",
-      summary: "Carousel graphics and a reel cover.",
+      summary: "Instagram carousels and paid ad posts for a Massachusetts solar, roofing and HVAC installer.",
+      showcase: {
+        id: "solgrid",
+        headline: "Instagram carousels and ad posts for a Massachusetts solar, roofing and HVAC installer.",
+        services: ["Social media design", "Instagram carousels", "Paid ad creatives"],
+        year: 2026,
+        location: "Massachusetts, USA",
+        challenge:
+          "Solgrid installs solar, roofing and heat pumps across Massachusetts. Homeowners comparing rebates, installers and multi-trade bundles easily get lost in technical fine print. Solgrid needed clear educational carousels alongside direct ad posts for each trade.",
+        approach:
+          "I built two 7-slide educational carousel series and three standalone 4:5 ad posts around Solgrid's yellow, deep navy and bright blue palette—pairing bold hooks, homeowner proof and trade-specific offers so every organic post and paid ad feels like one brand.",
+        result:
+          "A cohesive social and ad creative library spanning heat pump + solar pairing, brand trust and standalone solar, roofing and heat pump promotions.",
+        hero: wide(
+          "/images/work/solgrid/hero.webp",
+          "Solgrid logo in yellow and white on deep navy",
+        ),
+        sections: [
+          {
+            kind: "trio",
+            caption: "Heat Pump + Solar series: connecting rooftop power to home heating and cooling",
+            images: [
+              post(
+                "/images/work/solgrid/heatpump-01-hook.webp",
+                "Carousel cover: What if your heating and cooling ran on sunshine?",
+              ),
+              post(
+                "/images/work/solgrid/heatpump-02-what-is.webp",
+                "Carousel slide: One system. Heats and cools.",
+              ),
+              post(
+                "/images/work/solgrid/heatpump-04-add-solar.webp",
+                "Carousel slide: Now add solar — panels, heat pump and home.",
+              ),
+            ],
+          },
+          {
+            kind: "trio",
+            caption: "Why Solgrid series: trust, 250+ homeowner reviews and bundled trades",
+            images: [
+              post(
+                "/images/work/solgrid/why-01-hook.webp",
+                "Carousel cover: The installer matters more than the panels.",
+              ),
+              post(
+                "/images/work/solgrid/why-03-proof.webp",
+                "Carousel slide: 4.9 stars and 250+ reviews from Massachusetts homeowners.",
+              ),
+              post(
+                "/images/work/solgrid/why-04-three-services.webp",
+                "Carousel slide: Three services. One team — Solar, Roofing and HVAC.",
+              ),
+            ],
+          },
+          {
+            kind: "trio",
+            caption: "Ad posts: standalone 4:5 creatives for Solar, Roofing and Heat Pumps (click to view source)",
+            images: [
+              driveAd(
+                "1MT2EVNs15kqamvAZ66qJrSpLTDf0EbaV",
+                "Solgrid paid ad post for solar installation (4:5)",
+              ),
+              driveAd(
+                "10UPFcP5FoHrk08hrF52hWLUPBv51Cpkx",
+                "Solgrid paid ad post for roofing services (4:5)",
+              ),
+              driveAd(
+                "1muBtLPA1A23LdCTLjIa76SK32ml6t0jG",
+                "Solgrid paid ad post for heat pump installation (4:5)",
+              ),
+            ],
+          },
+        ],
+        deliverables: [
+          "Heat Pump + Solar carousel",
+          "Why Solgrid carousel",
+          "Solar, Roofing & Heat Pump ad posts",
+          "Reusable slide templates",
+        ],
+      },
     },
   ] satisfies CaseStudy[],
 };
