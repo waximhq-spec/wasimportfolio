@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 /*
   Wasim Pakhtoon brand design system v3 (December 2026).
@@ -302,4 +303,9 @@
 [data-stack] > footer {
   position: sticky;
   top: var(--stick, 0px);
+}
+
+/* Lenis does the smoothing while it is running, so the browser's own smooth scroll must not stack on top */
+html.lenis-smooth {
+  scroll-behavior: auto !important;
 }
