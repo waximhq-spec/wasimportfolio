@@ -65,8 +65,7 @@ function Slide({
 
 const display = "text-[clamp(52px,7.6vw,112px)] leading-none";
 
-/** 02 · "I'm Wasim." Dark, headline anchored low, a numbered index of what I do on the right,
- * and a ghost W cropped at the right edge behind it. */
+/** 02 · "I'm Wasim." Dark, headline anchored low, a ghost W cropped at the right edge behind it. */
 export function Hello() {
   const h = story.hello;
   return (
@@ -85,34 +84,15 @@ export function Hello() {
         </span>
       }
     >
-      <div className="mt-auto grid grid-cols-1 gap-x-(--g) gap-y-12 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <h2 id="h-hello" data-reveal className={display}>
-            {h.heading}
-          </h2>
-          <p data-reveal style={delay(".08s")} className="mt-8 max-w-[38ch] text-[clamp(18px,1.8vw,26px)] leading-[1.4] text-muted-dark">
-            {h.body[0]}
-            <br />
-            {h.body[1]}
-          </p>
-        </div>
-        <ol aria-label="What I do" className="m-0 list-none p-0 lg:col-span-4 lg:col-start-9">
-          {h.index.map((item, i) => (
-            <li
-              key={item}
-              data-reveal
-              style={delay(`${0.12 + i * 0.06}s`)}
-              className="border-t border-hairline-dark last:border-b"
-            >
-              <div className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline py-[clamp(14px,1.6vw,22px)]">
-                <span className="text-[15px] font-medium tracking-[0.04em] text-muted-dark tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="text-[clamp(20px,1.9vw,28px)] leading-tight tracking-[-0.015em]">{item}</span>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <div className="mt-auto">
+        <h2 id="h-hello" data-reveal className={display}>
+          {h.heading}
+        </h2>
+        <p data-reveal style={delay(".08s")} className="mt-8 max-w-[38ch] text-[clamp(18px,1.8vw,26px)] leading-[1.4] text-muted-dark">
+          {h.body[0]}
+          <br />
+          {h.body[1]}
+        </p>
       </div>
     </Slide>
   );
