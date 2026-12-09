@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { contact, footer, site } from "@/content/site";
+import { contact, footer, nav, site } from "@/content/site";
 import { CopyEmail } from "./CopyEmail";
 
 const profiles = [
@@ -23,6 +23,10 @@ export function Contact() {
             {contact.heading} <span className="text-muted-dark">{contact.headingMuted}</span>
           </h2>
           <p className="mt-7 max-w-[44ch] text-muted-dark">{contact.intro}</p>
+          <a href={nav.cta.href} className="btn btn-light mt-9 w-full justify-center sm:w-auto">
+            {nav.cta.label}
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
 
         <div data-reveal style={{ "--d": ".15s" } as CSSProperties} className="lg:col-span-4 lg:col-start-9">
