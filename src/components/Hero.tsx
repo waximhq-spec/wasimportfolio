@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { hero, site } from "@/content/site";
+import { hero, nav, site } from "@/content/site";
 import { ArrowUpRight } from "./icons";
 import { IconLinks } from "./IconLinks";
 
@@ -75,10 +75,11 @@ export function Hero() {
           </p>
 
           <div data-reveal style={delay(".42s")} className="mt-9 flex items-center gap-3 sm:mt-10">
-            <a href="#work" className="btn btn-dark justify-center max-sm:flex-1">
-              {hero.primaryCta}
-              <ArrowUpRight />
-            </a>
+            {/* Phones: the nav CTA is inside the menu, so the hero carries it. Larger screens have it in the nav. */}
+            <Link href={nav.cta.href} className="btn btn-dark flex-1 justify-center sm:hidden">
+              {nav.cta.label}
+              <span aria-hidden="true">→</span>
+            </Link>
             <IconLinks
               links={[
                 ...(site.behance ? [{ id: "behance" as const, label: "Behance", href: site.behance }] : []),

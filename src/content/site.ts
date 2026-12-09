@@ -36,7 +36,6 @@ export const hero = {
   headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
   about: "Brand design and video editing for growing businesses.",
   availability: "Open for new projects",
-  primaryCta: "See my work",
   featuredWork: [
     {
       name: "ZeroGrid",
