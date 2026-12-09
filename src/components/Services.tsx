@@ -4,7 +4,7 @@ import { services } from "@/content/site";
 export function Services() {
   return (
     <section id="services" aria-labelledby="h-svc" className="on-light bg-paper text-ink">
-      <div className="wrap grid grid-cols-1 gap-(--g) py-[clamp(64px,8vw,120px)] lg:grid-cols-12">
+      <div className="wrap grid grid-cols-1 gap-(--g) py-[clamp(96px,12vw,176px)] lg:grid-cols-12">
         <div data-reveal className="lg:col-span-4">
           <span className="mono text-muted">{services.label}</span>
           <h2 id="h-svc" className="mt-4 text-[clamp(32px,3.4vw,48px)] leading-[1.05] tracking-[-0.02em]">
@@ -21,7 +21,7 @@ export function Services() {
               style={{ "--d": `${i * 0.08}s` } as CSSProperties}
               className="border-t border-hairline last:border-b"
             >
-              <div className="group grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-x-3 gap-y-2 py-7 transition-[padding] duration-250 hover:pl-3 sm:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-6">
+              <div className="group grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-x-3 gap-y-2 py-8 sm:py-9 transition-[padding] duration-250 hover:pl-3 sm:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-6">
                 <span className="mono text-muted">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-2xl transition-colors duration-250 group-hover:text-black">{s.name}</h3>
                 <p className="col-start-2 text-muted sm:col-start-auto">{s.summary}</p>

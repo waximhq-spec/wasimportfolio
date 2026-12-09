@@ -34,11 +34,9 @@ export const nav = {
 
 export const hero = {
   headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
-  about:
-    "I'm Wasim Pakhtoon, a brand designer and video editor for growing businesses. Identities, edits, social content and print, built to look like one company everywhere it shows up.",
+  about: "Brand design and video editing for growing businesses.",
   availability: "Open for new projects",
-  where: "Brand designer and video editor. @bywasimpakhtoon",
-  primaryCta: "Explore selected work",
+  primaryCta: "See my work",
   featuredWork: [
     {
       name: "ZeroGrid",
@@ -88,22 +86,22 @@ export const story = {
   hello: {
     label: ["Hello"],
     heading: "I'm Wasim.",
-    body: ["A brand designer and video editor.", "I help businesses look as good as they are."],
+    body: ["I help businesses look", "as good as they are."],
   },
   edit: {
     label: ["Where I", "started"],
     heading: "It Started In The Edit.",
-    intro: "Video editing was my first job. It taught me how people watch:",
+    intro: "Editing taught me how people watch.",
     points: [
-      { title: "They decide in seconds", note: "The first frame does the selling" },
-      { title: "They remember the look", note: "Not the caption" },
-      { title: "They trust consistency", note: "Same feel, every post" },
+      { title: "They decide in seconds" },
+      { title: "They remember the look" },
+      { title: "They trust consistency" },
     ],
   },
   shift: {
     label: ["The", "shift"],
     heading: ["Great Videos.", "Forgettable", "Brands."],
-    body: "I kept editing strong content for brands that looked like everyone else. So I designed the brand too.",
+    body: "So I started designing the brands too.",
   },
 } as const;
 
@@ -198,13 +196,12 @@ export const work = {
   heading: "Brands Built to Stay Consistent.",
   moreLabel: "More projects",
   moreNote: "Case study coming soon",
-  intro:
-    "Brand guidelines, identity systems and social carousels for growing businesses in energy, HVAC, production and science.",
+  intro: "Recent brand and social projects.",
   cases: [
     {
       name: "ZeroGrid",
       tag: "HVAC · Social",
-      summary: "Social media carousels and a colour palette for a heat pump and HVAC company.",
+      summary: "Instagram carousels for a heat pump company.",
       showcase: {
         id: "zerogrid",
         headline: "A calm, plain-spoken Instagram presence for a heat pump company.",
@@ -256,7 +253,7 @@ export const work = {
     {
       name: "Cinmach Productions",
       tag: "Brand identity · Instagram",
-      summary: "Identity, brand guidelines and a 50-post Instagram launch for a production house.",
+      summary: "Logo, brand guide and Instagram launch.",
       showcase: {
         id: "cinmach",
         headline: "An identity and Instagram launch for a new production house.",
@@ -305,12 +302,12 @@ export const work = {
     {
       name: "Spitzer Atomics",
       tag: "Brand guidelines · Logo pack",
-      summary: "A 20-page brand guidelines PDF and a complete logo pack.",
+      summary: "Brand guide and logo pack.",
     },
     {
       name: "Solgrid",
       tag: "Solar · Roofing · HVAC",
-      summary: "Instagram carousels and paid ad posts for a solar, roofing and HVAC installer.",
+      summary: "Carousels and ads for a solar installer.",
       showcase: {
         id: "solgrid",
         headline: "Instagram carousels and ad posts for a solar, roofing and HVAC installer.",
@@ -397,24 +394,23 @@ export const work = {
 export const services = {
   label: "What I do",
   heading: "One Look. Every Post.",
-  intro:
-    "Priced in USD per package, never hourly. Scope and revision rounds are agreed in writing before work starts.",
+  intro: "Fixed price per package, in USD.",
   items: [
     {
       name: "Brand identity",
-      summary: "Logo / Colour / Type / Guidelines",
+      summary: "Logo, colours and a brand guide",
     },
     {
       name: "Video editing",
-      summary: "Reels / Hooks / Pacing / Captions",
+      summary: "Reels and short videos",
     },
     {
       name: "Social content",
-      summary: "Carousels / Reel covers / Stories",
+      summary: "Posts, carousels and covers",
     },
     {
-      name: "Print-ready design",
-      summary: "Business cards / Flyers / Banners",
+      name: "Print design",
+      summary: "Cards, flyers and banners",
     },
   ],
   addOns: [] as string[],
@@ -423,37 +419,30 @@ export const services = {
 export const process = {
   label: "Process",
   heading: "How a Project Runs.",
-  intro:
-    "Best for growing businesses whose branding or content has drifted.",
+  intro: "",
   steps: [
     {
       name: "Brief",
-      summary:
-        "You tell me about the business and what is not working. I reply with a package, a price and a timeline.",
+      summary: "Tell me what you need. I send a price and a timeline.",
     },
     {
       name: "Concepts",
-      summary: "Once the first 50% is paid, I design initial directions for you to react to.",
+      summary: "You pay 50% and I share first designs.",
     },
-    { name: "Revisions", summary: "We refine the chosen direction within the agreed rounds." },
+    { name: "Revisions", summary: "We refine your favourite together." },
     {
       name: "Final files",
-      summary: "Every file you need, plus the rules that keep the brand consistent.",
+      summary: "You get every file, ready to use.",
     },
   ],
-  terms: [
-    { title: "USD", note: "Fixed price per package" },
-    { title: "50% upfront", note: "Balance on final delivery" },
-    { title: "Agreed rounds", note: "Revisions set in writing" },
-  ],
+  terms: [] as { title: string; note: string }[],
 } as const;
 
 export const contact = {
-  label: "Open for new projects",
+  label: "Contact",
   heading: "Let's Build",
   headingMuted: "Yours.",
-  intro:
-    "DM \"PROJECT\" on Instagram and I'll reply with next steps. Or email your business name, where your branding stands today and what you need, and I'll reply with a package, a price and a timeline.",
+  intro: "Tell me about your project. I reply within 24 hours.",
   dm: { label: "DM \"PROJECT\"", note: "Brand identity + video editing" },
   cta: { label: "Get a quote", href: "/project#start" },
 } as const;

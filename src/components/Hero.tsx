@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { hero, site } from "@/content/site";
 import { ArrowUpRight } from "./icons";
+import { IconLinks } from "./IconLinks";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 
@@ -38,21 +39,16 @@ export function Hero() {
               </figcaption>
             </figure>
 
-            <div className="flex min-w-0 flex-col items-start gap-2">
-              <span
-                data-reveal
-                style={delay(".25s")}
-                className="inline-flex items-center gap-2.5 border border-hairline py-1.5 px-3 text-sm"
-              >
-                <span className="mono">{hero.availability}</span>
-              </span>
-              <p data-reveal style={delay(".32s")} className="text-xs leading-snug text-muted sm:text-sm">
-                {hero.where}
-              </p>
-            </div>
+            <span
+              data-reveal
+              style={delay(".25s")}
+              className="inline-flex items-center gap-2.5 border border-hairline py-1.5 px-3 text-sm"
+            >
+              <span className="mono">{hero.availability}</span>
+            </span>
           </div>
 
-          <h1 className="mt-6 text-[clamp(34px,min(4.6vw,6.8svh),64px)] leading-[1.02] tracking-[-0.03em] sm:mt-8">
+          <h1 className="mt-8 text-[clamp(36px,min(4.6vw,6.8svh),64px)] leading-[1.04] tracking-[-0.03em] sm:mt-10">
             <span className="block">
               <span className="hero-line">
                 <span>{hero.headlineLines[0]}</span>
@@ -73,36 +69,24 @@ export function Hero() {
           <p
             data-reveal
             style={delay(".35s")}
-            className="mt-5 max-w-[50ch] text-base leading-[1.6] text-muted sm:mt-6 sm:text-[17px]"
+            className="mt-6 max-w-[40ch] text-lg leading-[1.5] text-muted sm:mt-7 sm:text-xl"
           >
             {hero.about}
           </p>
 
-          <div data-reveal style={delay(".42s")} className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
-            <a href="#work" className="btn btn-dark w-full justify-center sm:w-auto">
+          <div data-reveal style={delay(".42s")} className="mt-9 flex items-center gap-3 sm:mt-10">
+            <a href="#work" className="btn btn-dark justify-center max-sm:flex-1">
               {hero.primaryCta}
               <ArrowUpRight />
             </a>
-            <div className="flex flex-wrap items-center gap-2.5" aria-label="Direct profiles and email">
-              {site.behance && (
-                <a
-                  href={site.behance}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-ghost px-4"
-                >
-                  Behance <ArrowUpRight />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              )}
-              <a href={site.upwork} target="_blank" rel="noopener noreferrer" className="btn btn-ghost px-4">
-                Upwork <ArrowUpRight />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <a href={`mailto:${site.email}`} className="btn btn-ghost px-4">
-                Email <ArrowUpRight />
-              </a>
-            </div>
+            <IconLinks
+              links={[
+                ...(site.behance ? [{ id: "behance" as const, label: "Behance", href: site.behance }] : []),
+                { id: "upwork", label: "Upwork", href: site.upwork },
+                { id: "email", label: `Email ${site.email}`, href: `mailto:${site.email}` },
+              ]}
+              className="flex-nowrap"
+            />
           </div>
         </div>
 
@@ -141,20 +125,12 @@ export function Hero() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between gap-3 p-3 sm:p-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="mono text-[11px] text-muted">
-                      {item.category}
-                    </span>
-                    <span className="mono text-[11px] text-muted">
-                      {item.year}
-                    </span>
-                  </div>
+                  <span className="mono text-[11px] text-muted">{item.category}</span>
                   <div className="flex items-end justify-between gap-2">
                     <div className="min-w-0">
                       <span className="block truncate text-base leading-tight font-medium tracking-[-0.01em] text-ink">
                         {item.name}
                       </span>
-                      <span className="mt-0.5 block truncate text-xs text-muted">{item.location}</span>
                     </div>
                     <span
                       aria-hidden="true"
@@ -168,12 +144,6 @@ export function Hero() {
             ))}
           </div>
 
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-black px-3.5 py-3 text-ink-dark sm:px-4">
-            <div className="min-w-0">
-              <span className="mono block text-[11px] text-muted-dark">{hero.scopeLabel}</span>
-              <span className="mt-0.5 block text-sm font-medium text-ink-dark">{hero.scopeValue}</span>
-            </div>
-          </div>
         </aside>
       </div>
     </header>
