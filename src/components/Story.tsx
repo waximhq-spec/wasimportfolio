@@ -78,7 +78,7 @@ export function Hello() {
       backdrop={
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-0 hidden translate-x-[22%] -translate-y-1/2 text-[clamp(360px,62vw,980px)] leading-[0.8] font-medium tracking-[-0.06em] text-[#161617] select-none sm:block"
+          className="pointer-events-none absolute top-1/2 right-0 translate-x-[30%] sm:translate-x-[22%] -translate-y-1/2 text-[clamp(360px,62vw,980px)] leading-[0.8] font-medium tracking-[-0.06em] text-[#161617] select-none"
         >
           W
         </span>
