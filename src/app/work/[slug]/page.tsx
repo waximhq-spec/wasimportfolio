@@ -5,7 +5,7 @@ import { PageMotion } from "@/components/PageMotion";
 import { casePages, getCase } from "@/content/cases";
 import { site } from "@/content/site";
 
-// Static export: only the slugs listed here exist
+// Only the slugs listed here exist
 export const dynamicParams = false;
 
 export function generateStaticParams() {
