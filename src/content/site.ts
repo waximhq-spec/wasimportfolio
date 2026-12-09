@@ -29,7 +29,7 @@ export const nav = {
     { label: "Services", href: "/#services", hide: "max-sm:hidden" },
     { label: "Process", href: "/#process", hide: "max-md:hidden" },
   ],
-  cta: { label: "Start a project", href: "/project" },
+  cta: { label: "Start a project", href: "/project#start" },
 } as const;
 
 export const hero = {
@@ -455,7 +455,7 @@ export const contact = {
   intro:
     "DM \"PROJECT\" on Instagram and I'll reply with next steps. Or email your business name, where your branding stands today and what you need, and I'll reply with a package, a price and a timeline.",
   dm: { label: "DM \"PROJECT\"", note: "Brand identity + video editing" },
-  cta: { label: "Get a quote", href: "/project" },
+  cta: { label: "Get a quote", href: "/project#start" },
 } as const;
 
 export const footer = {

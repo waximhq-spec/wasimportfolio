@@ -40,6 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={inter.variable}
+      // Lets Next.js pause smooth scrolling during page changes, so new pages open at the right spot
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

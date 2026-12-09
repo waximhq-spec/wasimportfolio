@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { Footer } from "@/components/Contact";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteNav } from "@/components/SiteNav";
-import { casePages } from "@/content/cases";
 import { site } from "@/content/site";
 
 const title = "Start a Project | Wasim Pakhtoon";
@@ -20,9 +17,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-// The two featured pieces on the home page are the proof strip here too
-const proof = casePages.slice(0, 2);
-
 export default function ProjectPage() {
   return (
     <>
@@ -37,47 +31,9 @@ export default function ProjectPage() {
             </p>
           </header>
 
-          <div className="mt-[clamp(48px,7vw,96px)] grid grid-cols-1 gap-x-[clamp(32px,5vw,80px)] gap-y-16 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <QuoteForm />
-            </div>
-
-            {/* Proof strip: beside the form on desktop, below it on small screens */}
-            <aside aria-labelledby="h-proof" className="lg:col-span-4">
-              <div className="lg:sticky lg:top-28">
-                <h2 id="h-proof" className="mono border-t border-hairline pt-8 text-muted">
-                  Recent work
-                </h2>
-                <ul className="m-0 mt-6 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-1">
-                  {proof.map((item) => (
-                    <li key={item.showcase.id}>
-                      <Link
-                        href={`/work/${item.showcase.id}`}
-                        className="group block border border-hairline p-2 text-ink no-underline transition-colors duration-200 hover:border-ink"
-                      >
-                        <div className="relative aspect-[16/10] overflow-hidden bg-black">
-                          <Image
-                            src={item.showcase.hero.src}
-                            alt=""
-                            fill
-                            sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-                        </div>
-                        <div className="flex items-end justify-between gap-4 px-2 pt-4 pb-2">
-                          <div>
-                            <span className="mono text-muted">{item.tag}</span>
-                            <p className="mt-1.5 text-xl leading-tight font-medium tracking-[-0.01em]">{item.name}</p>
-                          </div>
-                          <span aria-hidden="true">→</span>
-                          <span className="sr-only">View case study</span>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
+          {/* Links to /project#start land on step 01. On large screens the margin keeps the headline in view. */}
+          <div id="start" className="mt-[clamp(48px,7vw,96px)] max-w-[960px] scroll-mt-0 lg:scroll-mt-[640px]">
+            <QuoteForm />
           </div>
         </div>
       </main>
