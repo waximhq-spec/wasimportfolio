@@ -121,7 +121,6 @@ export function Edit() {
                 </span>
                 <div>
                   <h3 className="text-[clamp(24px,2.4vw,34px)] leading-tight tracking-[-0.015em]">{p.title}</h3>
-                  <p className="mt-1 text-muted">{p.note}</p>
                 </div>
               </div>
             </li>

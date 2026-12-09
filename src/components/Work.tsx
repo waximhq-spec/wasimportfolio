@@ -10,7 +10,7 @@ const otherProjects = (work.cases as CaseStudy[]).filter((c) => !c.showcase);
 export function Work() {
   return (
     <section id="work" aria-labelledby="h-work" className="on-light bg-paper text-ink">
-      <div className="wrap py-[clamp(72px,9vw,128px)]">
+      <div className="wrap py-[clamp(96px,12vw,176px)]">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <span className="mono text-muted">{work.label}</span>
@@ -22,7 +22,7 @@ export function Work() {
         </div>
 
         {/* Case studies: the whole card is one link */}
-        <ul className="m-0 mt-12 grid list-none gap-5 p-0 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
+        <ul className="m-0 mt-14 grid list-none gap-6 p-0 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-8">
           {casePages.map((item, i) => (
             <li key={item.showcase.id} data-reveal style={{ "--d": `${i * 0.08}s` } as CSSProperties}>
               <Link
