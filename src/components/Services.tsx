@@ -30,6 +30,7 @@ export function Services() {
           ))}
         </ol>
 
+        {services.addOns.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-muted-dark lg:col-span-7 lg:col-start-6">
           <span className="mono">Also</span>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -40,6 +41,7 @@ export function Services() {
             ))}
           </ul>
         </div>
+        )}
       </div>
     </section>
   );

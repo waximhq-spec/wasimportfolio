@@ -2,6 +2,14 @@ import type { CSSProperties } from "react";
 import { contact, footer, site } from "@/content/site";
 import { CopyEmail } from "./CopyEmail";
 
+const profiles = [
+  { label: "Instagram", note: site.handle, href: site.instagram },
+  { label: "LinkedIn", note: "Profile", href: site.linkedin },
+  { label: "X", note: site.handle, href: site.x },
+  { label: "Behance", note: "Portfolio", href: site.behance },
+  { label: "Upwork", note: "Profile", href: site.upwork },
+];
+
 const row =
   "flex min-h-16 items-center justify-between gap-3 border-b border-hairline-dark text-[17px] no-underline transition-colors";
 
@@ -26,24 +34,14 @@ export function Contact() {
               <CopyEmail email={site.email} />
             </span>
           </div>
-          <a href={site.upwork} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-ink-dark`}>
-            Upwork
-            <small className="text-sm text-muted-dark">
-              Profile ↗<span className="sr-only"> (opens in a new tab)</span>
-            </small>
-          </a>
-          {site.behance ? (
-            <a href={site.behance} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-ink-dark`}>
-              Behance
+          {profiles.map((p) => (
+            <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-ink-dark`}>
+              {p.label}
               <small className="text-sm text-muted-dark">
-                Portfolio ↗<span className="sr-only"> (opens in a new tab)</span>
+                {p.note} ↗<span className="sr-only"> (opens in a new tab)</span>
               </small>
             </a>
-          ) : (
-            <div className={row}>
-              Behance <small className="text-sm text-muted-dark">Add link</small>
-            </div>
-          )}
+          ))}
         </div>
       </div>
     </section>

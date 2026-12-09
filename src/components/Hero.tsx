@@ -173,13 +173,6 @@ export function Hero() {
               <span className="mono block text-[11px] text-muted-dark">{hero.scopeLabel}</span>
               <span className="mt-0.5 block text-sm font-medium text-ink-dark">{hero.scopeValue}</span>
             </div>
-            <ul className="m-0 flex list-none items-center gap-1 p-0" aria-label="Client regions">
-              {hero.regions.map((r) => (
-                <li key={r} className="mono border border-hairline-dark px-2 py-1 text-[11px] text-ink-dark">
-                  {r}
-                </li>
-              ))}
-            </ul>
           </div>
         </aside>
       </div>

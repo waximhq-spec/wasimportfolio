@@ -87,7 +87,6 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
     { label: "Client", value: item.name },
     { label: "Services", value: s.services.join(", ") },
     { label: "Year", value: String(s.year) },
-    { label: "Location", value: s.location },
   ];
 
   return (
@@ -103,7 +102,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
             <span aria-hidden="true">←</span> All work
           </Link>
           <span className="mono text-muted">
-            Case study · {s.location}
+            Case study · {s.year}
           </span>
         </div>
 
@@ -127,7 +126,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
 
         <dl
           data-reveal
-          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-hairline py-6 sm:mt-16 sm:grid-cols-4 sm:py-8"
+          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-hairline py-6 sm:mt-16 sm:grid-cols-3 sm:py-8"
         >
           {facts.map((f) => (
             <div key={f.label}>
