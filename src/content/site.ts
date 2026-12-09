@@ -89,6 +89,7 @@ export const story = {
     label: ["Hello"],
     heading: "I'm Wasim.",
     body: ["A brand designer and video editor.", "I help businesses look as good as they are."],
+    index: ["Brand identity", "Video editing", "Social content", "Print design"],
   },
   edit: {
     label: ["Where I", "started"],
