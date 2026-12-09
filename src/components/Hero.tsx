@@ -2,11 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { hero, site } from "@/content/site";
-import { ArrowUpRight, BriefcaseIcon, MailIcon } from "./icons";
+import { ArrowUpRight } from "./icons";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
-const mailIconBtn =
-  "grid size-12 shrink-0 place-items-center rounded-full border border-hairline bg-white text-accent transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink";
 
 /**
  * Editorial two-column hero: personal introduction + primary CTA on the left,
@@ -17,7 +15,7 @@ export function Hero() {
     // Top padding leaves room for the fixed pill nav (SiteNav)
     <header
       id="top"
-      className="on-light relative flex min-h-svh flex-col bg-white px-(--m) pt-20 text-ink sm:pt-24"
+      className="on-light relative flex min-h-svh flex-col bg-paper px-(--m) pt-20 text-ink sm:pt-24"
     >
       <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 content-center items-center gap-x-(--g) gap-y-10 py-6 sm:py-[clamp(20px,4svh,48px)] lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14">
         {/* Left column: portrait, availability, location, editorial headline, intro & CTAs */}
@@ -29,10 +27,10 @@ export function Hero() {
                   src="/images/portrait.jpg"
                   width={900}
                   height={1599}
-                  alt="Portrait of Wasim Fayaz"
+                  alt="Portrait of Wasim Pakhtoon"
                   preload
                   sizes="(min-width: 1024px) 96px, 88px"
-                  className="size-full object-cover object-[50%_28%]"
+                  className="size-full object-cover object-[50%_28%] grayscale"
                 />
               </div>
               <figcaption className="sr-only">
@@ -44,12 +42,9 @@ export function Hero() {
               <span
                 data-reveal
                 style={delay(".25s")}
-                className="inline-flex items-center gap-2.5 rounded-full bg-surface py-1.5 pr-3.5 pl-2.5 text-sm"
+                className="inline-flex items-center gap-2.5 border border-hairline py-1.5 px-3 text-sm"
               >
-                <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center text-accent">
-                  <BriefcaseIcon className="size-4" />
-                </span>
-                <span>{hero.availability}</span>
+                <span className="mono">{hero.availability}</span>
               </span>
               <p data-reveal style={delay(".32s")} className="text-xs leading-snug text-muted sm:text-sm">
                 {hero.where}
@@ -69,7 +64,7 @@ export function Hero() {
               </span>
             </span>
             <span className="block">
-              <span className="hero-line text-accent" style={delay(".14s")}>
+              <span className="hero-line text-muted" style={delay(".14s")}>
                 <span>{hero.headlineLines[2]}</span>
               </span>
             </span>
@@ -88,7 +83,7 @@ export function Hero() {
               {hero.primaryCta}
               <ArrowUpRight />
             </a>
-            <div className="flex items-center gap-2.5" aria-label="Direct profiles and email">
+            <div className="flex flex-wrap items-center gap-2.5" aria-label="Direct profiles and email">
               {site.behance && (
                 <a
                   href={site.behance}
@@ -104,13 +99,8 @@ export function Hero() {
                 Upwork <ArrowUpRight />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <a
-                href={`mailto:${site.email}`}
-                aria-label={`Email ${site.email}`}
-                title={`Email ${site.email}`}
-                className={mailIconBtn}
-              >
-                <MailIcon className="size-6" />
+              <a href={`mailto:${site.email}`} className="btn btn-ghost px-4">
+                Email <ArrowUpRight />
               </a>
             </div>
           </div>
@@ -121,13 +111,13 @@ export function Hero() {
           aria-label="Selected work showcase"
           data-reveal
           style={delay(".45s")}
-          className="flex flex-col rounded-2xl bg-surface p-3.5 sm:p-4 lg:col-span-6"
+          className="flex flex-col border border-hairline p-3.5 sm:p-4 lg:col-span-6"
         >
           <div className="flex items-center justify-between gap-2 px-0.5">
-            <span className="mono text-accent">Selected work</span>
+            <span className="mono text-muted">Selected work</span>
             <Link
               href="/#work"
-              className="mono inline-flex items-center gap-1.5 text-ink no-underline transition-colors hover:text-accent"
+              className="mono inline-flex items-center gap-1.5 text-ink no-underline transition-colors hover:text-muted"
             >
               All projects <span aria-hidden="true">↓</span>
             </Link>
@@ -138,7 +128,7 @@ export function Hero() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex flex-col overflow-hidden rounded-xl bg-white no-underline transition-colors duration-250"
+                className="group flex flex-col overflow-hidden border border-hairline bg-paper no-underline transition-colors duration-250 hover:border-ink"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-ink">
                   <Image
@@ -161,14 +151,14 @@ export function Hero() {
                   </div>
                   <div className="flex items-end justify-between gap-2">
                     <div className="min-w-0">
-                      <span className="block truncate text-base leading-tight font-semibold tracking-[-0.01em] text-ink">
+                      <span className="block truncate text-base leading-tight font-medium tracking-[-0.01em] text-ink">
                         {item.name}
                       </span>
                       <span className="mt-0.5 block truncate text-xs text-muted">{item.location}</span>
                     </div>
                     <span
                       aria-hidden="true"
-                      className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-white transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-black"
+                      className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-paper transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-black"
                     >
                       <ArrowUpRight className="size-3.5" />
                     </span>
@@ -180,12 +170,12 @@ export function Hero() {
 
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-black px-3.5 py-3 text-ink-dark sm:px-4">
             <div className="min-w-0">
-              <span className="mono block text-[11px] text-accent-dark">{hero.scopeLabel}</span>
+              <span className="mono block text-[11px] text-muted-dark">{hero.scopeLabel}</span>
               <span className="mt-0.5 block text-sm font-medium text-ink-dark">{hero.scopeValue}</span>
             </div>
             <ul className="m-0 flex list-none items-center gap-1 p-0" aria-label="Client regions">
               {hero.regions.map((r) => (
-                <li key={r} className="mono rounded-full bg-surface-dark px-2.5 py-1 text-[11px] text-ink-dark">
+                <li key={r} className="mono border border-hairline-dark px-2 py-1 text-[11px] text-ink-dark">
                   {r}
                 </li>
               ))}

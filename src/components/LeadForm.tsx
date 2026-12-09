@@ -46,9 +46,9 @@ export function LeadForm({ className }: { className?: string }) {
 
   if (status === "sent") {
     return (
-      <div className={`rounded-sm bg-white p-5 ${className ?? ""}`} role="status">
+      <div className={`rounded-sm bg-paper p-5 ${className ?? ""}`} role="status">
         <span className="mono flex items-center gap-2.5 text-ink">
-          <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
+          <span aria-hidden="true" className="size-2 rounded-full bg-ink" />
           Received
         </span>
         <p className="mt-2 text-ink">{leadForm.success}</p>
@@ -57,8 +57,8 @@ export function LeadForm({ className }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={`@container rounded-sm bg-white p-4 sm:p-5 ${className ?? ""}`}>
-      <p className="mb-3 hidden text-lg leading-tight font-bold tracking-[-0.02em] text-ink sm:block">
+    <form onSubmit={onSubmit} className={`@container rounded-sm bg-paper p-4 sm:p-5 ${className ?? ""}`}>
+      <p className="mb-3 hidden text-lg leading-tight font-medium tracking-[-0.02em] text-ink sm:block">
         {leadForm.label}
       </p>
 
@@ -76,7 +76,7 @@ export function LeadForm({ className }: { className?: string }) {
           inputMode="email"
           spellCheck={false}
           placeholder={leadForm.emailPlaceholder}
-          className="min-h-12 min-w-0 flex-1 rounded-full border border-hairline bg-surface px-4 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+          className="min-h-12 min-w-0 flex-1 rounded-full border border-hairline bg-paper px-4 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink"
         />
         <button
           type="submit"
@@ -103,7 +103,7 @@ export function LeadForm({ className }: { className?: string }) {
           {leadForm.needs.map((need) => (
             <label key={need} className="relative shrink-0 cursor-pointer whitespace-nowrap">
               <input type="radio" name="need" value={need} className="peer sr-only" />
-              <span className="flex min-h-11 items-center rounded-full border border-hairline px-3.5 text-sm text-ink transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+              <span className="flex min-h-11 items-center rounded-full border border-hairline px-3.5 text-sm text-ink transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
                 {need}
               </span>
             </label>
@@ -118,7 +118,7 @@ export function LeadForm({ className }: { className?: string }) {
         {status === "error" ? (
           <>
             {leadForm.error}{" "}
-            <a href={`mailto:${site.email}`} className="text-accent underline">
+            <a href={`mailto:${site.email}`} className="text-muted underline">
               {site.email}
             </a>
             .

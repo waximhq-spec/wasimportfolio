@@ -22,7 +22,7 @@ export function Strip() {
           Scroll down
           <i
             aria-hidden="true"
-            className="grid size-5 place-items-center rounded-full bg-ink text-xs not-italic text-white transition-[translate] duration-250 group-hover:translate-y-[3px]"
+            className="grid size-5 place-items-center rounded-full bg-ink text-xs not-italic text-paper transition-[translate] duration-250 group-hover:translate-y-[3px]"
           >
             ↓
           </i>
@@ -45,7 +45,7 @@ export function Statement() {
           data-words
           className="mx-auto max-w-[24ch] text-[clamp(28px,3.6vw,52px)] leading-[1.12] tracking-[-0.03em]"
         >
-          <Words text={statement.lead} highlight={statement.highlight} /> <Words text={statement.rest} />
+          <Words text={statement.lead} /> <Words text={statement.rest} />
         </h2>
         <p data-reveal className="mx-auto mt-14 max-w-[40ch]">
           {statement.body} <span className="text-muted">{statement.bodyMuted}</span>

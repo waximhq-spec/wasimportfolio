@@ -89,17 +89,17 @@ export function QuoteModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="on-light w-full max-w-[580px] overflow-hidden rounded-2xl bg-white text-ink ring-1 ring-hairline"
+        className="on-light w-full max-w-[580px] overflow-hidden rounded-2xl bg-paper text-ink ring-1 ring-hairline"
       >
         <div className="flex items-center justify-between border-b border-hairline px-4 py-3 sm:px-5">
-          <span id={titleId} className="mono text-accent">
+          <span id={titleId} className="mono text-muted">
             {quoteModal.title}
           </span>
           <button
             type="button"
             onClick={closeModal}
             aria-label="Close quote form"
-            className="grid size-9 cursor-pointer place-items-center rounded-full bg-surface text-lg leading-none text-ink transition-colors hover:bg-hairline"
+            className="grid size-9 cursor-pointer place-items-center rounded-full border border-hairline bg-paper text-lg leading-none text-ink transition-colors hover:border-ink"
           >
             ×
           </button>

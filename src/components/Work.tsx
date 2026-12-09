@@ -9,11 +9,11 @@ const otherProjects = (work.cases as CaseStudy[]).filter((c) => !c.showcase);
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="h-work" className="on-light bg-white text-ink">
+    <section id="work" aria-labelledby="h-work" className="on-light bg-paper text-ink">
       <div className="wrap py-[clamp(72px,9vw,128px)]">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <span className="mono text-accent">{work.label}</span>
+            <span className="mono text-muted">{work.label}</span>
             <h2 id="h-work" className="mt-4 max-w-[16ch] text-[clamp(36px,4.6vw,64px)] leading-[1.02] tracking-[-0.02em]">
               {work.heading}
             </h2>
@@ -27,9 +27,9 @@ export function Work() {
             <li key={item.showcase.id} data-reveal style={{ "--d": `${i * 0.08}s` } as CSSProperties}>
               <Link
                 href={`/work/${item.showcase.id}`}
-                className="group flex h-full flex-col rounded-2xl bg-surface p-2 text-ink no-underline transition-colors duration-250"
+                className="group flex h-full flex-col border border-hairline bg-paper p-2 text-ink no-underline transition-colors duration-250 hover:border-ink"
               >
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-surface">
+                <div className="relative aspect-[16/10] overflow-hidden bg-black">
                   <Image
                     src={item.showcase.hero.src}
                     alt=""
@@ -47,7 +47,7 @@ export function Work() {
                   <span className="font-medium">View case study</span>
                   <span
                     aria-hidden="true"
-                    className="grid size-11 place-items-center rounded-full bg-ink text-white transition-[transform,background-color] duration-250 group-hover:translate-x-1 group-hover:bg-black"
+                    className="grid size-11 place-items-center rounded-full bg-ink text-paper transition-[transform,background-color] duration-250 group-hover:translate-x-1 group-hover:bg-black"
                   >
                     →
                   </span>
@@ -70,7 +70,7 @@ export function Work() {
                   key={p.name}
                   className="grid gap-1 border-b border-hairline py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline sm:gap-6"
                 >
-                  <span className="text-xl font-semibold tracking-[-0.01em]">{p.name}</span>
+                  <span className="text-xl font-medium tracking-[-0.01em]">{p.name}</span>
                   <span className="mono text-muted">{p.tag}</span>
                   <span className="text-muted">{p.summary}</span>
                 </li>

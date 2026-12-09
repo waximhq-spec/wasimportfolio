@@ -13,7 +13,7 @@ export function Marquee({ words }: { words: readonly string[] }) {
           {[...words, ...words].map((word, i) => (
             <span
               key={i}
-              className="inline-flex items-center gap-12 pr-12 text-[clamp(22px,2.4vw,34px)] leading-none font-bold tracking-[-0.02em] text-muted after:size-1.5 after:rounded-full after:bg-accent after:content-['']"
+              className="inline-flex items-center gap-12 pr-12 text-[clamp(22px,2.4vw,34px)] leading-none font-medium tracking-[-0.02em] text-muted after:size-1.5 after:rounded-full after:bg-ink after:content-['']"
             >
               {word}
             </span>

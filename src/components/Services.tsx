@@ -6,7 +6,7 @@ export function Services() {
     <section id="services" aria-labelledby="h-svc" className="on-dark bg-black text-ink-dark">
       <div className="wrap grid grid-cols-1 gap-(--g) py-[clamp(64px,8vw,120px)] lg:grid-cols-12">
         <div data-reveal className="lg:col-span-4">
-          <span className="mono text-accent-dark">{services.label}</span>
+          <span className="mono text-muted-dark">{services.label}</span>
           <h2 id="h-svc" className="mt-4 text-[clamp(32px,3.4vw,48px)] leading-[1.05] tracking-[-0.02em]">
             {services.heading}
           </h2>
@@ -22,8 +22,8 @@ export function Services() {
               className="border-t border-hairline-dark last:border-b"
             >
               <div className="group grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-x-3 gap-y-2 py-7 transition-[padding] duration-250 hover:pl-3 sm:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-6">
-                <span className="mono text-accent-dark">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-2xl transition-colors duration-250 group-hover:text-white">{s.name}</h3>
+                <span className="mono text-muted-dark">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-2xl transition-colors duration-250 group-hover:text-paper">{s.name}</h3>
                 <p className="col-start-2 text-muted-dark sm:col-start-auto">{s.summary}</p>
               </div>
             </li>

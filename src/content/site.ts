@@ -4,9 +4,9 @@
  */
 
 export const site = {
-  name: "Wasim Fayaz",
+  name: "Wasim Pakhtoon",
   role: "Brand designer",
-  title: "Wasim Fayaz — Brand Design",
+  title: "Wasim Pakhtoon — Brand Design",
   description:
     "Brand identity, social media design and editable brand kits for small businesses, startups and agencies in the US and the Gulf.",
   /** Shown as the hero superscript, e.g. ('26) */
@@ -29,9 +29,9 @@ export const nav = {
 } as const;
 
 export const hero = {
-  headlineLines: ["Building brands", "that look like", "they mean business."],
+  headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
   about:
-    "I'm Wasim Fayaz, an independent brand designer helping businesses build distinctive identities, cohesive visual systems and content that makes them stand out.",
+    "I'm Wasim Pakhtoon, an independent brand designer helping businesses build distinctive identities, cohesive visual systems and content that makes them stand out.",
   availability: "Taking select brand projects",
   where: "Based in India. Working with clients in the US and the Gulf.",
   primaryCta: "Explore selected work",
@@ -101,8 +101,6 @@ export const tools = {
 
 export const statement = {
   lead: "Strong brands come from clear rules, not just nice visuals.",
-  /** Words in `lead` set in the navy accent (the one highlighted phrase) */
-  highlight: ["clear", "rules"],
   rest: "Every logo, post and template I design is built to look like the same company, wherever it shows up.",
   body: "Identity, social media and brand kits, from first concept to final files.",
   bodyMuted: "Built for small businesses that are growing.",
@@ -170,7 +168,7 @@ const driveAd = (id: string, alt: string): WorkImage => ({
 // Check you have permission to show each client's work publicly before adding images.
 export const work = {
   label: "Selected work",
-  heading: "Brands built to stay consistent.",
+  heading: "Brands Built to Stay Consistent.",
   moreLabel: "More projects",
   moreNote: "Case study coming soon",
   intro:
@@ -377,7 +375,7 @@ export const work = {
 
 export const services = {
   label: "Services",
-  heading: "Three packages, fixed scope.",
+  heading: "Three Packages, Fixed Scope.",
   intro:
     "Priced in USD per package, never hourly. Scope and revision rounds are agreed in writing before work starts.",
   items: [
@@ -399,7 +397,7 @@ export const services = {
 
 export const process = {
   label: "Process",
-  heading: "How a project runs.",
+  heading: "How a Project Runs.",
   intro:
     "Best for solar, roofing and HVAC companies, creative agencies, startups and new businesses whose branding has drifted.",
   steps: [
@@ -427,8 +425,8 @@ export const process = {
 
 export const contact = {
   label: "Contact",
-  heading: "Let's build",
-  headingMuted: "your brand.",
+  heading: "Let's Build",
+  headingMuted: "Your Brand.",
   intro:
     "Send your business name, where your branding stands today and what you need. I'll reply with a package, a price and a timeline.",
 } as const;

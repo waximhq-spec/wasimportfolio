@@ -57,15 +57,15 @@ export function CookieBanner() {
   return (
     <aside
       aria-label="Cookie consent"
-      className="on-light fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-hairline bg-white p-5 text-ink sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[380px]"
+      className="on-light fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-hairline bg-paper p-5 text-ink sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[380px]"
     >
-      <span className="mono block text-accent">{cookieConsent.label}</span>
+      <span className="mono block text-muted">{cookieConsent.label}</span>
       <p className="mt-2 text-sm leading-relaxed text-muted">{cookieConsent.body}</p>
       <div className="mt-4 flex items-center gap-2">
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="min-h-10 flex-1 cursor-pointer rounded-full bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-black"
+          className="min-h-10 flex-1 cursor-pointer rounded-full bg-ink px-4 text-sm font-medium text-paper transition-colors hover:bg-black"
         >
           {cookieConsent.accept}
         </button>

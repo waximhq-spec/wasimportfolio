@@ -12,7 +12,7 @@ const delay = (d: string) => ({ "--d": d }) as CSSProperties;
 function Gallery({ section }: { section: GallerySection }) {
   if (section.kind === "trio") {
     return (
-      <figure data-reveal className="m-0 mt-6 rounded-2xl bg-surface px-0 py-8 sm:mt-8 sm:p-10 lg:p-14">
+      <figure data-reveal className="m-0 mt-6 border border-hairline px-0 py-8 sm:mt-8 sm:p-10 lg:p-14">
         <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {section.images.map((img) =>
             img.href ? (
@@ -21,7 +21,7 @@ function Gallery({ section }: { section: GallerySection }) {
                 href={img.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group relative block aspect-[4/5] w-[72%] shrink-0 snap-center overflow-hidden rounded-xl bg-surface sm:w-full`}
+                className={`group relative block aspect-[4/5] w-[72%] shrink-0 snap-center overflow-hidden bg-black sm:w-full`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -35,7 +35,7 @@ function Gallery({ section }: { section: GallerySection }) {
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-ink/85 text-white backdrop-blur-xs transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-black"
+                  className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-ink/85 text-paper transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-black"
                 >
                   <ArrowUpRight className="size-3.5" />
                 </span>
@@ -71,7 +71,7 @@ function Gallery({ section }: { section: GallerySection }) {
             width={img.width}
             height={img.height}
             sizes="(min-width: 1200px) 588px, 50vw"
-            className="h-auto w-full rounded-2xl bg-surface"
+            className="h-auto w-full"
           />
         ))}
       </div>
@@ -91,7 +91,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
   ];
 
   return (
-    <div className="on-light min-h-svh bg-white text-ink">
+    <div className="on-light min-h-svh bg-paper text-ink">
       <SiteNav current="Work" />
 
       <main className="mx-auto w-full max-w-[1200px] px-(--m) pt-24 sm:pt-32">
@@ -102,7 +102,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
           >
             <span aria-hidden="true">←</span> All work
           </Link>
-          <span className="mono text-accent">
+          <span className="mono text-muted">
             Case study · {s.location}
           </span>
         </div>
@@ -127,7 +127,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
 
         <dl
           data-reveal
-          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 rounded-2xl bg-surface p-6 sm:mt-16 sm:grid-cols-4 sm:p-8"
+          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-hairline py-6 sm:mt-16 sm:grid-cols-4 sm:py-8"
         >
           {facts.map((f) => (
             <div key={f.label}>
@@ -192,9 +192,9 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
           aria-labelledby="h-cta"
           className="on-dark mt-16 rounded-2xl bg-black px-6 py-14 text-center text-ink-dark sm:mt-24 sm:px-14 sm:py-20"
         >
-          <span className="mono text-accent-dark">Start a project</span>
+          <span className="mono text-muted-dark">Start a project</span>
           <h2 id="h-cta" className="mx-auto mt-4 max-w-[18ch] text-[clamp(32px,4.4vw,56px)] leading-[1.05] tracking-[-0.02em]">
-            Want a brand that stays this consistent?
+            Want a Brand That Stays This Consistent?
           </h2>
           <p className="mx-auto mt-5 max-w-[46ch] text-muted-dark">
             Tell me where your brand stands today. I&apos;ll email you a package, a fixed price in USD and a timeline.
@@ -211,17 +211,17 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
 
         <Link
           href={`/work/${next.showcase.id}`}
-          className="group mt-4 flex items-center justify-between gap-6 rounded-2xl border border-hairline p-6 no-underline transition-colors hover:bg-surface sm:mt-6 sm:p-8"
+          className="group mt-4 flex items-center justify-between gap-6 rounded-2xl border border-hairline p-6 no-underline transition-colors hover:border-ink sm:mt-6 sm:p-8"
         >
           <span>
             <span className="mono block text-muted">Next case study</span>
-            <span className="mt-2 block text-[clamp(24px,3vw,36px)] leading-tight font-bold tracking-[-0.025em]">
+            <span className="mt-2 block text-[clamp(24px,3vw,36px)] leading-tight font-medium tracking-[-0.025em]">
               {next.name}
             </span>
           </span>
           <span
             aria-hidden="true"
-            className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-1"
+            className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-paper transition-transform group-hover:translate-x-1"
           >
             →
           </span>
