@@ -86,13 +86,12 @@ export const leadForm = {
 /** The scroll story after the hero, taken from the "Let's Create Together" carousel (post 01). */
 export const story = {
   hello: {
-    label: "Hello",
+    label: ["Hello"],
     heading: "I'm Wasim.",
     body: ["A brand designer and video editor.", "I help businesses look as good as they are."],
-    image: { src: "/images/story/lens.webp", alt: "A camera lens on black, black and white", width: 1080, height: 680 },
   },
   edit: {
-    label: "Where I started",
+    label: ["Where I", "started"],
     heading: "It Started In The Edit.",
     intro: "Video editing was my first job. It taught me how people watch:",
     points: [
@@ -102,10 +101,9 @@ export const story = {
     ],
   },
   shift: {
-    label: "The shift",
-    heading: ["Great Videos.", "Forgettable Brands."],
+    label: ["The", "shift"],
+    heading: ["Great Videos.", "Forgettable", "Brands."],
     body: "I kept editing strong content for brands that looked like everyone else. So I designed the brand too.",
-    image: { src: "/images/story/film.webp", alt: "A strip of film beside a marble cube on black, black and white", width: 1080, height: 560 },
   },
 } as const;
 
