@@ -4,11 +4,10 @@ import { useEffect } from "react";
 import { getLenis } from "@/lib/smooth";
 
 /**
- * Stacked scroll: every panel in `[data-stack]` is sticky, so the next section slides
- * over the one before it, which stays put underneath. A panel taller than the screen
- * scrolls all the way to its bottom first, then pins there (its sticky `top` is
- * negative by the overflow). Hash links jump to a panel's resting place, not to where
- * a pinned panel happens to sit.
+ * Scroll helper for the home page panels in `[data-stack]`. Only "I'm Wasim." (#about) is sticky
+ * (see globals.css), so "It Started In The Edit." slides over it; every other panel scrolls normally.
+ * `--stick` lets a pinned panel taller than the screen scroll to its bottom before it pins.
+ * Hash links jump to a panel's resting place, not to where a pinned panel happens to sit.
  */
 export function StackScroll() {
   useEffect(() => {
