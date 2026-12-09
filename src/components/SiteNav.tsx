@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav, site } from "@/content/site";
 import { HomeIcon } from "./icons";
+import { MobileMenu } from "./MobileMenu";
 
 /**
  * Fixed top bar on every page: name mark on the left, links and quote button on the right,
@@ -39,7 +40,7 @@ export function SiteNav({ current, isHome = false }: { current?: string; isHome?
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`${link} ${active ? "text-ink" : "text-muted"} ${"hide" in item ? item.hide : ""}`}
+                className={`${link} ${active ? "text-ink" : "text-muted"} max-sm:hidden ${"hide" in item ? item.hide : ""}`}
               >
                 {item.label}
               </Link>
@@ -48,10 +49,11 @@ export function SiteNav({ current, isHome = false }: { current?: string; isHome?
           <Link
             href={nav.cta.href}
             aria-current={current === nav.cta.label ? "page" : undefined}
-            className="ml-2 flex min-h-11 items-center whitespace-nowrap bg-ink px-4 text-sm font-medium text-paper no-underline transition-colors hover:bg-black"
+            className="ml-2 flex min-h-11 items-center whitespace-nowrap max-sm:hidden bg-ink px-4 text-sm font-medium text-paper no-underline transition-colors hover:bg-black"
           >
             {nav.cta.label} <span aria-hidden="true" className="ml-2">→</span>
           </Link>
+          <MobileMenu current={current} />
         </div>
       </nav>
     </header>
