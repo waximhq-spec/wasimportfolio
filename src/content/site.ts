@@ -4,23 +4,27 @@
  */
 
 export const site = {
-  name: "Wasim Fayaz",
-  role: "Brand designer",
-  title: "Wasim Fayaz — Brand Design",
+  name: "Wasim Pakhtoon",
+  role: "Brand designer and video editor",
+  title: "Wasim Pakhtoon — Brand Design and Video Editing",
   description:
-    "Brand identity, social media design and editable brand kits for small businesses, startups and agencies in the US and the Gulf.",
+    "Brand designer and video editor for growing businesses: brand identity, video editing, social content and print-ready design.",
   /** Shown as the hero superscript, e.g. ('26) */
   year: 2026,
-  location: "India",
 
   email: "contact@wasimpakhtoon.com",
   upwork: "https://www.upwork.com/freelancers/~018ec59ae676bb269f",
   behance: "https://www.behance.net/wasimpakhtoon",
+  handle: "@bywasimpakhtoon",
+  instagram: "https://www.instagram.com/bywasimpakhtoon",
+  linkedin: "https://www.linkedin.com/in/wasimpakhtoon",
+  x: "https://x.com/bywasimpakhtoon",
 } as const;
 
 /** Floating pill nav, used on every page. `hide` drops a link on narrow screens to keep the pill on one line. */
 export const nav = {
   links: [
+    { label: "About", href: "/#about", hide: "max-md:hidden" },
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services", hide: "max-sm:hidden" },
     { label: "Process", href: "/#process", hide: "max-md:hidden" },
@@ -29,18 +33,18 @@ export const nav = {
 } as const;
 
 export const hero = {
-  headlineLines: ["Building brands", "that look like", "they mean business."],
+  headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
   about:
-    "I'm Wasim Fayaz, an independent brand designer helping businesses build distinctive identities, cohesive visual systems and content that makes them stand out.",
-  availability: "Taking select brand projects",
-  where: "Based in India. Working with clients in the US and the Gulf.",
+    "I'm Wasim Pakhtoon, a brand designer and video editor for growing businesses. Identities, edits, social content and print, built to look like one company everywhere it shows up.",
+  availability: "Open for new projects",
+  where: "Brand designer and video editor. @bywasimpakhtoon",
   primaryCta: "Explore selected work",
   featuredWork: [
     {
       name: "ZeroGrid",
       category: "Social · HVAC",
       year: 2026,
-      location: "Massachusetts, US",
+      location: "Carousels and colour palette",
       href: "/work/zerogrid",
       image: "/images/work/zerogrid/massave-01-hi-were-zerogrid.webp",
       alt: "ZeroGrid Instagram carousel cover on deep green",
@@ -49,15 +53,14 @@ export const hero = {
       name: "Cinmach Productions",
       category: "Identity · Launch",
       year: 2026,
-      location: "Manama, Bahrain",
+      location: "Identity and Instagram launch",
       href: "/work/cinmach",
       image: "/images/work/cinmach/03-twelve-services-three-jobs.webp",
       alt: "Cinmach Productions Instagram launch graphic",
     },
   ],
   scopeLabel: "Fixed-scope USD",
-  scopeValue: "Identity · Social · Brand kits",
-  regions: ["US", "UAE", "KSA", "BH"],
+  scopeValue: "Identity · Video · Social · Print",
 } as const;
 
 /**
@@ -72,7 +75,7 @@ export const leadForm = {
   emailLabel: "Work email",
   emailPlaceholder: "you@work.com",
   needLabel: "What do you need?",
-  needs: ["Brand identity", "Social media design", "Editable brand kit", "Not sure yet"],
+  needs: ["Brand identity", "Video editing", "Social content", "Print-ready design", "Not sure yet"],
   submit: "Get my quote",
   submitShort: "Get quote",
   note: "Email only. No calls, no spam. Quotes in USD.",
@@ -80,8 +83,32 @@ export const leadForm = {
   error: "That didn't send. Please email me directly at",
 } as const;
 
+/** The scroll story after the hero, taken from the "Let's Create Together" carousel (post 01). */
+export const story = {
+  hello: {
+    label: ["Hello"],
+    heading: "I'm Wasim.",
+    body: ["A brand designer and video editor.", "I help businesses look as good as they are."],
+  },
+  edit: {
+    label: ["Where I", "started"],
+    heading: "It Started In The Edit.",
+    intro: "Video editing was my first job. It taught me how people watch:",
+    points: [
+      { title: "They decide in seconds", note: "The first frame does the selling" },
+      { title: "They remember the look", note: "Not the caption" },
+      { title: "They trust consistency", note: "Same feel, every post" },
+    ],
+  },
+  shift: {
+    label: ["The", "shift"],
+    heading: ["Great Videos.", "Forgettable", "Brands."],
+    body: "I kept editing strong content for brands that looked like everyone else. So I designed the brand too.",
+  },
+} as const;
+
 export const strip = {
-  left: "Brand · Social · Kits",
+  left: "Brand · Video · Social · Print",
   right: "Fixed price · USD",
 } as const;
 
@@ -102,17 +129,17 @@ export const tools = {
 export const statement = {
   lead: "Strong brands come from clear rules, not just nice visuals.",
   rest: "Every logo, post and template I design is built to look like the same company, wherever it shows up.",
-  body: "Identity, social media and brand kits, from first concept to final files.",
-  bodyMuted: "Built for small businesses that are growing.",
+  body: "Brand identity, video editing, social content and print, from first concept to final files.",
+  bodyMuted: "Built for growing businesses.",
 } as const;
 
 export const marqueeWords = [
   "Brand identity",
+  "Video editing",
+  "Social content",
+  "Print-ready design",
   "Brand guidelines",
-  "Social media design",
-  "Instagram carousels",
-  "Editable brand kits",
-  "Logo design",
+  "Carousels and covers",
 ] as const;
 
 export type CaseStudy = {
@@ -168,24 +195,24 @@ const driveAd = (id: string, alt: string): WorkImage => ({
 // Check you have permission to show each client's work publicly before adding images.
 export const work = {
   label: "Selected work",
-  heading: "Brands built to stay consistent.",
+  heading: "Brands Built to Stay Consistent.",
   moreLabel: "More projects",
   moreNote: "Case study coming soon",
   intro:
-    "Brand guidelines, identity systems and social carousels, for clients in energy, HVAC, production and technology.",
+    "Brand guidelines, identity systems and social carousels for growing businesses in energy, HVAC, production and science.",
   cases: [
     {
       name: "ZeroGrid",
-      tag: "HVAC · Massachusetts",
+      tag: "HVAC · Social",
       summary: "Social media carousels and a colour palette for a heat pump and HVAC company.",
       showcase: {
         id: "zerogrid",
-        headline: "A calm, plain-spoken Instagram presence for a Massachusetts heat pump company.",
+        headline: "A calm, plain-spoken Instagram presence for a heat pump company.",
         services: ["Social media design", "Colour palette"],
         year: 2026,
-        location: "Massachusetts, USA",
+        location: "",
         challenge:
-          "ZeroGrid installs heat pumps and HVAC systems across Massachusetts. Homeowners looking into Mass Save rebates meet a lot of jargon, and most HVAC feeds look alike. ZeroGrid needed a social presence that felt local, calm and easy to trust, built on their deep green and cream palette.",
+          "ZeroGrid installs heat pumps and HVAC systems for homes and businesses. Homeowners looking into heat pump rebates meet a lot of jargon, and most HVAC feeds look alike. ZeroGrid needed a social presence that felt local, calm and easy to trust, built on their deep green and cream palette.",
         approach:
           "I built a carousel system on one fixed grid: a single headline per slide, a small monospace label for context and the brand green used sparingly. A Mass Save series introduces the team and what they install. A second series tells the story behind the logo: the Z, the sphere and the bolt.",
         result:
@@ -229,15 +256,15 @@ export const work = {
     {
       name: "Cinmach Productions",
       tag: "Brand identity · Instagram",
-      summary: "Identity, brand guidelines and a 50-post Instagram launch for a Bahrain production house.",
+      summary: "Identity, brand guidelines and a 50-post Instagram launch for a production house.",
       showcase: {
         id: "cinmach",
-        headline: "An identity and Instagram launch for a production house in Bahrain.",
+        headline: "An identity and Instagram launch for a new production house.",
         services: ["Brand identity", "Brand guidelines", "Social media design"],
         year: 2026,
-        location: "Manama, Bahrain",
+        location: "Identity and Instagram launch",
         challenge:
-          "Cinmach Productions is a new production house in Manama. They needed a brand as considered as the work they shoot, and an Instagram presence to launch it, so that every post felt like it came from one studio.",
+          "Cinmach Productions is a new production house. They needed a brand as considered as the work they shoot, and an Instagram presence to launch it, so that every post felt like it came from one studio.",
         approach:
           "I designed a film-reel CP mark with a single red accent, then wrote the brand guidelines and colour palette around it. The same grid and type system carry into a 50-post Instagram launch plan, from introductions to process explainers and event coverage.",
         result:
@@ -276,12 +303,6 @@ export const work = {
       },
     },
     {
-      name: "ELYNT Technologies",
-      tag: "Identity system",
-      summary:
-        "Positioning, logo with four lockups and six colourways, five-colour palette, three typefaces and 38-page guidelines.",
-    },
-    {
       name: "Spitzer Atomics",
       tag: "Brand guidelines · Logo pack",
       summary: "A 20-page brand guidelines PDF and a complete logo pack.",
@@ -289,15 +310,15 @@ export const work = {
     {
       name: "Solgrid",
       tag: "Solar · Roofing · HVAC",
-      summary: "Instagram carousels and paid ad posts for a Massachusetts solar, roofing and HVAC installer.",
+      summary: "Instagram carousels and paid ad posts for a solar, roofing and HVAC installer.",
       showcase: {
         id: "solgrid",
-        headline: "Instagram carousels and ad posts for a Massachusetts solar, roofing and HVAC installer.",
+        headline: "Instagram carousels and ad posts for a solar, roofing and HVAC installer.",
         services: ["Social media design", "Instagram carousels", "Paid ad creatives"],
         year: 2026,
-        location: "Massachusetts, USA",
+        location: "",
         challenge:
-          "Solgrid installs solar, roofing and heat pumps across Massachusetts. Homeowners comparing rebates, installers and multi-trade bundles easily get lost in technical fine print. Solgrid needed clear educational carousels alongside direct ad posts for each trade.",
+          "Solgrid installs solar, roofing and heat pumps for homeowners. Homeowners comparing rebates, installers and multi-trade bundles easily get lost in technical fine print. Solgrid needed clear educational carousels alongside direct ad posts for each trade.",
         approach:
           "I built two 7-slide educational carousel series and three standalone 4:5 ad posts around Solgrid's yellow, deep navy and bright blue palette—pairing bold hooks, homeowner proof and trade-specific offers so every organic post and paid ad feels like one brand.",
         result:
@@ -335,7 +356,7 @@ export const work = {
               ),
               post(
                 "/images/work/solgrid/why-03-proof.webp",
-                "Carousel slide: 4.9 stars and 250+ reviews from Massachusetts homeowners.",
+                "Carousel slide: 4.9 stars and 250+ reviews from homeowners.",
               ),
               post(
                 "/images/work/solgrid/why-04-three-services.webp",
@@ -374,32 +395,36 @@ export const work = {
 };
 
 export const services = {
-  label: "Services",
-  heading: "Three packages, fixed scope.",
+  label: "What I do",
+  heading: "One Look. Every Post.",
   intro:
     "Priced in USD per package, never hourly. Scope and revision rounds are agreed in writing before work starts.",
   items: [
     {
       name: "Brand identity",
-      summary: "Logo and lockups, colour palette, typography and a brand guidelines PDF.",
+      summary: "Logo / Colour / Type / Guidelines",
     },
     {
-      name: "Social media design",
-      summary: "Monthly carousels, reel covers and story templates built from your brand rules.",
+      name: "Video editing",
+      summary: "Reels / Hooks / Pacing / Captions",
     },
     {
-      name: "Editable brand kits",
-      summary: "Canva or Figma templates so your team can keep posting on-brand.",
+      name: "Social content",
+      summary: "Carousels / Reel covers / Stories",
+    },
+    {
+      name: "Print-ready design",
+      summary: "Business cards / Flyers / Banners",
     },
   ],
-  addOns: ["Landing pages", "Brand audits", "Pitch decks", "Social strategy"],
+  addOns: [] as string[],
 } as const;
 
 export const process = {
   label: "Process",
-  heading: "How a project runs.",
+  heading: "How a Project Runs.",
   intro:
-    "Best for solar, roofing and HVAC companies, creative agencies, startups and new businesses whose branding has drifted.",
+    "Best for growing businesses whose branding or content has drifted.",
   steps: [
     {
       name: "Brief",
@@ -424,16 +449,17 @@ export const process = {
 } as const;
 
 export const contact = {
-  label: "Contact",
-  heading: "Let's build",
-  headingMuted: "your brand.",
+  label: "Open for new projects",
+  heading: "Let's Build",
+  headingMuted: "Yours.",
   intro:
-    "Send your business name, where your branding stands today and what you need. I'll reply with a package, a price and a timeline.",
+    "DM \"PROJECT\" on Instagram and I'll reply with next steps. Or email your business name, where your branding stands today and what you need, and I'll reply with a package, a price and a timeline.",
+  dm: { label: "DM \"PROJECT\"", note: "Brand identity + video editing" },
 } as const;
 
 export const footer = {
-  left: "Brand Designer",
-  right: "Based in India · Clients in the US, UAE, Saudi Arabia and Bahrain",
+  left: "Brand designer and video editor",
+  right: "@bywasimpakhtoon",
 } as const;
 
 export const quoteModal = {

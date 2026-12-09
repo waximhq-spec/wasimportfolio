@@ -1,52 +1,51 @@
 @import "tailwindcss";
 
 /*
-  Monochrome foundation (black, white and neutral greys) with a single blue accent (#1A73E8).
+  Wasim Pakhtoon brand design system v3 (December 2026).
+  Monochrome only: no accent colour, no gradients, no shadows, no rounded corners.
+  Light and dark sections alternate down the page, like the Instagram grid checkerboard.
+  Inter only, two weights: Medium 500 and Regular 400.
   The default Tailwind palette is removed so only these tokens can be used.
 */
 @theme {
   --color-*: initial;
-  --color-obsidian: #191919;
-  --color-off-white: #f4f5f0;
-  --color-graphite: #2b2e2b;
-  --color-muted: #92978d;
-  --color-raised: #383c38;
-  --color-line: #3f443e;
-  /* Light surfaces */
-  --color-paper: #e9eae4;
-  --color-paper-2: #dcddd6;
-  --color-white: #ffffff;
-  --color-mist: #f5f5f7; /* soft grey panels on white pages */
-  --color-ink-soft: #4f534c; /* secondary text on light surfaces, 7.4:1 on Off White */
-  --color-ink-mid: #6b6f67; /* large display text only */
-  --color-accent: #1a73e8;
-  --color-accent-hover: #1557b0;
+  /* Light */
+  --color-paper: #f2f2f0; /* background */
+  --color-surface: #e6e6e3; /* photo slot placeholder / quiet panel */
+  --color-ink: #0e0e0f;
+  --color-muted: #5f5f60; /* passes 4.5:1 on paper */
+  --color-hairline: #d4d4d2; /* dividers only, never text */
+  /* Dark */
+  --color-black: #0a0a0b; /* dark background */
+  --color-surface-dark: #1c1c1d;
+  --color-ink-dark: #f2f2f0;
+  --color-muted-dark: #a9a9a8;
+  --color-hairline-dark: #2e2e2f;
   --color-transparent: transparent;
   --color-current: currentColor;
 
   --radius-*: initial;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  /* Larger, softer corners for case study panels */
-  --radius-xl: 16px;
-  --radius-2xl: 24px;
-  --radius-full: 9999px;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-full: 0;
 
   /* Motion: 150-250ms for UI, 400-600ms for larger transitions */
   --ease-brand: cubic-bezier(0.2, 0, 0, 1);
   --default-transition-timing-function: var(--ease-brand);
   --default-transition-duration: 200ms;
 
-  /* 4px spacing scale (Tailwind default: 1 unit = 4px) */
+  /* No rounded corners anywhere (radius 0). 8px grid. */
   --spacing: 4px;
 }
 
 @theme inline {
   --font-*: initial;
-  --font-display: var(--font-space-grotesk), "Inter", system-ui, sans-serif;
+  /* One typeface only: Inter (SF Pro where the system has it is not used, to keep one look) */
+  --font-display: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 /* Grid: 12 / 24 / 64 desktop, 8 / 24 / 40 tablet, 4 / 16 / 20 mobile */
@@ -54,7 +53,7 @@
   --m: 20px;
   --g: 16px;
   --cols: 4;
-  color-scheme: dark;
+  color-scheme: light;
 }
 @media (min-width: 40rem) {
   :root {
@@ -76,14 +75,14 @@
   padding-inline: var(--m);
 }
 
-/* Plex Mono label: the only place uppercase and letter-spacing are allowed */
+/* Label (e.g. BRAND DESIGN): Inter Medium, capitals, +0.1em. The only place uppercase and letter-spacing are allowed. */
 @utility mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 12px;
   line-height: 16px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
 }
 
 @layer base {
@@ -94,8 +93,8 @@
   }
   body {
     margin: 0;
-    background: var(--color-obsidian);
-    color: var(--color-off-white);
+    background: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.5;
@@ -107,19 +106,24 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 500;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
-  /* Focus ring: white on dark surfaces, black on light ones */
+  /* Focus ring: ink on light surfaces, paper on dark ones */
   :focus-visible {
-    outline: 2px solid var(--color-off-white);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
     border-radius: 2px;
   }
   .on-light :focus-visible {
-    outline-color: var(--color-obsidian);
+    outline-color: var(--color-ink);
   }
   .on-dark :focus-visible {
-    outline-color: var(--color-off-white);
+    outline-color: var(--color-ink-dark);
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 }
 
@@ -141,34 +145,46 @@
       color 200ms var(--ease-brand),
       border-color 200ms var(--ease-brand);
   }
-  .btn svg {
-    width: 14px;
-    height: 14px;
+  .btn > span[aria-hidden] {
+    display: inline-block;
     transition: translate 200ms var(--ease-brand);
   }
-  .btn:hover svg {
+  .btn:hover > span[aria-hidden] {
     translate: 2px -2px;
   }
+  .btn {
+    border-radius: var(--radius-full);
+  }
+  /* Primary: ink pill on light surfaces */
   .btn-dark {
-    background: var(--color-obsidian);
-    color: var(--color-off-white);
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
   .btn-dark:hover {
-    background: var(--color-graphite);
+    background: var(--color-black);
   }
+  /* Primary on dark surfaces */
   .btn-light {
-    background: var(--color-off-white);
-    color: var(--color-obsidian);
+    background: var(--color-ink-dark);
+    color: var(--color-ink);
   }
   .btn-light:hover {
-    background: var(--color-white);
+    background: var(--color-surface);
   }
-  .btn-accent {
-    background: var(--color-accent);
-    color: var(--color-white);
+  /* Secondary: hairline outline */
+  .btn-ghost {
+    border-color: var(--color-hairline);
+    color: var(--color-ink);
   }
-  .btn-accent:hover {
-    background: var(--color-accent-hover);
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+  .on-dark .btn-ghost {
+    border-color: var(--color-hairline-dark);
+    color: var(--color-ink-dark);
+  }
+  .on-dark .btn-ghost:hover {
+    border-color: var(--color-ink-dark);
   }
 }
 
@@ -181,8 +197,8 @@
   opacity: 0;
   translate: 0 24px;
   transition:
-    opacity 600ms var(--ease-brand),
-    translate 600ms var(--ease-brand);
+    opacity 500ms var(--ease-brand),
+    translate 500ms var(--ease-brand);
   transition-delay: var(--d, 0s);
 }
 .js [data-reveal].in {
@@ -208,13 +224,13 @@
   translate: 0 0;
 }
 
-/* Portrait: the circle opens from its centre */
+/* Portrait: the frame opens from its centre */
 .js .portrait {
-  clip-path: circle(0% at 50% 50%);
+  clip-path: inset(50% 0 50% 0);
   transition: clip-path 600ms var(--ease-brand) 150ms;
 }
 .js.ready .portrait {
-  clip-path: circle(50% at 50% 50%);
+  clip-path: inset(0 0 0 0);
 }
 .js .portrait img {
   scale: 1.08;
@@ -228,11 +244,12 @@
   transition: color 250ms var(--ease-brand);
 }
 .js .statement .w {
-  color: #4a4d48;
+  color: var(--color-hairline);
 }
 .js .statement .w.on {
-  color: var(--color-off-white);
+  color: var(--color-ink);
 }
+
 
 /* Marquee */
 .marquee-track {
@@ -268,9 +285,21 @@
     scale: none !important;
   }
   .js .statement .w {
-    color: var(--color-off-white);
+    color: var(--color-ink);
   }
   .lift:hover {
     translate: none !important;
   }
+}
+
+/* Stacked scroll: each section pins and the next one slides over it (StackScroll sets --stick).
+   Unlayered so it beats the `relative` utility on the hero. */
+[data-stack] > main {
+  display: contents;
+}
+[data-stack] > main > section,
+[data-stack] > main > header,
+[data-stack] > footer {
+  position: sticky;
+  top: var(--stick, 0px);
 }

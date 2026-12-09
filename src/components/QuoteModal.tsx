@@ -79,7 +79,7 @@ export function QuoteModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/70 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) closeModal();
       }}
@@ -89,17 +89,17 @@ export function QuoteModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="on-light w-full max-w-[580px] overflow-hidden rounded-md bg-white text-obsidian shadow-[0_24px_64px_rgba(0,0,0,0.4)] ring-1 ring-obsidian/10"
+        className="on-light w-full max-w-[580px] overflow-hidden rounded-2xl bg-paper text-ink ring-1 ring-hairline"
       >
-        <div className="flex items-center justify-between border-b border-paper-2 px-4 py-3 sm:px-5">
-          <span id={titleId} className="mono text-ink-soft">
+        <div className="flex items-center justify-between border-b border-hairline px-4 py-3 sm:px-5">
+          <span id={titleId} className="mono text-muted">
             {quoteModal.title}
           </span>
           <button
             type="button"
             onClick={closeModal}
             aria-label="Close quote form"
-            className="grid size-9 cursor-pointer place-items-center rounded-full bg-off-white text-lg leading-none text-obsidian transition-colors hover:bg-paper"
+            className="grid size-9 cursor-pointer place-items-center rounded-full border border-hairline bg-paper text-lg leading-none text-ink transition-colors hover:border-ink"
           >
             ×
           </button>

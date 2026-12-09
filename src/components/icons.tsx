@@ -2,11 +2,12 @@ import type { ToolId } from "@/content/site";
 
 type IconProps = { className?: string };
 
+/** v3: no drawn icons. Arrows are typed characters inside labels. */
 export function ArrowUpRight({ className }: IconProps) {
   return (
-    <svg viewBox="0 0 14 14" aria-hidden="true" className={className}>
-      <path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
+    <span aria-hidden="true" className={className}>
+      ↗
+    </span>
   );
 }
 

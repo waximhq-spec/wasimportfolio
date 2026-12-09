@@ -30,18 +30,30 @@ export function PageMotion() {
       img.addEventListener("error", ready, { once: true });
     }
 
-    // Scroll reveal
-    const revealer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            revealer.unobserve(e.target);
-          }
-        }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((el) => revealer.observe(el));
+    // Scroll reveal. Sections stack (see StackScroll), so an element only reveals once
+    // its own section has covered 30% of the screen, and then once it is itself on screen.
+    const panelOf = (el: Element) =>
+      el.closest<HTMLElement>("[data-stack] main > header, [data-stack] main > section, [data-stack] > footer");
+    let pending = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]")).map((el) => ({
+      el,
+      panel: panelOf(el),
+    }));
+    const reveal = () => {
+      if (!pending.length) return;
+      const vh = window.innerHeight;
+      // The last sections can't reach the top of the screen, so the page end counts as landed
+      const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 2;
+      pending = pending.filter(({ el, panel }) => {
+        const landed = !panel || atEnd || panel.getBoundingClientRect().top <= vh * 0.7;
+        const r = el.getBoundingClientRect();
+        const visible = r.top < vh * 0.92 && r.bottom > 0;
+        if (landed && visible) {
+          el.classList.add("in");
+          return false;
+        }
+        return true;
+      });
+    };
 
     // Statement words
     const heading = document.querySelector<HTMLElement>("[data-words]");
@@ -51,6 +63,7 @@ export function PageMotion() {
 
     const update = () => {
       ticking = false;
+      reveal();
       if (heading) {
         const r = heading.getBoundingClientRect();
         const vh = window.innerHeight;
@@ -68,6 +81,8 @@ export function PageMotion() {
 
     if (reduce) {
       words.forEach((w) => w.classList.add("on"));
+      pending.forEach(({ el }) => el.classList.add("in"));
+      pending = [];
     } else {
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
@@ -78,7 +93,6 @@ export function PageMotion() {
       window.clearTimeout(fallback);
       cancelAnimationFrame(readyFrame);
       cancelAnimationFrame(scrollFrame);
-      revealer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };

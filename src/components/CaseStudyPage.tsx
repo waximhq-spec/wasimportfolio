@@ -8,12 +8,11 @@ import { ArrowUpRight } from "./icons";
 import { SiteNav } from "./SiteNav";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
-const shadow = "shadow-[0_24px_48px_-24px_rgba(0,0,0,0.35)]";
 
 function Gallery({ section }: { section: GallerySection }) {
   if (section.kind === "trio") {
     return (
-      <figure data-reveal className="m-0 mt-6 rounded-2xl bg-mist px-0 py-8 sm:mt-8 sm:p-10 lg:p-14">
+      <figure data-reveal className="m-0 mt-6 border border-hairline px-0 py-8 sm:mt-8 sm:p-10 lg:p-14">
         <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {section.images.map((img) =>
             img.href ? (
@@ -22,7 +21,7 @@ function Gallery({ section }: { section: GallerySection }) {
                 href={img.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group relative block aspect-[4/5] w-[72%] shrink-0 snap-center overflow-hidden rounded-xl bg-paper sm:w-full ${shadow}`}
+                className={`group relative block aspect-[4/5] w-[72%] shrink-0 snap-center overflow-hidden bg-black sm:w-full`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -36,7 +35,7 @@ function Gallery({ section }: { section: GallerySection }) {
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-obsidian/85 text-off-white backdrop-blur-xs transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-accent group-hover:text-white"
+                  className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-ink/85 text-paper transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-black"
                 >
                   <ArrowUpRight className="size-3.5" />
                 </span>
@@ -50,13 +49,13 @@ function Gallery({ section }: { section: GallerySection }) {
                 width={img.width}
                 height={img.height}
                 sizes="(min-width: 1200px) 340px, (min-width: 640px) 30vw, 72vw"
-                className={`h-auto w-[72%] shrink-0 snap-center rounded-xl sm:w-full ${shadow}`}
+                className={`h-auto w-[72%] shrink-0 snap-center rounded-xl sm:w-full`}
               />
             ),
           )}
         </div>
         {section.caption && (
-          <figcaption className="mt-6 px-6 text-center text-sm text-ink-soft sm:mt-8 sm:px-0">{section.caption}</figcaption>
+          <figcaption className="mt-6 px-6 text-center text-sm text-muted sm:mt-8 sm:px-0">{section.caption}</figcaption>
         )}
       </figure>
     );
@@ -72,11 +71,11 @@ function Gallery({ section }: { section: GallerySection }) {
             width={img.width}
             height={img.height}
             sizes="(min-width: 1200px) 588px, 50vw"
-            className="h-auto w-full rounded-2xl bg-mist"
+            className="h-auto w-full"
           />
         ))}
       </div>
-      {section.caption && <figcaption className="mt-4 text-center text-sm text-ink-soft">{section.caption}</figcaption>}
+      {section.caption && <figcaption className="mt-4 text-center text-sm text-muted">{section.caption}</figcaption>}
     </figure>
   );
 }
@@ -88,23 +87,22 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
     { label: "Client", value: item.name },
     { label: "Services", value: s.services.join(", ") },
     { label: "Year", value: String(s.year) },
-    { label: "Location", value: s.location },
   ];
 
   return (
-    <div className="on-light min-h-svh bg-white text-obsidian">
+    <div className="on-light min-h-svh bg-paper text-ink">
       <SiteNav current="Work" />
 
-      <main className="mx-auto w-full max-w-[1200px] px-(--m) pt-24 sm:pt-32">
+      <main className="wrap w-full pt-24 sm:pt-32">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <Link
             href="/#work"
-            className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm text-ink-soft no-underline transition-colors hover:text-obsidian"
+            className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm text-muted no-underline transition-colors hover:text-ink"
           >
             <span aria-hidden="true">←</span> All work
           </Link>
-          <span className="mono text-ink-soft">
-            Case study · {s.location}
+          <span className="mono text-muted">
+            Case study · {s.year}
           </span>
         </div>
 
@@ -114,7 +112,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
         <p
           data-reveal
           style={delay(".08s")}
-          className="mt-5 max-w-[30ch] font-display text-[clamp(20px,2.4vw,30px)] leading-[1.25] text-ink-soft"
+          className="mt-5 max-w-[30ch] text-[clamp(20px,2.4vw,30px)] leading-[1.25] font-medium tracking-[-0.02em] text-muted"
         >
           {s.headline}
         </p>
@@ -123,16 +121,16 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
           <h2 id="h-challenge" className="text-lg lg:col-span-3">
             The challenge
           </h2>
-          <p className="max-w-[62ch] text-lg leading-relaxed text-ink-soft lg:col-span-8 lg:col-start-5">{s.challenge}</p>
+          <p className="max-w-[62ch] text-lg leading-relaxed text-muted lg:col-span-8 lg:col-start-5">{s.challenge}</p>
         </section>
 
         <dl
           data-reveal
-          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 rounded-2xl bg-mist p-6 sm:mt-16 sm:grid-cols-4 sm:p-8"
+          className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-hairline py-6 sm:mt-16 sm:grid-cols-3 sm:py-8"
         >
           {facts.map((f) => (
             <div key={f.label}>
-              <dt className="mono text-ink-soft">{f.label}</dt>
+              <dt className="mono text-muted">{f.label}</dt>
               <dd className="m-0 mt-2 font-medium">{f.value}</dd>
             </div>
           ))}
@@ -155,13 +153,13 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
             <h2 id="h-approach" className="text-2xl">
               What I did
             </h2>
-            <p className="mt-4 leading-relaxed text-ink-soft">{s.approach}</p>
+            <p className="mt-4 leading-relaxed text-muted">{s.approach}</p>
           </section>
           <section data-reveal style={delay(".08s")} aria-labelledby="h-result">
             <h2 id="h-result" className="text-2xl">
               The result
             </h2>
-            <p className="mt-4 leading-relaxed text-ink-soft">{s.result}</p>
+            <p className="mt-4 leading-relaxed text-muted">{s.result}</p>
           </section>
         </div>
 
@@ -174,14 +172,14 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
         <section
           data-reveal
           aria-labelledby="h-deliverables"
-          className="mt-16 grid gap-4 border-t border-paper-2 pt-10 sm:mt-24 lg:grid-cols-12 lg:gap-6"
+          className="mt-16 grid gap-4 border-t border-hairline pt-10 sm:mt-24 lg:grid-cols-12 lg:gap-6"
         >
           <h2 id="h-deliverables" className="text-lg lg:col-span-3">
             Deliverables
           </h2>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0 lg:col-span-8 lg:col-start-5">
             {s.deliverables.map((d) => (
-              <li key={d} className="rounded-full border border-paper-2 px-4 py-2 text-sm">
+              <li key={d} className="rounded-full border border-hairline px-4 py-2 text-sm">
                 {d}
               </li>
             ))}
@@ -191,20 +189,20 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
         <section
           data-reveal
           aria-labelledby="h-cta"
-          className="on-dark mt-16 rounded-2xl bg-obsidian px-6 py-14 text-center text-off-white sm:mt-24 sm:px-14 sm:py-20"
+          className="on-dark mt-16 rounded-2xl bg-black px-6 py-14 text-center text-ink-dark sm:mt-24 sm:px-14 sm:py-20"
         >
-          <span className="mono text-muted">Start a project</span>
+          <span className="mono text-muted-dark">Start a project</span>
           <h2 id="h-cta" className="mx-auto mt-4 max-w-[18ch] text-[clamp(32px,4.4vw,56px)] leading-[1.05] tracking-[-0.02em]">
-            Want a brand that stays this consistent?
+            Want a Brand That Stays This Consistent?
           </h2>
-          <p className="mx-auto mt-5 max-w-[46ch] text-muted">
+          <p className="mx-auto mt-5 max-w-[46ch] text-muted-dark">
             Tell me where your brand stands today. I&apos;ll email you a package, a fixed price in USD and a timeline.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/#quote" className="btn btn-accent rounded-full">
+            <Link href="/#quote" className="btn btn-light">
               Get a quote <ArrowUpRight />
             </Link>
-            <a href={`mailto:${site.email}`} className="btn rounded-full border-line text-off-white hover:border-off-white">
+            <a href={`mailto:${site.email}`} className="btn btn-ghost">
               Email me
             </a>
           </div>
@@ -212,29 +210,29 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
 
         <Link
           href={`/work/${next.showcase.id}`}
-          className="group mt-4 flex items-center justify-between gap-6 rounded-2xl border border-paper-2 p-6 no-underline transition-colors hover:bg-mist sm:mt-6 sm:p-8"
+          className="group mt-4 flex items-center justify-between gap-6 rounded-2xl border border-hairline p-6 no-underline transition-colors hover:border-ink sm:mt-6 sm:p-8"
         >
           <span>
-            <span className="mono block text-ink-soft">Next case study</span>
-            <span className="mt-2 block font-display text-[clamp(24px,3vw,36px)] leading-tight font-medium">
+            <span className="mono block text-muted">Next case study</span>
+            <span className="mt-2 block text-[clamp(24px,3vw,36px)] leading-tight font-medium tracking-[-0.025em]">
               {next.name}
             </span>
           </span>
           <span
             aria-hidden="true"
-            className="grid size-12 shrink-0 place-items-center rounded-full bg-obsidian text-off-white transition-transform group-hover:translate-x-1"
+            className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-paper transition-transform group-hover:translate-x-1"
           >
             →
           </span>
         </Link>
       </main>
 
-      <footer className="mx-auto mt-16 w-full max-w-[1200px] px-(--m)">
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-paper-2 py-8 text-sm text-ink-soft">
+      <footer className="wrap mt-16 w-full">
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-hairline py-8 text-sm text-muted">
           <span>
             © {new Date().getFullYear()} {site.name}
           </span>
-          <a href={`mailto:${site.email}`} className="text-ink-soft hover:text-obsidian">
+          <a href={`mailto:${site.email}`} className="text-muted hover:text-ink">
             {site.email}
           </a>
         </div>
