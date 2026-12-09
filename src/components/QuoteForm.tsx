@@ -3,10 +3,13 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   BUDGETS,
+  FOOTAGE,
   LIMITS,
+  OTHER,
   SCOPE_OPTIONS,
   SERVICES,
   TIMELINES,
+  VIDEO_TYPES,
   hasErrors,
   isScoped,
   normalise,
@@ -138,7 +141,12 @@ export function QuoteForm() {
 
   const [services, setServices] = useState<string[]>([]);
   const [scope, setScope] = useState<Record<string, string>>({});
+  const [scopeOther, setScopeOther] = useState<Record<string, string>>({});
+  const [videoType, setVideoType] = useState("");
+  const [footage, setFootage] = useState("");
   const [timeline, setTimeline] = useState("");
+  // Earliest deadline offered (today, in the visitor's own time zone). Only used once a timeline is picked.
+  const [today] = useState(() => new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10));
   const [budget, setBudget] = useState("");
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -172,12 +180,18 @@ export function QuoteForm() {
     const data = normalise({
       services,
       scope,
+      scopeOther,
+      videoType,
+      footage,
       timeline,
+      deadline: fd.get("deadline"),
       budget,
       name: fd.get("name"),
       email: fd.get("email"),
       business: fd.get("business"),
       link: fd.get("link"),
+      inspiration: fd.get("inspiration"),
+      contact: fd.get("contact"),
       project: fd.get("project"),
     });
     const found = validate(data);
@@ -188,12 +202,17 @@ export function QuoteForm() {
       const order: [keyof QuoteErrors, string][] = [
         ["services", `[name="services"]`],
         ["scope", `[data-scope-missing] input`],
+        ["videoType", `[name="video-type"]`],
+        ["footage", `[name="footage"]`],
         ["timeline", `[name="timeline"]`],
+        ["deadline", `[name="deadline"]`],
         ["budget", `[name="budget"]`],
         ["name", `[name="name"]`],
         ["email", `[name="email"]`],
         ["business", `[name="business"]`],
         ["link", `[name="link"]`],
+        ["contact", `[name="contact"]`],
+        ["inspiration", `[name="inspiration"]`],
         ["project", `[name="project"]`],
       ];
       const first = order.find(([k]) => found[k]);
@@ -269,7 +288,7 @@ export function QuoteForm() {
       </Step>
 
       {/* 02 */}
-      <Step n="02" done={scoped.length > 0 && scoped.every((x) => !!scope[x])} title="Scope" hint={scoped.length ? "One choice for each service." : undefined} error={errors.scope} errorId={id("scope-error")}>
+      <Step n="02" done={scoped.length > 0 && scoped.every((x) => !!scope[x]) && (!services.includes("Video editing") || (!!videoType && !!footage))} title="Scope" hint={scoped.length ? "One choice for each service. Pick Other / custom if none fit." : undefined} error={errors.scope} errorId={id("scope-error")}>
         {scoped.length === 0 ? (
           <p className="text-muted">
             {services.includes("Not sure yet")
@@ -299,6 +318,72 @@ export function QuoteForm() {
                       />
                     ))}
                   </div>
+                  {scope[s] === OTHER && (
+                    <div className="mt-4">
+                      <Text id={id(`other-${s.toLowerCase().replace(/\s+/g, "-")}`)} label="Describe it in a line" optional>
+                        <input
+                          id={id(`other-${s.toLowerCase().replace(/\s+/g, "-")}`)}
+                          type="text"
+                          maxLength={LIMITS.other}
+                          value={scopeOther[s] ?? ""}
+                          onChange={(e) => setScopeOther((cur) => ({ ...cur, [s]: e.target.value }))}
+                          className={field}
+                        />
+                      </Text>
+                    </div>
+                  )}
+                  {s === "Video editing" && (
+                    <div className="mt-8 grid gap-8">
+                      <div role="radiogroup" aria-label="Type of video" aria-describedby={errors.videoType ? id("videotype-error") : undefined}>
+                        <p className="mono mb-3 text-muted">Type of video</p>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          {VIDEO_TYPES.map((t) => (
+                            <Choice
+                              key={t}
+                              type="radio"
+                              name="video-type"
+                              value={t}
+                              checked={videoType === t}
+                              onChange={() => {
+                                setVideoType(t);
+                                clearError("videoType");
+                              }}
+                            />
+                          ))}
+                        </div>
+                        {errors.videoType && (
+                          <p id={id("videotype-error")} role="alert" className="mt-3 text-[15px] font-medium">
+                            <span aria-hidden="true">↳ </span>
+                            {errors.videoType}
+                          </p>
+                        )}
+                      </div>
+                      <div role="radiogroup" aria-label="Is your footage ready?" aria-describedby={errors.footage ? id("footage-error") : undefined}>
+                        <p className="mono mb-3 text-muted">Is your footage ready?</p>
+                        <div className="grid gap-3 sm:grid-cols-3">
+                          {FOOTAGE.map((f) => (
+                            <Choice
+                              key={f}
+                              type="radio"
+                              name="footage"
+                              value={f}
+                              checked={footage === f}
+                              onChange={() => {
+                                setFootage(f);
+                                clearError("footage");
+                              }}
+                            />
+                          ))}
+                        </div>
+                        {errors.footage && (
+                          <p id={id("footage-error")} role="alert" className="mt-3 text-[15px] font-medium">
+                            <span aria-hidden="true">↳ </span>
+                            {errors.footage}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -324,6 +409,22 @@ export function QuoteForm() {
             />
           ))}
         </div>
+        {timeline && (
+          <div className="mt-8 max-w-sm">
+            <Text id={id("deadline")} label="Deadline" optional error={errors.deadline}>
+              <input
+                id={id("deadline")}
+                name="deadline"
+                type="date"
+                min={today}
+                aria-invalid={errors.deadline ? true : undefined}
+                aria-describedby={errors.deadline ? `${id("deadline")}-error` : undefined}
+                onChange={() => clearError("deadline")}
+                className={field}
+              />
+            </Text>
+          </div>
+        )}
       </Step>
 
       {/* 04 */}
@@ -373,6 +474,18 @@ export function QuoteForm() {
                 onChange={() => clearError("link")} className={field} />
             </Text>
           </div>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <Text id={id("contact")} label="WhatsApp or best way to reach you" optional error={errors.contact}>
+              <input id={id("contact")} name="contact" type="text" autoComplete="tel" maxLength={LIMITS.contact + 1}
+                aria-invalid={errors.contact ? true : undefined} aria-describedby={errors.contact ? `${id("contact")}-error` : undefined}
+                onChange={() => clearError("contact")} className={field} />
+            </Text>
+            <Text id={id("inspiration")} label="Links to work you like" optional error={errors.inspiration}>
+              <input id={id("inspiration")} name="inspiration" type="text" inputMode="url" spellCheck={false} maxLength={LIMITS.inspiration + 1}
+                aria-invalid={errors.inspiration ? true : undefined} aria-describedby={errors.inspiration ? `${id("inspiration")}-error` : undefined}
+                onChange={() => clearError("inspiration")} className={field} />
+            </Text>
+          </div>
           <Text id={id("project")} label="Your project in one or two lines" error={errors.project}>
             <textarea id={id("project")} name="project" rows={4} maxLength={LIMITS.project + 1} required
               aria-invalid={errors.project ? true : undefined} aria-describedby={errors.project ? `${id("project")}-error` : undefined}
@@ -402,6 +515,7 @@ export function QuoteForm() {
           </button>
           <p className="text-[15px] text-muted">I reply within 24 hours with a quote.</p>
         </div>
+        <p className="mt-5 text-[15px] text-muted">Your details are only used to reply to this request.</p>
       </div>
     </form>
   );

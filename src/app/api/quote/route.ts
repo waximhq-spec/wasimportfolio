@@ -1,4 +1,4 @@
-import { SCOPE_OPTIONS, hasErrors, isScoped, normalise, validate, type QuoteInput } from "@/lib/quote";
+import { OTHER, SCOPE_OPTIONS, hasErrors, isScoped, normalise, validate, type QuoteInput } from "@/lib/quote";
 
 /**
  * POST /api/quote: validates a quote request and emails it to the site owner through Resend.
@@ -30,16 +30,23 @@ const json = (body: unknown, status = 200, headers?: HeadersInit) => Response.js
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function rows(v: QuoteInput): [string, string][] {
-  const scopeLines = v.services.filter(isScoped).map((s) => `${s}: ${v.scope[s]}`);
+  const scopeLines = v.services
+    .filter(isScoped)
+    .map((s) => `${s}: ${v.scope[s]}${v.scope[s] === OTHER && v.scopeOther[s] ? ` (${v.scopeOther[s]})` : ""}`);
+  const video = v.services.includes("Video editing");
   return [
     ["Services", v.services.join(", ")],
     ["Scope", scopeLines.length ? scopeLines.join("\n") : "Not applicable"],
+    ...(video ? ([["Video type", v.videoType], ["Footage ready", v.footage]] as [string, string][]) : []),
     ["Timeline", v.timeline],
+    ["Deadline", v.deadline || "Not given"],
     ["Budget (USD)", v.budget],
     ["Name", v.name],
     ["Email", v.email],
     ["Business", v.business],
     ["Website or Instagram", v.link || "Not given"],
+    ["Best way to reach", v.contact || "Not given"],
+    ["Work they like", v.inspiration || "Not given"],
     ["Project", v.project],
   ];
 }
@@ -92,8 +99,14 @@ export async function POST(request: Request) {
 
   // Only the scope answers for the chosen services are sent on
   const scope: Record<string, string> = {};
-  for (const s of Object.keys(SCOPE_OPTIONS)) if (data.services.includes(s)) scope[s] = data.scope[s];
+  const scopeOther: Record<string, string> = {};
+  for (const s of Object.keys(SCOPE_OPTIONS)) {
+    if (!data.services.includes(s)) continue;
+    scope[s] = data.scope[s];
+    if (data.scope[s] === OTHER) scopeOther[s] = data.scopeOther[s];
+  }
   data.scope = scope;
+  data.scopeOther = scopeOther;
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.QUOTE_TO_EMAIL;

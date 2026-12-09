@@ -14,6 +14,7 @@ function Slide({
   label,
   dark,
   labelledBy,
+  backdrop,
   children,
 }: {
   id: string;
@@ -21,6 +22,7 @@ function Slide({
   label: readonly string[];
   dark?: boolean;
   labelledBy: string;
+  backdrop?: ReactNode;
   children: ReactNode;
 }) {
   const muted = dark ? "text-muted-dark" : "text-muted";
@@ -28,9 +30,10 @@ function Slide({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={dark ? "on-dark bg-black text-ink-dark" : "on-light bg-paper text-ink"}
+      className={`relative overflow-hidden ${dark ? "on-dark bg-black text-ink-dark" : "on-light bg-paper text-ink"}`}
     >
-      <div className="wrap flex min-h-[min(100svh,960px)] flex-col py-[clamp(40px,6vw,88px)]">
+      {backdrop}
+      <div className="wrap relative flex min-h-[min(100svh,960px)] flex-col py-[clamp(40px,6vw,88px)]">
         <div className="flex items-start justify-between gap-6">
           <span aria-hidden="true" className="text-[clamp(28px,3vw,40px)] leading-none font-medium tracking-[-0.04em]">
             W
@@ -62,11 +65,25 @@ function Slide({
 
 const display = "text-[clamp(52px,7.6vw,112px)] leading-none";
 
-/** 02 · "I'm Wasim." Dark, headline anchored low. */
+/** 02 · "I'm Wasim." Dark, headline anchored low, a ghost W cropped at the right edge behind it. */
 export function Hello() {
   const h = story.hello;
   return (
-    <Slide id="about" number="02" label={h.label} dark labelledBy="h-hello">
+    <Slide
+      id="about"
+      number="02"
+      label={h.label}
+      dark
+      labelledBy="h-hello"
+      backdrop={
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-0 hidden translate-x-[22%] -translate-y-1/2 text-[clamp(360px,62vw,980px)] leading-[0.8] font-medium tracking-[-0.06em] text-[#161617] select-none sm:block"
+        >
+          W
+        </span>
+      }
+    >
       <div className="mt-auto">
         <h2 id="h-hello" data-reveal className={display}>
           {h.heading}

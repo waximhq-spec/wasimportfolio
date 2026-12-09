@@ -199,7 +199,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
             Tell me where your brand stands today. I&apos;ll email you a package, a fixed price in USD and a timeline.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/project" className="btn btn-light">
+            <Link href="/project#start" className="btn btn-light">
               Get a quote <ArrowUpRight />
             </Link>
             <a href={`mailto:${site.email}`} className="btn btn-ghost">

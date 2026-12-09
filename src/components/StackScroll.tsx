@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { getLenis } from "@/lib/smooth";
 
 /**
  * Stacked scroll: every panel in `[data-stack]` is sticky, so the next section slides
@@ -44,7 +45,9 @@ export function StackScroll() {
       e.stopPropagation(); // keep next/link from scrolling to the pinned position
       const offset = target === panel ? 0 : target.offsetTop;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: top + offset, behavior: reduce ? "auto" : "smooth" });
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(top + offset, { duration: 1.3 });
+      else window.scrollTo({ top: top + offset, behavior: reduce ? "auto" : "smooth" });
       history.pushState(null, "", a.hash);
     };
     document.addEventListener("click", onClick, true);
