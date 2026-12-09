@@ -5,29 +5,34 @@ import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
 import { SiteNav } from "@/components/SiteNav";
 import { Edit, Hello, Shift } from "@/components/Story";
+import { StackScroll } from "@/components/StackScroll";
 import { Work } from "@/components/Work";
 
 /**
  * The page reads as one story, in the order of the "Let's Create Together" carousel:
  * hero, I'm Wasim, the work, it started in the edit, the shift, one look every post,
- * how a project runs, let's build yours. Sections alternate light and dark.
+ * how a project runs, let's build yours. Sections alternate light and dark,
+ * and each one slides over the one before it (see StackScroll).
  */
 export default function Home() {
   return (
     <>
       <SiteNav />
-      <Hero />
-      <main>
-        <Hello />
-        <Work />
-        <Edit />
-        <Shift />
-        <Services />
-        <Process />
-        <Contact />
-      </main>
-      <Footer />
+      <div data-stack>
+        <main>
+          <Hero />
+          <Hello />
+          <Work />
+          <Edit />
+          <Shift />
+          <Services />
+          <Process />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
       <PageMotion />
+      <StackScroll />
     </>
   );
 }

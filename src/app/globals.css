@@ -291,3 +291,15 @@
     translate: none !important;
   }
 }
+
+/* Stacked scroll: each section pins and the next one slides over it (StackScroll sets --stick).
+   Unlayered so it beats the `relative` utility on the hero. */
+[data-stack] > main {
+  display: contents;
+}
+[data-stack] > main > section,
+[data-stack] > main > header,
+[data-stack] > footer {
+  position: sticky;
+  top: var(--stick, 0px);
+}
