@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { BackToTop } from "@/components/BackToTop";
 import { CookieBanner } from "@/components/CookieBanner";
 import { QuoteModal } from "@/components/QuoteModal";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <SmoothScroll />
+        <BackToTop />
         <QuoteModal />
         <CookieBanner />
       </body>

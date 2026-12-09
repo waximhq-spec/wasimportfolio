@@ -106,3 +106,13 @@ export function ToolIcon({ id, className }: { id: ToolId; className?: string }) 
       return <DaVinciIcon className={className} />;
   }
 }
+
+/** The one drawn icon in the nav (house, link home). Simple square line drawing to match the v3 look. */
+export function HomeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" className={className}>
+      <path d="M3 9.2 10 3l7 6.2V17H3z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" />
+      <path d="M8 17v-5h4v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" />
+    </svg>
+  );
+}

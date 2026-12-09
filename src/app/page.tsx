@@ -17,7 +17,7 @@ import { Work } from "@/components/Work";
 export default function Home() {
   return (
     <>
-      <SiteNav />
+      <SiteNav isHome />
       <div data-stack>
         <main>
           <Hero />

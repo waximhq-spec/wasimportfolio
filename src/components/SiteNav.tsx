@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { nav, site } from "@/content/site";
+import { HomeIcon } from "./icons";
 
 /**
  * Fixed top bar on every page: name mark on the left, links and quote button on the right,
  * hairline underneath. `current` marks the active link (e.g. "Work" on case study pages).
  */
-export function SiteNav({ current }: { current?: string }) {
+export function SiteNav({ current, isHome = false }: { current?: string; isHome?: boolean }) {
   const link = "flex min-h-11 items-center px-3 text-sm no-underline transition-colors hover:text-ink";
   return (
     <header className="on-light fixed inset-x-0 top-0 z-50 border-b border-hairline bg-paper/90 backdrop-blur-xl">
@@ -20,6 +21,17 @@ export function SiteNav({ current }: { current?: string }) {
           <span className="max-sm:sr-only">{site.name}</span>
         </Link>
         <div className="flex items-center gap-1">
+          {/* On every page except home: a house that goes back to the home page */}
+          {!isHome && (
+            <Link
+              href="/"
+              aria-label="Home"
+              title="Home"
+              className="grid size-11 place-items-center text-muted no-underline transition-colors hover:text-ink"
+            >
+              <HomeIcon className="size-5" />
+            </Link>
+          )}
           {nav.links.map((item) => {
             const active = item.label === current;
             return (
