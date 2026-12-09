@@ -34,6 +34,12 @@ export function Contact() {
               <CopyEmail email={site.email} />
             </span>
           </div>
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-ink-dark`}>
+            {contact.dm.label}
+            <small className="text-sm text-muted-dark">
+              {contact.dm.note} ↗<span className="sr-only"> (opens Instagram in a new tab)</span>
+            </small>
+          </a>
           {profiles.map((p) => (
             <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className={`${row} hover:border-ink-dark`}>
               {p.label}

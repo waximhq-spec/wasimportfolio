@@ -24,6 +24,7 @@ export const site = {
 /** Floating pill nav, used on every page. `hide` drops a link on narrow screens to keep the pill on one line. */
 export const nav = {
   links: [
+    { label: "About", href: "/#about", hide: "max-md:hidden" },
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services", hide: "max-sm:hidden" },
     { label: "Process", href: "/#process", hide: "max-md:hidden" },
@@ -35,7 +36,7 @@ export const hero = {
   headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
   about:
     "I'm Wasim Pakhtoon, a brand designer and video editor for growing businesses. Identities, edits, social content and print, built to look like one company everywhere it shows up.",
-  availability: "Taking select brand projects",
+  availability: "Open for new projects",
   where: "Brand designer and video editor. @bywasimpakhtoon",
   primaryCta: "Explore selected work",
   featuredWork: [
@@ -80,6 +81,32 @@ export const leadForm = {
   note: "Email only. No calls, no spam. Quotes in USD.",
   success: "Thanks. I'll email you a package, a price and a timeline.",
   error: "That didn't send. Please email me directly at",
+} as const;
+
+/** The scroll story after the hero, taken from the "Let's Create Together" carousel (post 01). */
+export const story = {
+  hello: {
+    label: "Hello",
+    heading: "I'm Wasim.",
+    body: ["A brand designer and video editor.", "I help businesses look as good as they are."],
+    image: { src: "/images/story/lens.webp", alt: "A camera lens on black, black and white", width: 1080, height: 680 },
+  },
+  edit: {
+    label: "Where I started",
+    heading: "It Started In The Edit.",
+    intro: "Video editing was my first job. It taught me how people watch:",
+    points: [
+      { title: "They decide in seconds", note: "The first frame does the selling" },
+      { title: "They remember the look", note: "Not the caption" },
+      { title: "They trust consistency", note: "Same feel, every post" },
+    ],
+  },
+  shift: {
+    label: "The shift",
+    heading: ["Great Videos.", "Forgettable Brands."],
+    body: "I kept editing strong content for brands that looked like everyone else. So I designed the brand too.",
+    image: { src: "/images/story/film.webp", alt: "A strip of film beside a marble cube on black, black and white", width: 1080, height: 560 },
+  },
 } as const;
 
 export const strip = {
@@ -370,26 +397,26 @@ export const work = {
 };
 
 export const services = {
-  label: "Services",
-  heading: "Four Services, Fixed Scope.",
+  label: "What I do",
+  heading: "One Look. Every Post.",
   intro:
     "Priced in USD per package, never hourly. Scope and revision rounds are agreed in writing before work starts.",
   items: [
     {
       name: "Brand identity",
-      summary: "Logo, colour, type and a brand guidelines PDF.",
+      summary: "Logo / Colour / Type / Guidelines",
     },
     {
       name: "Video editing",
-      summary: "Edits for reels, ads and brand videos, cut to the same look as the rest of your brand.",
+      summary: "Reels / Hooks / Pacing / Captions",
     },
     {
       name: "Social content",
-      summary: "Carousels, covers and banners built from your brand rules.",
+      summary: "Carousels / Reel covers / Stories",
     },
     {
       name: "Print-ready design",
-      summary: "Business cards, ID cards, flyers, banners and more, with correct sizes and bleed.",
+      summary: "Business cards / Flyers / Banners",
     },
   ],
   addOns: [] as string[],
@@ -424,11 +451,12 @@ export const process = {
 } as const;
 
 export const contact = {
-  label: "Contact",
+  label: "Open for new projects",
   heading: "Let's Build",
-  headingMuted: "Your Brand.",
+  headingMuted: "Yours.",
   intro:
-    "Send your business name, where your branding stands today and what you need. I'll reply with a package, a price and a timeline.",
+    "DM \"PROJECT\" on Instagram and I'll reply with next steps. Or email your business name, where your branding stands today and what you need, and I'll reply with a package, a price and a timeline.",
+  dm: { label: "DM \"PROJECT\"", note: "Brand identity + video editing" },
 } as const;
 
 export const footer = {
