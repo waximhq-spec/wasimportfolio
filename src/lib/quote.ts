@@ -18,7 +18,7 @@ export type ScopedService = keyof typeof SCOPE_OPTIONS;
 
 export const TIMELINES = ["As soon as possible", "In 2 to 4 weeks", "Flexible"] as const;
 /** Budget ranges the client picks from, in USD. */
-export const BUDGETS = ["Under 500", "500 to 1,500", "1,500 to 5,000", "5,000+", "Not sure yet"] as const;
+export const BUDGETS = ["Under 150", "150 to 400", "400 to 1,000", "1,000+", "Not sure yet"] as const;
 
 export const LIMITS = { name: 80, email: 254, business: 120, link: 200, projectMin: 10, project: 600 } as const;
 
@@ -99,4 +99,5 @@ export function validate(v: QuoteInput): QuoteErrors {
   return e;
 }
 
-export const hasErrors = (e: QuoteErrors) => Object.keys(e).length > 0;
+/** True when any error message is set (cleared errors are left as undefined, or an empty list). */
+export const hasErrors = (e: QuoteErrors) => Object.values(e).some((v) => (Array.isArray(v) ? v.length > 0 : Boolean(v)));

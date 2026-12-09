@@ -16,20 +16,73 @@ import {
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const card =
-  "flex min-h-14 cursor-pointer items-center justify-between gap-4 border border-hairline px-4 py-3.5 text-[17px] leading-snug transition-colors duration-200 hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ink";
 const field =
-  "mt-2 block min-h-14 w-full border border-hairline bg-paper px-4 text-[17px] text-ink placeholder:text-muted focus:border-ink focus:outline-2 focus:outline-offset-3 focus:outline-ink aria-[invalid=true]:border-ink";
+  "mt-1 block min-h-14 w-full border-0 border-b border-hairline bg-transparent px-0 pb-2 pt-3 text-[clamp(18px,1.6vw,22px)] text-ink placeholder:text-muted transition-colors duration-200 hover:border-ink focus:border-ink focus:shadow-[0_1px_0_0_var(--color-ink)] focus:outline-none aria-[invalid=true]:border-ink aria-[invalid=true]:shadow-[0_1px_0_0_var(--color-ink)]";
+
+const DESCRIPTIONS: Record<string, string> = {
+  "Brand identity": "Logo, colour, type, guidelines",
+  "Video editing": "Reels, hooks, pacing, captions",
+  "Social content": "Carousels, covers, Stories",
+  "Print design": "Cards, flyers, banners",
+  "Not sure yet": "I'll suggest what fits",
+};
+
+/** A selectable card: a real checkbox or radio (visually hidden) with a square marker. */
+function Choice({
+  type,
+  name,
+  value,
+  checked,
+  onChange,
+  describedBy,
+  desc,
+  big,
+  className = "",
+}: {
+  type: "checkbox" | "radio";
+  name: string;
+  value: string;
+  checked: boolean;
+  onChange: (on: boolean) => void;
+  describedBy?: string;
+  desc?: string;
+  big?: boolean;
+  className?: string;
+}) {
+  return (
+    <label
+      className={`group relative flex cursor-pointer items-start gap-4 border border-hairline px-5 transition-colors duration-200 hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ink ${big ? "min-h-28 py-5" : "min-h-16 items-center py-4"} ${className}`}
+    >
+      <input
+        type={type}
+        name={name}
+        value={value}
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        aria-describedby={describedBy}
+        className="sr-only"
+      />
+      <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center border border-current ${big ? "mt-0.5" : ""}`}>
+        <span className="size-2.5 scale-0 bg-current transition-transform duration-200 group-has-[:checked]:scale-100" />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[18px] leading-snug font-medium tracking-[-0.01em]">{value}</span>
+        {desc && <span className="mt-1 block text-[15px] leading-snug text-muted group-has-[:checked]:text-muted-dark">{desc}</span>}
+      </span>
+    </label>
+  );
+}
 
 /** One numbered step: "01" label, a legend and its content. */
-function Step({ n, title, hint, error, errorId, children }: { n: string; title: string; hint?: string; error?: string; errorId: string; children: ReactNode }) {
+function Step({ n, title, hint, error, errorId, done, children }: { n: string; title: string; hint?: string; error?: string; errorId: string; done?: boolean; children: ReactNode }) {
   return (
-    <fieldset className="m-0 grid min-w-0 gap-x-(--g) gap-y-6 border-0 border-t border-hairline p-0 pt-8 pb-12 sm:grid-cols-[88px_minmax(0,1fr)]">
-      <span aria-hidden="true" className="text-[15px] font-medium tracking-[0.04em] text-muted tabular-nums">
-        {n}
-      </span>
+    <fieldset className="m-0 grid min-w-0 gap-x-(--g) gap-y-6 border-0 border-t border-hairline p-0 pt-8 pb-14 sm:grid-cols-[88px_minmax(0,1fr)]">
+      <div aria-hidden="true" className="max-sm:flex max-sm:items-center max-sm:gap-3">
+        <span className={`text-[15px] font-medium tracking-[0.04em] tabular-nums transition-colors duration-300 ${done ? "text-ink" : "text-muted"}`}>{n}</span>
+        <span className={`block h-0.5 w-8 transition-colors duration-300 sm:mt-3 ${done ? "bg-ink" : "bg-hairline"}`} />
+      </div>
       <div className="min-w-0">
-        <legend className="float-left w-full p-0 text-[clamp(24px,2.4vw,32px)] leading-tight font-medium tracking-[-0.02em]">
+        <legend className="float-left w-full p-0 text-[clamp(26px,2.8vw,38px)] leading-tight font-medium tracking-[-0.025em]">
           <span className="sr-only">Step {n}: </span>
           {title}
         </legend>
@@ -89,6 +142,7 @@ export function QuoteForm() {
   const [budget, setBudget] = useState("");
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [filled, setFilled] = useState(false);
   const [serverError, setServerError] = useState("");
 
   useEffect(() => {
@@ -180,30 +234,42 @@ export function QuoteForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Request a quote">
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      onChange={(e) => {
+        // Marks step 05 as done once the about-you fields are valid
+        const fd = new FormData(e.currentTarget);
+        const v = validate(
+          normalise({ name: fd.get("name"), email: fd.get("email"), business: fd.get("business"), link: fd.get("link"), project: fd.get("project") }),
+        );
+        setFilled(!v.name && !v.email && !v.business && !v.link && !v.project);
+      }}
+      noValidate
+      aria-label="Request a quote"
+    >
       {/* 01 */}
-      <Step n="01" title="What do you need?" hint="Choose all that apply." error={errors.services} errorId={id("services-error")}>
+      <Step n="01" done={services.length > 0} title="What do you need?" hint="Choose all that apply." error={errors.services} errorId={id("services-error")}>
         <div className="grid gap-3 sm:grid-cols-2">
-          {SERVICES.map((s) => (
-            <label key={s} className={card}>
-              <input
-                type="checkbox"
-                name="services"
-                value={s}
-                checked={services.includes(s)}
-                onChange={(e) => toggleService(s, e.target.checked)}
-                aria-describedby={errors.services ? id("services-error") : undefined}
-                className="sr-only"
-              />
-              <span>{s}</span>
-              <span aria-hidden="true" className="mono">{services.includes(s) ? "Selected" : ""}</span>
-            </label>
+          {SERVICES.map((sv) => (
+            <Choice
+              key={sv}
+              type="checkbox"
+              name="services"
+              value={sv}
+              big
+              className={sv === "Not sure yet" ? "sm:col-span-2" : ""}
+              desc={DESCRIPTIONS[sv]}
+              checked={services.includes(sv)}
+              onChange={(on) => toggleService(sv, on)}
+              describedBy={errors.services ? id("services-error") : undefined}
+            />
           ))}
         </div>
       </Step>
 
       {/* 02 */}
-      <Step n="02" title="Scope" hint={scoped.length ? "One choice for each service." : undefined} error={errors.scope} errorId={id("scope-error")}>
+      <Step n="02" done={scoped.length > 0 && scoped.every((x) => !!scope[x])} title="Scope" hint={scoped.length ? "One choice for each service." : undefined} error={errors.scope} errorId={id("scope-error")}>
         {scoped.length === 0 ? (
           <p className="text-muted">
             {services.includes("Not sure yet")
@@ -219,21 +285,18 @@ export function QuoteForm() {
                   <p className="mono mb-3 text-muted">{s}</p>
                   <div className="grid gap-3">
                     {SCOPE_OPTIONS[s].map((o) => (
-                      <label key={o} className={card}>
-                        <input
-                          type="radio"
-                          name={`scope-${s}`}
-                          value={o}
-                          checked={scope[s] === o}
-                          onChange={() => {
-                            setScope((cur) => ({ ...cur, [s]: o }));
-                            setErrors((e) => ({ ...e, scope: undefined, scopeMissing: e.scopeMissing?.filter((x) => x !== s) }));
-                          }}
-                          aria-describedby={errors.scope ? id("scope-error") : undefined}
-                          className="sr-only"
-                        />
-                        <span>{o}</span>
-                      </label>
+                      <Choice
+                        key={o}
+                        type="radio"
+                        name={`scope-${s}`}
+                        value={o}
+                        checked={scope[s] === o}
+                        onChange={() => {
+                          setScope((cur) => ({ ...cur, [s]: o }));
+                          setErrors((e) => ({ ...e, scope: undefined, scopeMissing: e.scopeMissing?.filter((x) => x !== s) }));
+                        }}
+                        describedBy={errors.scope ? id("scope-error") : undefined}
+                      />
                     ))}
                   </div>
                 </div>
@@ -244,53 +307,47 @@ export function QuoteForm() {
       </Step>
 
       {/* 03 */}
-      <Step n="03" title="Timeline" error={errors.timeline} errorId={id("timeline-error")}>
+      <Step n="03" done={!!timeline} title="Timeline" error={errors.timeline} errorId={id("timeline-error")}>
         <div role="radiogroup" aria-label="Timeline" className="grid gap-3 sm:grid-cols-3">
           {TIMELINES.map((t) => (
-            <label key={t} className={card}>
-              <input
-                type="radio"
-                name="timeline"
-                value={t}
-                checked={timeline === t}
-                onChange={() => {
-                  setTimeline(t);
-                  clearError("timeline");
-                }}
-                aria-describedby={errors.timeline ? id("timeline-error") : undefined}
-                className="sr-only"
-              />
-              <span>{t}</span>
-            </label>
+            <Choice
+              key={t}
+              type="radio"
+              name="timeline"
+              value={t}
+              checked={timeline === t}
+              onChange={() => {
+                setTimeline(t);
+                clearError("timeline");
+              }}
+              describedBy={errors.timeline ? id("timeline-error") : undefined}
+            />
           ))}
         </div>
       </Step>
 
       {/* 04 */}
-      <Step n="04" title="Budget range" hint="In USD." error={errors.budget} errorId={id("budget-error")}>
-        <div role="radiogroup" aria-label="Budget range in USD" className="grid gap-3 sm:grid-cols-2">
+      <Step n="04" done={!!budget} title="Budget range" hint="In USD. A rough range is fine." error={errors.budget} errorId={id("budget-error")}>
+        <div role="radiogroup" aria-label="Budget range in USD" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {BUDGETS.map((b) => (
-            <label key={b} className={card}>
-              <input
-                type="radio"
-                name="budget"
-                value={b}
-                checked={budget === b}
-                onChange={() => {
-                  setBudget(b);
-                  clearError("budget");
-                }}
-                aria-describedby={errors.budget ? id("budget-error") : undefined}
-                className="sr-only"
-              />
-              <span>{b}</span>
-            </label>
+            <Choice
+              key={b}
+              type="radio"
+              name="budget"
+              value={b}
+              checked={budget === b}
+              onChange={() => {
+                setBudget(b);
+                clearError("budget");
+              }}
+              describedBy={errors.budget ? id("budget-error") : undefined}
+            />
           ))}
         </div>
       </Step>
 
       {/* 05 */}
-      <Step n="05" title="About you" errorId={id("about-error")}>
+      <Step n="05" done={filled} title="About you" errorId={id("about-error")}>
         <div className="grid gap-6">
           <div className="grid gap-6 sm:grid-cols-2">
             <Text id={id("name")} label="Name" error={errors.name}>
@@ -319,7 +376,7 @@ export function QuoteForm() {
           <Text id={id("project")} label="Your project in one or two lines" error={errors.project}>
             <textarea id={id("project")} name="project" rows={4} maxLength={LIMITS.project + 1} required
               aria-invalid={errors.project ? true : undefined} aria-describedby={errors.project ? `${id("project")}-error` : undefined}
-              onChange={() => clearError("project")} className={`${field} min-h-32 py-3.5 leading-snug`} />
+              onChange={() => clearError("project")} className={`${field} min-h-28 resize-y leading-snug`} />
           </Text>
         </div>
       </Step>
@@ -339,7 +396,7 @@ export function QuoteForm() {
           </p>
         )}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <button type="submit" disabled={status === "sending"} className="btn btn-dark w-full justify-center disabled:opacity-60 sm:w-auto">
+          <button type="submit" disabled={status === "sending"} className="btn btn-dark min-h-14 w-full justify-center px-8 text-[17px] disabled:opacity-60 sm:w-auto">
             {status === "sending" ? "Sending…" : "Request my quote"}
             <span aria-hidden="true">→</span>
           </button>
