@@ -15,9 +15,9 @@ export function Hero() {
     // Top padding leaves room for the fixed pill nav (SiteNav)
     <header
       id="top"
-      className="on-light relative flex min-h-svh flex-col bg-paper px-(--m) pt-20 text-ink sm:pt-24"
+      className="on-light relative flex min-h-svh flex-col bg-paper pt-20 text-ink sm:pt-24"
     >
-      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 content-center items-center gap-x-(--g) gap-y-10 py-6 sm:py-[clamp(20px,4svh,48px)] lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14">
+      <div className="wrap grid w-full flex-1 grid-cols-1 content-center items-center gap-x-(--g) gap-y-10 py-6 sm:py-[clamp(20px,4svh,48px)] lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14">
         {/* Left column: portrait, availability, location, editorial headline, intro & CTAs */}
         <div className="flex flex-col lg:col-span-6">
           <div className="flex items-center gap-4 sm:gap-5">

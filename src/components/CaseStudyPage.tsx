@@ -94,7 +94,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
     <div className="on-light min-h-svh bg-paper text-ink">
       <SiteNav current="Work" />
 
-      <main className="mx-auto w-full max-w-[1200px] px-(--m) pt-24 sm:pt-32">
+      <main className="wrap w-full pt-24 sm:pt-32">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <Link
             href="/#work"
@@ -228,7 +228,7 @@ export function CaseStudyPage({ item }: { item: CaseWithPage }) {
         </Link>
       </main>
 
-      <footer className="mx-auto mt-16 w-full max-w-[1200px] px-(--m)">
+      <footer className="wrap mt-16 w-full">
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-hairline py-8 text-sm text-muted">
           <span>
             © {new Date().getFullYear()} {site.name}
