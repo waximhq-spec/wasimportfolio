@@ -84,7 +84,7 @@ export function Hello() {
         </span>
       }
     >
-      <div className="mt-auto">
+      <div>
         <h2 id="h-hello" data-reveal className={display}>
           {h.heading}
         </h2>

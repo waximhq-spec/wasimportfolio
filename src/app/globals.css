@@ -298,9 +298,14 @@
 [data-stack] > main {
   display: contents;
 }
+/* Only "I'm Wasim." pins, so "It Started In The Edit." slides over it. Everything else scrolls
+   normally; all panels are positioned so later ones paint above the pinned one. */
 [data-stack] > main > section,
 [data-stack] > main > header,
 [data-stack] > footer {
+  position: relative;
+}
+[data-stack] > main > section#about {
   position: sticky;
   top: var(--stick, 0px);
 }
