@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // One static page, no server features: export plain HTML/CSS/JS to `out/`.
-  output: "export",
-  // The default image optimizer needs a server. Images are pre-sized in /public instead.
+  // Pages are still pre-rendered at build time. The quote form's API route (src/app/api/quote)
+  // runs as a Vercel serverless function, so this is no longer a plain `output: "export"` site.
+  // Images are pre-sized in /public, so the image optimizer is not used.
   images: { unoptimized: true },
   turbopack: {
     rules: {

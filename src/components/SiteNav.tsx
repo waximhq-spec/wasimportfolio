@@ -35,6 +35,7 @@ export function SiteNav({ current }: { current?: string }) {
           })}
           <Link
             href={nav.cta.href}
+            aria-current={current === nav.cta.label ? "page" : undefined}
             className="ml-2 flex min-h-11 items-center whitespace-nowrap bg-ink px-4 text-sm font-medium text-paper no-underline transition-colors hover:bg-black"
           >
             {nav.cta.label} <span aria-hidden="true" className="ml-2">→</span>
