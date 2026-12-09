@@ -7,13 +7,13 @@ export function Marquee({ words }: { words: readonly string[] }) {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div className="marquee flex items-stretch border-b border-line" data-paused={paused}>
+    <div className="marquee flex items-stretch border-b border-hairline" data-paused={paused}>
       <div className="flex-1 overflow-hidden whitespace-nowrap" aria-hidden="true">
         <div className="marquee-track inline-flex py-[22px]">
           {[...words, ...words].map((word, i) => (
             <span
               key={i}
-              className="inline-flex items-center gap-12 pr-12 font-display text-[clamp(22px,2.4vw,34px)] leading-none font-medium text-[#5d615a] after:size-1.5 after:rounded-full after:bg-[#5d615a] after:content-['']"
+              className="inline-flex items-center gap-12 pr-12 text-[clamp(22px,2.4vw,34px)] leading-none font-bold tracking-[-0.02em] text-muted after:size-1.5 after:rounded-full after:bg-accent after:content-['']"
             >
               {word}
             </span>
@@ -24,7 +24,7 @@ export function Marquee({ words }: { words: readonly string[] }) {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-pressed={paused}
-        className="mono min-h-11 min-w-20 cursor-pointer border-0 border-l border-solid border-line bg-transparent px-4 text-muted transition-colors hover:text-off-white motion-reduce:hidden"
+        className="mono min-h-11 min-w-20 cursor-pointer border-0 border-l border-solid border-hairline bg-transparent px-4 text-muted transition-colors hover:text-ink motion-reduce:hidden"
       >
         {paused ? "Play" : "Pause"}
         <span className="sr-only"> scrolling list of services</span>

@@ -1,34 +1,35 @@
 @import "tailwindcss";
 
 /*
-  Monochrome foundation (black, white and neutral greys) with a single blue accent (#1A73E8).
+  Wasim Fayaz brand design system v2.
+  White canvas, near-black ink, grey support text and ONE accent: deep navy #0B2F8A.
+  Accent is for icons, small labels, numbers, one highlighted phrase and links only:
+  never backgrounds, body text or large shapes. No gradients, no shadows, no second colour.
   The default Tailwind palette is removed so only these tokens can be used.
 */
 @theme {
   --color-*: initial;
-  --color-obsidian: #191919;
-  --color-off-white: #f4f5f0;
-  --color-graphite: #2b2e2b;
-  --color-muted: #92978d;
-  --color-raised: #383c38;
-  --color-line: #3f443e;
-  /* Light surfaces */
-  --color-paper: #e9eae4;
-  --color-paper-2: #dcddd6;
+  /* Light (default) */
   --color-white: #ffffff;
-  --color-mist: #f5f5f7; /* soft grey panels on white pages */
-  --color-ink-soft: #4f534c; /* secondary text on light surfaces, 7.4:1 on Off White */
-  --color-ink-mid: #6b6f67; /* large display text only */
-  --color-accent: #1a73e8;
-  --color-accent-hover: #1557b0;
+  --color-surface: #f5f5f7; /* quiet panels and image frames */
+  --color-ink: #1d1d1f; /* headlines, body text */
+  --color-muted: #6e6e73; /* supporting text, captions, numbers */
+  --color-hairline: #d2d2d7; /* thin dividers only, never text */
+  --color-accent: #0b2f8a; /* the one accent */
+  /* Dark version */
+  --color-black: #000000;
+  --color-surface-dark: #1c1c1e;
+  --color-ink-dark: #f5f5f7;
+  --color-muted-dark: #a1a1a6;
+  --color-hairline-dark: #38383a;
+  --color-accent-dark: #8fa8ff;
   --color-transparent: transparent;
   --color-current: currentColor;
 
   --radius-*: initial;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  /* Larger, softer corners for case study panels */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-xl: 16px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
@@ -38,15 +39,15 @@
   --default-transition-timing-function: var(--ease-brand);
   --default-transition-duration: 200ms;
 
-  /* 4px spacing scale (Tailwind default: 1 unit = 4px) */
+  /* 8px grid (Tailwind unit = 4px, so use even steps) */
   --spacing: 4px;
 }
 
 @theme inline {
   --font-*: initial;
-  --font-display: var(--font-space-grotesk), "Inter", system-ui, sans-serif;
+  /* One typeface only: Inter (SF Pro where the system has it is not used, to keep one look) */
+  --font-display: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 /* Grid: 12 / 24 / 64 desktop, 8 / 24 / 40 tablet, 4 / 16 / 20 mobile */
@@ -54,7 +55,7 @@
   --m: 20px;
   --g: 16px;
   --cols: 4;
-  color-scheme: dark;
+  color-scheme: light;
 }
 @media (min-width: 40rem) {
   :root {
@@ -76,14 +77,15 @@
   padding-inline: var(--m);
 }
 
-/* Plex Mono label: the only place uppercase and letter-spacing are allowed */
+/* Eyebrow label (e.g. BRAND DESIGN): Inter SemiBold, the only place uppercase and letter-spacing are allowed.
+   Colour is set where it is used: text-accent for section labels, text-muted for meta. */
 @utility mono {
-  font-family: var(--font-mono);
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 12px;
   line-height: 16px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 @layer base {
@@ -94,8 +96,8 @@
   }
   body {
     margin: 0;
-    background: var(--color-obsidian);
-    color: var(--color-off-white);
+    background: var(--color-white);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.5;
@@ -106,20 +108,25 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
-  /* Focus ring: white on dark surfaces, black on light ones */
+  /* Focus ring: navy on light surfaces, light navy on dark ones */
   :focus-visible {
-    outline: 2px solid var(--color-off-white);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
   .on-light :focus-visible {
-    outline-color: var(--color-obsidian);
+    outline-color: var(--color-accent);
   }
   .on-dark :focus-visible {
-    outline-color: var(--color-off-white);
+    outline-color: var(--color-accent-dark);
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-white);
   }
 }
 
@@ -149,26 +156,39 @@
   .btn:hover svg {
     translate: 2px -2px;
   }
+  .btn {
+    border-radius: var(--radius-full);
+  }
+  /* Primary: ink pill on light surfaces */
   .btn-dark {
-    background: var(--color-obsidian);
-    color: var(--color-off-white);
+    background: var(--color-ink);
+    color: var(--color-white);
   }
   .btn-dark:hover {
-    background: var(--color-graphite);
+    background: var(--color-black);
   }
+  /* Primary on dark surfaces */
   .btn-light {
-    background: var(--color-off-white);
-    color: var(--color-obsidian);
+    background: var(--color-ink-dark);
+    color: var(--color-ink);
   }
   .btn-light:hover {
     background: var(--color-white);
   }
-  .btn-accent {
-    background: var(--color-accent);
-    color: var(--color-white);
+  /* Secondary: hairline outline */
+  .btn-ghost {
+    border-color: var(--color-hairline);
+    color: var(--color-ink);
   }
-  .btn-accent:hover {
-    background: var(--color-accent-hover);
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+  .on-dark .btn-ghost {
+    border-color: var(--color-hairline-dark);
+    color: var(--color-ink-dark);
+  }
+  .on-dark .btn-ghost:hover {
+    border-color: var(--color-ink-dark);
   }
 }
 
@@ -228,10 +248,13 @@
   transition: color 250ms var(--ease-brand);
 }
 .js .statement .w {
-  color: #4a4d48;
+  color: var(--color-hairline);
 }
 .js .statement .w.on {
-  color: var(--color-off-white);
+  color: var(--color-ink);
+}
+.js .statement .w.hl.on {
+  color: var(--color-accent);
 }
 
 /* Marquee */
@@ -268,7 +291,10 @@
     scale: none !important;
   }
   .js .statement .w {
-    color: var(--color-off-white);
+    color: var(--color-ink);
+  }
+  .js .statement .w.hl {
+    color: var(--color-accent);
   }
   .lift:hover {
     translate: none !important;

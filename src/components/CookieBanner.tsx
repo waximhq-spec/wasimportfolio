@@ -57,22 +57,22 @@ export function CookieBanner() {
   return (
     <aside
       aria-label="Cookie consent"
-      className="on-dark fixed inset-x-4 bottom-4 z-50 rounded-md border border-line bg-obsidian p-4 text-off-white shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[380px]"
+      className="on-light fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-hairline bg-white p-5 text-ink sm:right-auto sm:bottom-6 sm:left-6 sm:max-w-[380px]"
     >
-      <span className="mono block text-muted">{cookieConsent.label}</span>
-      <p className="mt-2 text-sm leading-relaxed text-off-white/90">{cookieConsent.body}</p>
+      <span className="mono block text-accent">{cookieConsent.label}</span>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{cookieConsent.body}</p>
       <div className="mt-4 flex items-center gap-2">
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="min-h-10 flex-1 cursor-pointer rounded-xs bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+          className="min-h-10 flex-1 cursor-pointer rounded-full bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-black"
         >
           {cookieConsent.accept}
         </button>
         <button
           type="button"
           onClick={() => choose("declined")}
-          className="min-h-10 flex-1 cursor-pointer rounded-xs border border-line bg-transparent px-4 text-sm font-medium text-off-white transition-colors hover:border-off-white"
+          className="min-h-10 flex-1 cursor-pointer rounded-full border border-hairline bg-transparent px-4 text-sm font-medium text-ink transition-colors hover:border-ink"
         >
           {cookieConsent.decline}
         </button>

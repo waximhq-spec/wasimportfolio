@@ -1,7 +1,7 @@
 # Wasim Fayaz — portfolio
 
 Next.js (App Router) + TypeScript + Tailwind CSS v4. Fully static: `next build` exports plain HTML/CSS/JS to `out/`.
-Monochrome black and white design. Case studies have their own pages at `/work/[slug]`.
+Styled to the Wasim Fayaz brand design system v2: white canvas, near-black ink, grey support text, one deep navy accent (#0B2F8A), Inter only with Bold headlines. Case studies have their own pages at `/work/[slug]`.
 
 ## Commands
 
@@ -21,15 +21,16 @@ Import the repo in Vercel (framework preset: Next.js) and deploy. No environment
 | What | Where |
 | --- | --- |
 | All copy, links and project list | `src/content/site.ts` |
-| Brand tokens (colours, fonts, radii, easing, grid) | `src/app/globals.css` (`@theme`) |
-| Fonts (Space Grotesk, Inter, IBM Plex Mono) | `src/app/layout.tsx` via `next/font/google` |
+| Brand tokens (colours, fonts, radii, easing, grid) | `src/app/globals.css` (`@theme`): `white`, `surface`, `ink`, `muted`, `hairline`, `accent`, plus `-dark` versions |
+| Font (Inter only) | `src/app/layout.tsx` via `next/font/google` |
 | Motion (hero entrance, scroll reveal, statement words, parallax) | `src/components/PageMotion.tsx` + bottom of `globals.css` |
 | Sections | `src/components/*` |
 | Case study pages (`/work/zerogrid`, `/work/cinmach`) | content in each case's `showcase` in `src/content/site.ts`, layout in `src/components/CaseStudyPage.tsx` |
 | Portrait | `public/images/portrait.jpg` |
 
 The default Tailwind colour palette is switched off, so only brand colours exist as utilities
-(`bg-obsidian`, `text-off-white`, `bg-lime`, `text-lime-ink`, `border-line`, ...).
+(`bg-white`, `bg-surface`, `text-ink`, `text-muted`, `border-hairline`, `text-accent`, `bg-black`, `text-ink-dark`, ...).
+Accent rule: navy only for icons, small labels, numbers, one highlighted phrase and links. Never backgrounds, body text or large shapes.
 
 ## Lead form
 

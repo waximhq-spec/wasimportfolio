@@ -101,6 +101,8 @@ export const tools = {
 
 export const statement = {
   lead: "Strong brands come from clear rules, not just nice visuals.",
+  /** Words in `lead` set in the navy accent (the one highlighted phrase) */
+  highlight: ["clear", "rules"],
   rest: "Every logo, post and template I design is built to look like the same company, wherever it shows up.",
   body: "Identity, social media and brand kits, from first concept to final files.",
   bodyMuted: "Built for small businesses that are growing.",

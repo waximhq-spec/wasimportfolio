@@ -3,12 +3,12 @@ import { ToolIcon } from "./icons";
 
 export function Tools() {
   return (
-    <section id="tools" aria-labelledby="h-tools" className="border-b border-line bg-obsidian text-off-white">
+    <section id="tools" aria-labelledby="h-tools" className="on-dark bg-black text-ink-dark">
       <div className="wrap flex flex-col gap-3 py-4 sm:gap-5 sm:py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
         <div data-reveal className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="mono text-muted sm:hidden">{tools.labelMobile}</span>
-          <span className="mono hidden text-muted sm:inline">{tools.labelDesktop}</span>
-          <h2 id="h-tools" className="hidden text-lg leading-tight font-medium tracking-[-0.01em] text-off-white sm:inline">
+          <span className="mono text-accent-dark sm:hidden">{tools.labelMobile}</span>
+          <span className="mono hidden text-accent-dark sm:inline">{tools.labelDesktop}</span>
+          <h2 id="h-tools" className="hidden text-lg leading-tight font-semibold tracking-[-0.01em] text-ink-dark sm:inline">
             {tools.heading}
           </h2>
         </div>
@@ -24,14 +24,14 @@ export function Tools() {
             >
               <span
                 title={tool.name}
-                className="text-off-white/90 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:text-white lg:group-hover:translate-y-0"
+                className="text-ink-dark/90 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:text-white lg:group-hover:translate-y-0"
               >
                 <ToolIcon id={tool.id} className="size-6 sm:size-7" />
               </span>
-              <span className="mt-1 max-w-full truncate text-[10px] leading-tight text-muted transition-colors duration-200 group-hover:text-off-white sm:hidden">
+              <span className="mt-1 max-w-full truncate text-[10px] leading-tight text-muted-dark transition-colors duration-200 group-hover:text-white sm:hidden">
                 {tool.short}
               </span>
-              <span className="mt-1.5 hidden text-xs leading-tight text-muted transition-colors duration-200 group-hover:text-off-white sm:block lg:mt-0 lg:text-sm">
+              <span className="mt-1.5 hidden text-xs leading-tight text-muted-dark transition-colors duration-200 group-hover:text-white sm:block lg:mt-0 lg:text-sm">
                 {tool.name}
               </span>
             </li>
