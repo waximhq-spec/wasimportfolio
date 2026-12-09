@@ -74,9 +74,9 @@ export function Hero() {
             {hero.about}
           </p>
 
-          <div data-reveal style={delay(".42s")} className="mt-9 flex items-center gap-3 sm:mt-10">
+          <div data-reveal style={delay(".42s")} className="mt-9 flex flex-wrap items-center gap-3 sm:mt-10">
             {/* Phones: the nav CTA is inside the menu, so the hero carries it. Larger screens have it in the nav. */}
-            <Link href={nav.cta.href} className="btn btn-dark flex-1 justify-center sm:hidden">
+            <Link href={nav.cta.href} className="btn btn-dark flex-1 justify-center gap-2 px-3.5 text-[15px] min-[380px]:px-5 min-[380px]:text-base sm:hidden">
               {nav.cta.label}
               <span aria-hidden="true">→</span>
             </Link>

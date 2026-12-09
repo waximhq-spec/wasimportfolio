@@ -21,7 +21,7 @@ export function IconLinks({ links, dark, className = "" }: { links: IconLink[]; 
               aria-label={external ? `${l.label} (opens in a new tab)` : l.label}
               title={l.label}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className={`grid size-11 place-items-center border no-underline transition-colors duration-200 ${tone}`}
+              className={`grid size-11 max-[379px]:size-10 place-items-center border no-underline transition-colors duration-200 ${tone}`}
             >
               {l.id === "email" ? <MailIcon className="size-[19px]" /> : <BrandIcon id={l.id} className="size-[18px]" />}
             </a>
