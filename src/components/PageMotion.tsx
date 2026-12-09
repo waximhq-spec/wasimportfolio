@@ -31,7 +31,7 @@ export function PageMotion() {
     }
 
     // Scroll reveal. Sections stack (see StackScroll), so an element only reveals once
-    // its own section has slid fully into place, and then once it is itself on screen.
+    // its own section has slid most of the way up (top quarter of the screen), and then once it is itself on screen.
     const panelOf = (el: Element) =>
       el.closest<HTMLElement>("[data-stack] main > header, [data-stack] main > section, [data-stack] > footer");
     let pending = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]")).map((el) => ({
@@ -44,7 +44,7 @@ export function PageMotion() {
       // The last sections can't reach the top of the screen, so the page end counts as landed
       const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 2;
       pending = pending.filter(({ el, panel }) => {
-        const landed = !panel || atEnd || panel.getBoundingClientRect().top <= 1;
+        const landed = !panel || atEnd || panel.getBoundingClientRect().top <= vh * 0.25;
         const r = el.getBoundingClientRect();
         const visible = r.top < vh * 0.92 && r.bottom > 0;
         if (landed && visible) {
