@@ -81,11 +81,11 @@ export function Hello() {
   );
 }
 
-/** 03 · "It Started In The Edit." Dark, headline then a numbered hairline list. */
+/** 03 · "It Started In The Edit." Light, headline then a numbered hairline list. */
 export function Edit() {
   const e = story.edit;
   return (
-    <Slide id="started" number="03" label={e.label} dark labelledBy="h-edit">
+    <Slide id="started" number="03" label={e.label} labelledBy="h-edit">
       <div className="grid grid-cols-1 gap-x-(--g) gap-y-12 lg:grid-cols-12">
         <div data-reveal className="lg:col-span-6">
           <h2 id="h-edit" className={display}>
@@ -93,18 +93,18 @@ export function Edit() {
             <br />
             In The Edit.
           </h2>
-          <p className="mt-8 max-w-[34ch] text-[clamp(18px,1.8vw,26px)] leading-[1.4] text-muted-dark">{e.intro}</p>
+          <p className="mt-8 max-w-[34ch] text-[clamp(18px,1.8vw,26px)] leading-[1.4] text-muted">{e.intro}</p>
         </div>
         <ol className="m-0 list-none p-0 lg:col-span-5 lg:col-start-8 lg:self-end">
           {e.points.map((p, i) => (
-            <li key={p.title} data-reveal style={delay(`${i * 0.08}s`)} className="border-t border-hairline-dark last:border-b">
+            <li key={p.title} data-reveal style={delay(`${i * 0.08}s`)} className="border-t border-hairline last:border-b">
               <div className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline py-7">
-                <span className="text-[15px] font-medium tracking-[0.04em] text-muted-dark tabular-nums">
+                <span className="text-[15px] font-medium tracking-[0.04em] text-muted tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <h3 className="text-[clamp(24px,2.4vw,34px)] leading-tight tracking-[-0.015em]">{p.title}</h3>
-                  <p className="mt-1 text-muted-dark">{p.note}</p>
+                  <p className="mt-1 text-muted">{p.note}</p>
                 </div>
               </div>
             </li>
@@ -115,18 +115,18 @@ export function Edit() {
   );
 }
 
-/** 04 · "Great Videos. Forgettable Brands." Light, three stacked lines, the last two fade to muted. */
+/** 04 · "Great Videos. Forgettable Brands." Dark, three stacked lines, the last two fade to muted. */
 export function Shift() {
   const s = story.shift;
   return (
-    <Slide id="shift" number="04" label={s.label} labelledBy="h-shift">
+    <Slide id="shift" number="04" label={s.label} dark labelledBy="h-shift">
       <div className="mt-auto grid grid-cols-1 gap-x-(--g) gap-y-8 lg:grid-cols-12 lg:items-end">
         <h2 id="h-shift" data-reveal className={`${display} lg:col-span-8`}>
           <span className="block">{s.heading[0]}</span>
-          <span className="block text-muted">{s.heading[1]}</span>
-          <span className="block text-muted">{s.heading[2]}</span>
+          <span className="block text-muted-dark">{s.heading[1]}</span>
+          <span className="block text-muted-dark">{s.heading[2]}</span>
         </h2>
-        <p data-reveal style={delay(".08s")} className="max-w-[36ch] text-[clamp(18px,1.8vw,26px)] leading-[1.4] text-muted lg:col-span-4">
+        <p data-reveal style={delay(".08s")} className="max-w-[36ch] text-[clamp(18px,1.8vw,26px)] leading-[1.4] text-muted-dark lg:col-span-4">
           {s.body}
         </p>
       </div>
