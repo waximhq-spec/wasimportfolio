@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { hero, nav, site, work } from "@/content/site";
-import { Product3D } from "./Product3D";
+import { hero, nav, site } from "@/content/site";
+import { HeroVideo } from "./HeroVideo";
 import { IconLinks } from "./IconLinks";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
@@ -91,15 +91,15 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right column: the interactive 3D bottles */}
+        {/* Right column: the 14-second promo */}
         <aside
-          aria-label="Interactive 3D product"
+          aria-label="Promo video"
           data-reveal
           style={delay(".45s")}
           className="flex flex-col border border-hairline p-3.5 sm:p-4 lg:col-span-6"
         >
           <div className="flex items-center justify-between gap-2 px-0.5 pb-3.5">
-            <span className="mono text-muted">{hero.product.label}</span>
+            <span className="mono text-muted">{hero.video.label}</span>
             <Link
               href="/#work"
               className="mono inline-flex items-center gap-1.5 text-ink no-underline transition-colors hover:text-muted"
@@ -107,12 +107,7 @@ export function Hero() {
               Selected work <span aria-hidden="true">↓</span>
             </Link>
           </div>
-          <Product3D
-            model={work.product3d.model}
-            poster={work.product3d.poster}
-            alt={work.product3d.alt}
-            labels={work.product3d.showLabels}
-          />
+          <HeroVideo src={hero.video.src} poster={hero.video.poster} />
         </aside>
       </div>
     </header>
