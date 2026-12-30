@@ -27,6 +27,7 @@ export function HeroVideo({
     if (!v) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setCalm(reduce);
+    setPlaying(!v.paused); // autoplay can start before React attaches onPlay
     if (reduce) return;
     // Pause when scrolled away
     const io = new IntersectionObserver(([e]) => {
