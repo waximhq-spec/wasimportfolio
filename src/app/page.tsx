@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { PageMotion } from "@/components/PageMotion";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
+import { social } from "@/content/site";
 import { Social } from "@/components/Social";
 import { SiteNav } from "@/components/SiteNav";
 import { Edit, Hello, Shift } from "@/components/Story";
@@ -22,7 +23,7 @@ export default function Home() {
       <div data-stack>
         <main>
           <Hero />
-          <Social />
+          {social.show && <Social />}
           <Work />
           <Hello />
           <Edit />

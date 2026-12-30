@@ -501,6 +501,8 @@ export const cookieConsent = {
 export type SocialPost = { id: string; kind: "carousel" | "post"; title: string; thumb: string; slides: { src: string; alt: string }[] };
 const sp = (f: string) => `/images/social/${f}.webp`;
 export const social = {
+  /** Set to true to show the Humuss Beauty section after the hero. Hidden until Humuss agrees. */
+  show: false,
   label: "Social media design",
   heading: "Colour, Composed.",
   intro: "An Instagram redesign I proposed to Humuss Beauty: three carousels and three single posts.",
