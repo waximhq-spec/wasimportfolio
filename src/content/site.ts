@@ -197,6 +197,8 @@ const driveAd = (id: string, alt: string): WorkImage => ({
 
 // Check you have permission to show each client's work publicly before adding images.
 export const work = {
+  /** Heading, case study cards and "More projects". Set to true to bring them back. */
+  showCases: false,
   label: "Selected work",
   heading: "Brands Built to Stay Consistent.",
   moreLabel: "More projects",

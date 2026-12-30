@@ -11,8 +11,10 @@ const otherProjects = (work.cases as CaseStudy[]).filter((c) => !c.showcase);
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="h-work" className="on-light border-t border-hairline bg-paper text-ink">
+    <section id="work" aria-label={work.label} className="on-light border-t border-hairline bg-paper text-ink">
       <div className="wrap py-[clamp(96px,12vw,176px)]">
+        {work.showCases && (
+          <>
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <span className="mono text-muted">{work.label}</span>
@@ -59,9 +61,12 @@ export function Work() {
           ))}
         </ul>
 
+          </>
+        )}
+
         {/* Motion graphics: a tall video beside a short note */}
-        <div id="motion" data-reveal className="mt-16 lg:mt-24">
-          <div className="grid grid-cols-1 gap-8 border-t border-hairline pt-8 md:grid-cols-12 md:gap-(--g)">
+        <div id="motion" data-reveal className={work.showCases ? "mt-16 lg:mt-24" : ""}>
+          <div className="grid grid-cols-1 gap-8 pt-8 md:grid-cols-12 md:gap-(--g)">
             <div className="mx-auto w-full max-w-[340px] border border-hairline p-2 md:col-span-5 md:mx-0 lg:col-span-4">
               <HeroVideo
                 src={work.motion.src}
@@ -100,6 +105,8 @@ export function Work() {
           </div>
         </div>
 
+        {work.showCases && (
+          <>
         {/* Other projects: plain rows, clearly not links */}
         {otherProjects.length > 0 && (
           <div data-reveal className="mt-16 lg:mt-24">
@@ -120,6 +127,8 @@ export function Work() {
               ))}
             </ul>
           </div>
+        )}
+          </>
         )}
       </div>
     </section>
