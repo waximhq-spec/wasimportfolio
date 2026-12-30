@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { HeroVideo } from "./HeroVideo";
+import { Product3D } from "./Product3D";
 import { casePages } from "@/content/cases";
 import { work, type CaseStudy } from "@/content/site";
 
@@ -9,8 +11,10 @@ const otherProjects = (work.cases as CaseStudy[]).filter((c) => !c.showcase);
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="h-work" className="on-light bg-paper text-ink">
+    <section id="work" aria-label={work.label} className="on-light border-t border-hairline bg-paper text-ink">
       <div className="wrap py-[clamp(96px,12vw,176px)]">
+        {work.showCases && (
+          <>
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <span className="mono text-muted">{work.label}</span>
@@ -57,6 +61,52 @@ export function Work() {
           ))}
         </ul>
 
+          </>
+        )}
+
+        {/* Motion graphics: a tall video beside a short note */}
+        <div id="motion" data-reveal className={work.showCases ? "mt-16 lg:mt-24" : ""}>
+          <div className="grid grid-cols-1 gap-8 pt-8 md:grid-cols-12 md:gap-(--g)">
+            <div className="mx-auto w-full max-w-[340px] border border-hairline p-2 md:col-span-5 md:mx-0 lg:col-span-4">
+              <HeroVideo
+                src={work.motion.src}
+                poster={work.motion.poster}
+                className="aspect-[9/16]"
+                label={work.motion.alt}
+              />
+            </div>
+            <div className="flex flex-col justify-center md:col-span-7 lg:col-span-6 lg:col-start-6">
+              <span className="mono text-muted">{work.motion.label}</span>
+              <h3 className="mt-2 text-[clamp(26px,2.6vw,34px)] leading-tight tracking-[-0.01em]">{work.motion.heading}</h3>
+              <p className="mt-4 max-w-[44ch] text-muted">{work.motion.note}</p>
+              <dl className="m-0 mt-8 grid max-w-[44ch] grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-hairline pt-5">
+                {work.motion.facts.map(([k, v]) => (
+                  <div key={k} className="contents">
+                    <dt className="mono text-muted">{k}</dt>
+                    <dd className="m-0">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        {/* One live 3D product */}
+        <div id="product-3d" data-reveal className="mt-16 lg:mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
+            <div>
+              <span className="mono text-muted">{work.product3d.label}</span>
+              <h3 className="mt-2 text-[clamp(26px,2.6vw,34px)] leading-tight tracking-[-0.01em]">{work.product3d.heading}</h3>
+            </div>
+            <p className="max-w-[44ch] text-muted">{work.product3d.note}</p>
+          </div>
+          <div className="mt-6 border border-hairline p-2">
+            <Product3D model="/3d/qayrum_bottle.glb" poster="/3d/qayrum_poster.webp" alt={work.product3d.alt} />
+          </div>
+        </div>
+
+        {work.showCases && (
+          <>
         {/* Other projects: plain rows, clearly not links */}
         {otherProjects.length > 0 && (
           <div data-reveal className="mt-16 lg:mt-24">
@@ -77,6 +127,8 @@ export function Work() {
               ))}
             </ul>
           </div>
+        )}
+          </>
         )}
       </div>
     </section>

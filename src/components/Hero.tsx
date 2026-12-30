@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { hero, nav, site } from "@/content/site";
-import { ArrowUpRight } from "./icons";
+import { HeroVideo } from "./HeroVideo";
 import { IconLinks } from "./IconLinks";
 
 const delay = (d: string) => ({ "--d": d }) as CSSProperties;
@@ -91,60 +91,23 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right column: Selected work showcase centerpiece */}
+        {/* Right column: the 14-second promo */}
         <aside
-          aria-label="Selected work showcase"
+          aria-label="Promo video"
           data-reveal
           style={delay(".45s")}
           className="flex flex-col border border-hairline p-3.5 sm:p-4 lg:col-span-6"
         >
-          <div className="flex items-center justify-between gap-2 px-0.5">
-            <span className="mono text-muted">Selected work</span>
+          <div className="flex items-center justify-between gap-2 px-0.5 pb-3.5">
+            <span className="mono text-muted">{hero.video.label}</span>
             <Link
               href="/#work"
               className="mono inline-flex items-center gap-1.5 text-ink no-underline transition-colors hover:text-muted"
             >
-              All projects <span aria-hidden="true">↓</span>
+              Selected work <span aria-hidden="true">↓</span>
             </Link>
           </div>
-
-          <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5">
-            {hero.featuredWork.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="group flex flex-col overflow-hidden border border-hairline bg-paper no-underline transition-colors duration-250 hover:border-ink"
-              >
-                <div className="relative aspect-[4/5] overflow-hidden bg-ink">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    preload
-                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 92vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col justify-between gap-3 p-3 sm:p-3.5">
-                  <span className="mono text-[11px] text-muted">{item.category}</span>
-                  <div className="flex items-end justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="block truncate text-base leading-tight font-medium tracking-[-0.01em] text-ink">
-                        {item.name}
-                      </span>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-paper transition-[transform,background-color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-black"
-                    >
-                      <ArrowUpRight className="size-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-
+          <HeroVideo src={hero.video.src} poster={hero.video.poster} />
         </aside>
       </div>
     </header>

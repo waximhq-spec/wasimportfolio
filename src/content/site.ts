@@ -5,10 +5,10 @@
 
 export const site = {
   name: "Wasim Pakhtoon",
-  role: "Brand designer and video editor",
-  title: "Wasim Pakhtoon — Brand Design and Video Editing",
+  role: "Brand & Motion Designer",
+  title: "Wasim Pakhtoon — Brand & Motion Designer",
   description:
-    "Brand designer and video editor for growing businesses: brand identity, video editing, social content and print-ready design.",
+    "Brand & Motion Designer for growing businesses: brand identity, social design, product motion promos, video and 3D product visuals.",
   /** Shown as the hero superscript, e.g. ('26) */
   year: 2026,
 
@@ -34,8 +34,13 @@ export const nav = {
 
 export const hero = {
   headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
-  about: "Brand design and video editing for growing businesses.",
+  about: "Brand identity, social design and product motion promos.",
   availability: "Open for new projects",
+  video: {
+    label: "Promo · 14 s",
+    src: "/video/hero-three-seconds.mp4",
+    poster: "/video/hero-three-seconds.jpg",
+  },
   featuredWork: [
     {
       name: "ZeroGrid",
@@ -57,7 +62,7 @@ export const hero = {
     },
   ],
   scopeLabel: "Fixed-scope USD",
-  scopeValue: "Identity · Video · Social · Print",
+  scopeValue: "Identity · Video · Social · Print · 3D",
 } as const;
 
 /**
@@ -72,7 +77,7 @@ export const leadForm = {
   emailLabel: "Work email",
   emailPlaceholder: "you@work.com",
   needLabel: "What do you need?",
-  needs: ["Brand identity", "Video editing", "Social content", "Print-ready design", "Not sure yet"],
+  needs: ["Brand identity", "Video editing", "Social content", "Print-ready design", "3D product visuals", "Not sure yet"],
   submit: "Get my quote",
   submitShort: "Get quote",
   note: "Email only. No calls, no spam. Quotes in USD.",
@@ -105,7 +110,7 @@ export const story = {
 } as const;
 
 export const strip = {
-  left: "Brand · Video · Social · Print",
+  left: "Brand · Video · Social · Print · 3D",
   right: "Fixed price · USD",
 } as const;
 
@@ -126,7 +131,7 @@ export const tools = {
 export const statement = {
   lead: "Strong brands come from clear rules, not just nice visuals.",
   rest: "Every logo, post and template I design is built to look like the same company, wherever it shows up.",
-  body: "Brand identity, video editing, social content and print, from first concept to final files.",
+  body: "Brand identity, video, social content, print and 3D product visuals, from first concept to final files.",
   bodyMuted: "Built for growing businesses.",
 } as const;
 
@@ -135,6 +140,7 @@ export const marqueeWords = [
   "Video editing",
   "Social content",
   "Print-ready design",
+  "3D product visuals",
   "Brand guidelines",
   "Carousels and covers",
 ] as const;
@@ -191,11 +197,33 @@ const driveAd = (id: string, alt: string): WorkImage => ({
 
 // Check you have permission to show each client's work publicly before adding images.
 export const work = {
+  /** Heading, case study cards and "More projects". Set to true to bring them back. */
+  showCases: false,
   label: "Selected work",
   heading: "Brands Built to Stay Consistent.",
   moreLabel: "More projects",
   moreNote: "Case study coming soon",
   intro: "Recent brand and social projects.",
+  motion: {
+    label: "Motion graphics",
+    heading: "ZeroGrid. A heat pump in three steps.",
+    note: "A 22-second vertical explainer: Fan, Line, Warm, then the logo.",
+    src: "/video/zerogrid-heat-pump.mp4",
+    poster: "/video/zerogrid-heat-pump.jpg",
+    alt: "ZeroGrid motion graphic, 22 seconds, vertical: the Line step shows an indoor unit joined to an outdoor unit by one line",
+    facts: [
+      ["Client", "ZeroGrid"],
+      ["Piece", "Heat pump explainer"],
+      ["Format", "Vertical, 22 s"],
+      ["My role", "Motion graphics"],
+    ] as [string, string][],
+  },
+  product3d: {
+    label: "3D product",
+    heading: "QAYRUM. Move your cursor over the bottle.",
+    note: "A product model you can turn, lift and look around, built for a brand's website.",
+    alt: "QAYRUM perfume bottle, 3D render on a warm grey studio background",
+  },
   cases: [
     {
       name: "ZeroGrid",
@@ -401,11 +429,15 @@ export const services = {
     },
     {
       name: "Video editing",
-      summary: "Reels and short videos",
+      summary: "Reels, promos and short videos",
     },
     {
       name: "Social content",
       summary: "Posts, carousels and covers",
+    },
+    {
+      name: "3D product visuals",
+      summary: "Product models, stills and loops, or an interactive model for your site",
     },
     {
       name: "Print design",
@@ -442,12 +474,12 @@ export const contact = {
   heading: "Let's Build",
   headingMuted: "Yours.",
   intro: "Tell me about your project. I reply within 24 hours.",
-  dm: { label: "DM \"PROJECT\"", note: "Brand identity + video editing" },
+  dm: { label: "DM \"PROJECT\"", note: "Brand identity, video and 3D" },
   cta: { label: "Get a quote", href: "/project#start" },
 } as const;
 
 export const footer = {
-  left: "Brand designer and video editor",
+  left: "Brand & Motion Designer",
   right: "@bywasimpakhtoon",
 } as const;
 
@@ -460,4 +492,85 @@ export const cookieConsent = {
   body: "This site uses essential cookies and collects the email you share in the quote form only to send your project estimate.",
   accept: "Accept",
   decline: "Decline",
+} as const;
+
+/**
+ * Social design section, straight after the hero: a redesign proposed to Humuss Beauty (not a confirmed client job).
+ * Product photography, packs and logo belong to Humuss: keep the photo credit visible and do not call this client work unless Wasim says they accepted.
+ */
+export type SocialPost = { id: string; kind: "carousel" | "post"; title: string; thumb: string; slides: { src: string; alt: string }[] };
+const sp = (f: string) => `/images/social/${f}.webp`;
+export const social = {
+  /** Set to true to show the Humuss Beauty section after the hero. Hidden until Humuss agrees. */
+  show: false,
+  label: "Social media design",
+  heading: "Colour, Composed.",
+  intro: "An Instagram redesign I proposed to Humuss Beauty: three carousels and three single posts.",
+  note: "Product photos: Humuss Beauty",
+  open: "View",
+  close: "Close",
+  prev: "Previous slide",
+  next: "Next slide",
+  posts: [
+    {
+      id: "routine",
+      kind: "carousel",
+      title: "Cleanse. Hydrate. Protect.",
+      thumb: sp("routine-thumb"),
+      slides: [
+        { src: sp("routine-1"), alt: "Three Humuss tester bottles, Berry Breeze, Sun-sational and Hello Hydration, on a wooden ledge by a pool, with the headline Cleanse. Hydrate. Protect." },
+        { src: sp("routine-2"), alt: "Slide 2 of 5: Berry Breeze cleanser on ice and mulberries, headline A gentle cleanse, twice a day." },
+        { src: sp("routine-3"), alt: "Slide 3 of 5: Hello Hydration moisturiser on yellow, headline Hydrate on damp skin." },
+        { src: sp("routine-4"), alt: "Slide 4 of 5: Sun-sational sunscreen on a sky background, headline Sunscreen goes last." },
+        { src: sp("routine-5"), alt: "Slide 5 of 5: Morning and night routine shown as four product tiles on navy." },
+      ],
+    },
+    {
+      id: "defence",
+      kind: "post",
+      title: "5-in-1 defence.",
+      thumb: sp("defence-thumb"),
+      slides: [{ src: sp("defence"), alt: "Humuss Absolut Defence fluid sunscreen bottle on a white background with the headline 5-in-1 defence." }],
+    },
+    {
+      id: "niacinamide",
+      kind: "carousel",
+      title: "Dry skin and niacinamide?",
+      thumb: sp("niacinamide-thumb"),
+      slides: [
+        { src: sp("niacinamide-1"), alt: "Glow'O Clock serum bottle splashing into blue water, headline Dry skin and niacinamide? Yes, with a plan." },
+        { src: sp("niacinamide-2"), alt: "Slide 2 of 5: two cards on blue, Dry skin and Dehydrated, headline Dry is not the same as dehydrated." },
+        { src: sp("niacinamide-3"), alt: "Slide 3 of 5: four coloured steps, cleanse, serum, moisturiser, sunscreen, headline Water below, water above." },
+        { src: sp("niacinamide-4"), alt: "Slide 4 of 5: a simple week-by-week plan on navy, headline Start slowly." },
+        { src: sp("niacinamide-5"), alt: "Slide 5 of 5: Glow'O Clock serum bottle in water." },
+      ],
+    },
+    {
+      id: "pumpkin",
+      kind: "post",
+      title: "Pumpkin seed stem cells.",
+      thumb: sp("pumpkin-thumb"),
+      slides: [{ src: sp("pumpkin"), alt: "Barrier Boost face cleanser tube on a peach gel swirl with the headline Pumpkin seed stem cells." }],
+    },
+    {
+      id: "smog",
+      kind: "carousel",
+      title: "Grey sky, more breakouts?",
+      thumb: sp("smog-thumb"),
+      slides: [
+        { src: sp("smog-1"), alt: "Humuss Hello Hydration and Berry Breeze tubes on a pink background, headline Grey sky, more breakouts?" },
+        { src: sp("smog-2"), alt: "Slide 2 of 5: a numbered list on lilac, headline Smog can make skin's job harder." },
+        { src: sp("smog-3"), alt: "Slide 3 of 5: four small cards on blush, headline Signs to notice." },
+        { src: sp("smog-4"), alt: "Slide 4 of 5: Hello Hydration tube among blue spheres, headline Moisturise, even if oily." },
+        { src: sp("smog-5"), alt: "Slide 5 of 5: Absolut Defence sunscreen bottle on white, headline Then protect from UV." },
+      ],
+    },
+    {
+      id: "brand-line",
+      kind: "post",
+      title: "Skincare you'll actually finish.",
+      thumb: sp("brand-line-thumb"),
+      slides: [{ src: sp("brand-line"), alt: "Moon Kissed serum bottle standing in moonlit water with the headline Skincare you'll actually finish." }],
+    },
+  ] satisfies SocialPost[],
 } as const;
