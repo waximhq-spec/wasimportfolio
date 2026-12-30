@@ -221,7 +221,7 @@ export const work = {
   product3d: {
     label: "3D product",
     heading: "Three Bottles. Turn Them By Hand.",
-    note: "A 3D product shot you can turn, built for a brand's website.",
+    note: "A 3D product shot you can turn, made for product pages.",
     /** Pre-rendered frames: public/3d/turn/f_00.webp ... Made with a placeholder name (NOOR), no real brand. */
     dir: "/3d/turn",
     count: 33,
