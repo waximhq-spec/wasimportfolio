@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Product3D } from "./Product3D";
 import { casePages } from "@/content/cases";
 import { work, type CaseStudy } from "@/content/site";
 
@@ -56,6 +57,20 @@ export function Work() {
             </li>
           ))}
         </ul>
+
+        {/* One live 3D product */}
+        <div id="product-3d" data-reveal className="mt-16 lg:mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
+            <div>
+              <span className="mono text-muted">{work.product3d.label}</span>
+              <h3 className="mt-2 text-[clamp(26px,2.6vw,34px)] leading-tight tracking-[-0.01em]">{work.product3d.heading}</h3>
+            </div>
+            <p className="max-w-[44ch] text-muted">{work.product3d.note}</p>
+          </div>
+          <div className="mt-6 border border-hairline p-2">
+            <Product3D model="/3d/qayrum_bottle.glb" poster="/3d/qayrum_poster.webp" alt={work.product3d.alt} />
+          </div>
+        </div>
 
         {/* Other projects: plain rows, clearly not links */}
         {otherProjects.length > 0 && (

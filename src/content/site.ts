@@ -5,10 +5,10 @@
 
 export const site = {
   name: "Wasim Pakhtoon",
-  role: "Brand designer and video editor",
-  title: "Wasim Pakhtoon — Brand Design and Video Editing",
+  role: "Brand designer, video editor and 3D product artist",
+  title: "Wasim Pakhtoon — Brand Design, Video and 3D Product Visuals",
   description:
-    "Brand designer and video editor for growing businesses: brand identity, video editing, social content and print-ready design.",
+    "Brand designer, video editor and 3D product artist for growing businesses: brand identity, video, social content, print-ready design and 3D product visuals.",
   /** Shown as the hero superscript, e.g. ('26) */
   year: 2026,
 
@@ -34,8 +34,13 @@ export const nav = {
 
 export const hero = {
   headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
-  about: "Brand design and video editing for growing businesses.",
+  about: "Brand design, video and 3D product visuals for growing businesses.",
   availability: "Open for new projects",
+  video: {
+    label: "Promo · 14 s",
+    src: "/video/hero-three-seconds.mp4",
+    poster: "/video/hero-three-seconds.jpg",
+  },
   featuredWork: [
     {
       name: "ZeroGrid",
@@ -57,7 +62,7 @@ export const hero = {
     },
   ],
   scopeLabel: "Fixed-scope USD",
-  scopeValue: "Identity · Video · Social · Print",
+  scopeValue: "Identity · Video · Social · Print · 3D",
 } as const;
 
 /**
@@ -72,7 +77,7 @@ export const leadForm = {
   emailLabel: "Work email",
   emailPlaceholder: "you@work.com",
   needLabel: "What do you need?",
-  needs: ["Brand identity", "Video editing", "Social content", "Print-ready design", "Not sure yet"],
+  needs: ["Brand identity", "Video editing", "Social content", "Print-ready design", "3D product visuals", "Not sure yet"],
   submit: "Get my quote",
   submitShort: "Get quote",
   note: "Email only. No calls, no spam. Quotes in USD.",
@@ -105,7 +110,7 @@ export const story = {
 } as const;
 
 export const strip = {
-  left: "Brand · Video · Social · Print",
+  left: "Brand · Video · Social · Print · 3D",
   right: "Fixed price · USD",
 } as const;
 
@@ -126,7 +131,7 @@ export const tools = {
 export const statement = {
   lead: "Strong brands come from clear rules, not just nice visuals.",
   rest: "Every logo, post and template I design is built to look like the same company, wherever it shows up.",
-  body: "Brand identity, video editing, social content and print, from first concept to final files.",
+  body: "Brand identity, video, social content, print and 3D product visuals, from first concept to final files.",
   bodyMuted: "Built for growing businesses.",
 } as const;
 
@@ -135,6 +140,7 @@ export const marqueeWords = [
   "Video editing",
   "Social content",
   "Print-ready design",
+  "3D product visuals",
   "Brand guidelines",
   "Carousels and covers",
 ] as const;
@@ -196,6 +202,12 @@ export const work = {
   moreLabel: "More projects",
   moreNote: "Case study coming soon",
   intro: "Recent brand and social projects.",
+  product3d: {
+    label: "3D product",
+    heading: "QAYRUM. Move your cursor over the bottle.",
+    note: "A product model you can turn, lift and look around, built for a brand's website.",
+    alt: "QAYRUM perfume bottle, 3D render on a warm grey studio background",
+  },
   cases: [
     {
       name: "ZeroGrid",
@@ -401,11 +413,15 @@ export const services = {
     },
     {
       name: "Video editing",
-      summary: "Reels and short videos",
+      summary: "Reels, promos and short videos",
     },
     {
       name: "Social content",
       summary: "Posts, carousels and covers",
+    },
+    {
+      name: "3D product visuals",
+      summary: "Product models, stills and loops, or an interactive model for your site",
     },
     {
       name: "Print design",
@@ -442,12 +458,12 @@ export const contact = {
   heading: "Let's Build",
   headingMuted: "Yours.",
   intro: "Tell me about your project. I reply within 24 hours.",
-  dm: { label: "DM \"PROJECT\"", note: "Brand identity + video editing" },
+  dm: { label: "DM \"PROJECT\"", note: "Brand identity, video and 3D" },
   cta: { label: "Get a quote", href: "/project#start" },
 } as const;
 
 export const footer = {
-  left: "Brand designer and video editor",
+  left: "Brand designer, video editor and 3D product artist",
   right: "@bywasimpakhtoon",
 } as const;
 
