@@ -101,7 +101,7 @@ export function Work() {
             <p className="max-w-[44ch] text-muted">{work.product3d.note}</p>
           </div>
           <div className="mt-6 border border-hairline p-2">
-            <Product3D model="/3d/qayrum_bottle.glb" poster="/3d/qayrum_poster.webp" alt={work.product3d.alt} />
+            <Product3D model={work.product3d.model} poster={work.product3d.poster} alt={work.product3d.alt} labels={work.product3d.showLabels} />
           </div>
         </div>
 

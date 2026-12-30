@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * One live 3D bottle (three.js). The library and the 1.6 MB model load only when the card is
+ * Three live 3D bottles (three.js). The library and the model load only when the card is
  * near the screen. The poster shows while loading, without WebGL, or if loading fails.
  */
-export function Product3D({ model, poster, alt }: { model: string; poster: string; alt: string }) {
+export function Product3D({ model, poster, alt, labels = false }: { model: string; poster: string; alt: string; labels?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -29,9 +29,9 @@ export function Product3D({ model, poster, alt }: { model: string; poster: strin
       async ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        const { createBottle } = await import("@/lib/qayrum-viewer.js");
+        const { createTrio } = await import("@/lib/bottle-trio.js");
         if (dead) return;
-        const v = createBottle(el, model, { onReady: () => setReady(true) });
+        const v = createTrio(el, model, { labels, onReady: () => setReady(true) });
         dispose = v.dispose;
         el.addEventListener("bottle-failed", () => setReady(false));
       },
@@ -43,7 +43,7 @@ export function Product3D({ model, poster, alt }: { model: string; poster: strin
       io.disconnect();
       dispose?.();
     };
-  }, [model]);
+  }, [model, labels]);
 
   return (
     <div ref={box} className="relative aspect-video w-full overflow-hidden" style={{ touchAction: "pan-y" }}>

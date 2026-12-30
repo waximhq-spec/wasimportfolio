@@ -220,9 +220,16 @@ export const work = {
   },
   product3d: {
     label: "3D product",
-    heading: "QAYRUM. Move your cursor over the bottle.",
-    note: "A product model you can turn, lift and look around, built for a brand's website.",
-    alt: "QAYRUM perfume bottle, 3D render on a warm grey studio background",
+    heading: "Three Bottles. Move Your Cursor Over Them.",
+    note: "A 3D product model you can turn and open, built for a brand's website.",
+    model: "/3d/perfume-trio.glb",
+    poster: "/3d/perfume-trio-poster.webp",
+    /**
+     * true: the bottles carry the real Calla, Iconic and Reve labels (they include the Lamar Boutique logo).
+     * false: plain white bottles. Lamar has not agreed to appear here, so keep this false until they do.
+     */
+    showLabels: false,
+    alt: "Three white perfume bottles with silver caps in a row, 3D render on a warm grey studio background",
   },
   cases: [
     {
