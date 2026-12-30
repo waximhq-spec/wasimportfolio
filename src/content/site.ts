@@ -202,6 +202,20 @@ export const work = {
   moreLabel: "More projects",
   moreNote: "Case study coming soon",
   intro: "Recent brand and social projects.",
+  motion: {
+    label: "Motion graphics",
+    heading: "ZeroGrid. A heat pump in three steps.",
+    note: "A 22-second vertical explainer: Fan, Line, Warm, then the logo.",
+    src: "/video/zerogrid-heat-pump.mp4",
+    poster: "/video/zerogrid-heat-pump.jpg",
+    alt: "ZeroGrid motion graphic, 22 seconds, vertical: the Line step shows an indoor unit joined to an outdoor unit by one line",
+    facts: [
+      ["Client", "ZeroGrid"],
+      ["Piece", "Heat pump explainer"],
+      ["Format", "Vertical, 22 s"],
+      ["My role", "Motion graphics"],
+    ] as [string, string][],
+  },
   product3d: {
     label: "3D product",
     heading: "QAYRUM. Move your cursor over the bottle.",

@@ -6,7 +6,17 @@ import { useEffect, useRef, useState } from "react";
  * The 14-second "Three Seconds" promo, looping silently in the hero. Starts muted (browsers require it),
  * with a sound switch. With reduced motion it waits on the poster until the visitor presses play.
  */
-export function HeroVideo({ src, poster }: { src: string; poster: string }) {
+export function HeroVideo({
+  src,
+  poster,
+  label = "Fourteen second promo: one post lights up and stops the scroll. You get 3 seconds. Use them.",
+  className = "aspect-video",
+}: {
+  src: string;
+  poster: string;
+  label?: string;
+  className?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
@@ -42,7 +52,7 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
   };
 
   return (
-    <div className="relative aspect-video overflow-hidden bg-black">
+    <div className={`relative overflow-hidden bg-black ${className}`}>
       <video
         ref={ref}
         className="size-full object-cover"
@@ -53,7 +63,7 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
         playsInline
         preload="metadata"
         autoPlay={!calm}
-        aria-label="Fourteen second promo: one post lights up and stops the scroll. You get 3 seconds. Use them."
+        aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onClick={togglePlay}

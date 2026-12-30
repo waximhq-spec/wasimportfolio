@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { HeroVideo } from "./HeroVideo";
 import { Product3D } from "./Product3D";
 import { casePages } from "@/content/cases";
 import { work, type CaseStudy } from "@/content/site";
@@ -57,6 +58,33 @@ export function Work() {
             </li>
           ))}
         </ul>
+
+        {/* Motion graphics: a tall video beside a short note */}
+        <div id="motion" data-reveal className="mt-16 lg:mt-24">
+          <div className="grid grid-cols-1 gap-8 border-t border-hairline pt-8 md:grid-cols-12 md:gap-(--g)">
+            <div className="mx-auto w-full max-w-[340px] border border-hairline p-2 md:col-span-5 md:mx-0 lg:col-span-4">
+              <HeroVideo
+                src={work.motion.src}
+                poster={work.motion.poster}
+                className="aspect-[9/16]"
+                label={work.motion.alt}
+              />
+            </div>
+            <div className="flex flex-col justify-center md:col-span-7 lg:col-span-6 lg:col-start-6">
+              <span className="mono text-muted">{work.motion.label}</span>
+              <h3 className="mt-2 text-[clamp(26px,2.6vw,34px)] leading-tight tracking-[-0.01em]">{work.motion.heading}</h3>
+              <p className="mt-4 max-w-[44ch] text-muted">{work.motion.note}</p>
+              <dl className="m-0 mt-8 grid max-w-[44ch] grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-hairline pt-5">
+                {work.motion.facts.map(([k, v]) => (
+                  <div key={k} className="contents">
+                    <dt className="mono text-muted">{k}</dt>
+                    <dd className="m-0">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
 
         {/* One live 3D product */}
         <div id="product-3d" data-reveal className="mt-16 lg:mt-24">
