@@ -13,7 +13,7 @@ const profiles: IconLink[] = [
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="h-c" className="on-dark bg-black text-ink-dark">
+    <section id="contact" aria-labelledby="h-c" className="on-dark border-t border-hairline-dark bg-black text-ink-dark">
       <div className="wrap grid grid-cols-1 items-end gap-(--g) py-[clamp(112px,13vw,200px)] lg:grid-cols-12">
         <div data-reveal className="lg:col-span-7">
           <span className="mono text-muted-dark">{contact.label}</span>

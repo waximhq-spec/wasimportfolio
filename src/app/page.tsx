@@ -10,8 +10,8 @@ import { Work } from "@/components/Work";
 
 /**
  * The page reads as one story, in the order of the "Let's Create Together" carousel:
- * hero, I'm Wasim, it started in the edit, the shift, one look every post,
- * how a project runs, the work as proof, let's build yours. Sections alternate light and dark,
+ * hero, selected work, I'm Wasim, it started in the edit, the shift, one look every post,
+ * how a project runs, let's build yours. Sections alternate light and dark,
  * and each one slides over the one before it (see StackScroll).
  */
 export default function Home() {
@@ -21,12 +21,12 @@ export default function Home() {
       <div data-stack>
         <main>
           <Hero />
+          <Work />
           <Hello />
           <Edit />
           <Shift />
           <Services />
           <Process />
-          <Work />
           <Contact />
         </main>
         <Footer />

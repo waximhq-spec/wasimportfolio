@@ -11,7 +11,7 @@ const otherProjects = (work.cases as CaseStudy[]).filter((c) => !c.showcase);
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="h-work" className="on-light bg-paper text-ink">
+    <section id="work" aria-labelledby="h-work" className="on-light border-t border-hairline bg-paper text-ink">
       <div className="wrap py-[clamp(96px,12vw,176px)]">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
