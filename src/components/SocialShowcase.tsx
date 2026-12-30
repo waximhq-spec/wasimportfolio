@@ -38,7 +38,7 @@ export function SocialShowcase() {
 
   return (
     <>
-      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-5 lg:grid-cols-3 lg:gap-8">
+      <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6 lg:gap-3">
         {social.posts.map((p, i) => (
           <li key={p.id} data-reveal style={{ "--d": `${(i % 3) * 0.08}s` } as CSSProperties}>
             <button

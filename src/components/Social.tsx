@@ -5,25 +5,25 @@ import { SocialShowcase } from "./SocialShowcase";
 export function Social() {
   return (
     <section id="social" aria-labelledby="h-social" className="on-dark bg-black text-ink-dark">
-      <div className="wrap py-[clamp(96px,12vw,176px)]">
-        <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
+      <div className="wrap py-[clamp(48px,6vw,88px)]">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
               <span className="mono text-muted-dark">{social.label}</span>
               <span className="mono border border-hairline-dark px-2 py-1 text-ink-dark">{social.tag}</span>
             </div>
-            <h2 id="h-social" className="mt-4 max-w-[16ch] text-[clamp(36px,4.6vw,64px)] leading-[1.02] tracking-[-0.02em]">
+            <h2 id="h-social" className="mt-3 max-w-[20ch] text-[clamp(28px,3vw,40px)] leading-[1.05] tracking-[-0.02em]">
               {social.heading}
             </h2>
           </div>
           <p className="max-w-[40ch] text-muted-dark">{social.intro}</p>
         </div>
 
-        <div className="mt-12 lg:mt-16">
+        <div className="mt-7 lg:mt-8">
           <SocialShowcase />
         </div>
 
-        <p data-reveal className="mono mt-10 max-w-[70ch] text-muted-dark">
+        <p data-reveal className="mono mt-6 max-w-[70ch] text-muted-dark">
           {social.note}
         </p>
       </div>
