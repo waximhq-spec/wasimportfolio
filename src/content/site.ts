@@ -36,11 +36,7 @@ export const hero = {
   headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
   about: "Brand identity, social design and product motion promos.",
   availability: "Open for new projects",
-  video: {
-    label: "Promo · 14 s",
-    src: "/video/hero-three-seconds.mp4",
-    poster: "/video/hero-three-seconds.jpg",
-  },
+  product: { label: "3D product · move your cursor" },
   featuredWork: [
     {
       name: "ZeroGrid",
@@ -219,9 +215,6 @@ export const work = {
     ] as [string, string][],
   },
   product3d: {
-    label: "3D product",
-    heading: "Three Bottles. Move Your Cursor Over Them.",
-    note: "A 3D product model you can turn and open, built for a brand's website.",
     model: "/3d/perfume-trio.glb",
     poster: "/3d/perfume-trio-poster.webp",
     /**
