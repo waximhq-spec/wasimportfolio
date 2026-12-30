@@ -5,10 +5,10 @@
 
 export const site = {
   name: "Wasim Pakhtoon",
-  role: "Brand designer, video editor and 3D product artist",
-  title: "Wasim Pakhtoon — Brand Design, Video and 3D Product Visuals",
+  role: "Brand & Motion Designer",
+  title: "Wasim Pakhtoon — Brand & Motion Designer",
   description:
-    "Brand designer, video editor and 3D product artist for growing businesses: brand identity, video, social content, print-ready design and 3D product visuals.",
+    "Brand & Motion Designer for growing businesses: brand identity, social design, product motion promos, video and 3D product visuals.",
   /** Shown as the hero superscript, e.g. ('26) */
   year: 2026,
 
@@ -34,7 +34,7 @@ export const nav = {
 
 export const hero = {
   headlineLines: ["Building Brands", "That Look Like", "They Mean Business."],
-  about: "Brand design, video and 3D product visuals for growing businesses.",
+  about: "Brand identity, social design and product motion promos.",
   availability: "Open for new projects",
   video: {
     label: "Promo · 14 s",
@@ -463,7 +463,7 @@ export const contact = {
 } as const;
 
 export const footer = {
-  left: "Brand designer, video editor and 3D product artist",
+  left: "Brand & Motion Designer",
   right: "@bywasimpakhtoon",
 } as const;
 
