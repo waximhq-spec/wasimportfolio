@@ -493,3 +493,83 @@ export const cookieConsent = {
   accept: "Accept",
   decline: "Decline",
 } as const;
+
+/**
+ * Social design section, straight after the hero. Self-made concept for Humuss Beauty, not a client project.
+ * Product photography, packs and logo belong to Humuss: keep the "Concept" label and this note visible.
+ */
+export type SocialPost = { id: string; kind: "carousel" | "post"; title: string; thumb: string; slides: { src: string; alt: string }[] };
+const sp = (f: string) => `/images/social/${f}.webp`;
+export const social = {
+  label: "Social media design",
+  tag: "Concept",
+  heading: "Colour, Composed.",
+  intro: "A six-post Instagram set for Humuss Beauty: three carousels and three single posts.",
+  note: "Self-made concept, not a client project. Product photography, packs and logo belong to Humuss Beauty.",
+  open: "View",
+  close: "Close",
+  prev: "Previous slide",
+  next: "Next slide",
+  posts: [
+    {
+      id: "routine",
+      kind: "carousel",
+      title: "Cleanse. Hydrate. Protect.",
+      thumb: sp("routine-thumb"),
+      slides: [
+        { src: sp("routine-1"), alt: "Three Humuss tester bottles, Berry Breeze, Sun-sational and Hello Hydration, on a wooden ledge by a pool, with the headline Cleanse. Hydrate. Protect." },
+        { src: sp("routine-2"), alt: "Slide 2 of 5: Berry Breeze cleanser on ice and mulberries, headline A gentle cleanse, twice a day." },
+        { src: sp("routine-3"), alt: "Slide 3 of 5: Hello Hydration moisturiser on yellow, headline Hydrate on damp skin." },
+        { src: sp("routine-4"), alt: "Slide 4 of 5: Sun-sational sunscreen on a sky background, headline Sunscreen goes last." },
+        { src: sp("routine-5"), alt: "Slide 5 of 5: Morning and night routine shown as four product tiles on navy." },
+      ],
+    },
+    {
+      id: "defence",
+      kind: "post",
+      title: "5-in-1 defence.",
+      thumb: sp("defence-thumb"),
+      slides: [{ src: sp("defence"), alt: "Humuss Absolut Defence fluid sunscreen bottle on a white background with the headline 5-in-1 defence." }],
+    },
+    {
+      id: "niacinamide",
+      kind: "carousel",
+      title: "Dry skin and niacinamide?",
+      thumb: sp("niacinamide-thumb"),
+      slides: [
+        { src: sp("niacinamide-1"), alt: "Glow'O Clock serum bottle splashing into blue water, headline Dry skin and niacinamide? Yes, with a plan." },
+        { src: sp("niacinamide-2"), alt: "Slide 2 of 5: two cards on blue, Dry skin and Dehydrated, headline Dry is not the same as dehydrated." },
+        { src: sp("niacinamide-3"), alt: "Slide 3 of 5: four coloured steps, cleanse, serum, moisturiser, sunscreen, headline Water below, water above." },
+        { src: sp("niacinamide-4"), alt: "Slide 4 of 5: a simple week-by-week plan on navy, headline Start slowly." },
+        { src: sp("niacinamide-5"), alt: "Slide 5 of 5: Glow'O Clock serum bottle in water." },
+      ],
+    },
+    {
+      id: "pumpkin",
+      kind: "post",
+      title: "Pumpkin seed stem cells.",
+      thumb: sp("pumpkin-thumb"),
+      slides: [{ src: sp("pumpkin"), alt: "Barrier Boost face cleanser tube on a peach gel swirl with the headline Pumpkin seed stem cells." }],
+    },
+    {
+      id: "smog",
+      kind: "carousel",
+      title: "Grey sky, more breakouts?",
+      thumb: sp("smog-thumb"),
+      slides: [
+        { src: sp("smog-1"), alt: "Humuss Hello Hydration and Berry Breeze tubes on a pink background, headline Grey sky, more breakouts?" },
+        { src: sp("smog-2"), alt: "Slide 2 of 5: a numbered list on lilac, headline Smog can make skin's job harder." },
+        { src: sp("smog-3"), alt: "Slide 3 of 5: four small cards on blush, headline Signs to notice." },
+        { src: sp("smog-4"), alt: "Slide 4 of 5: Hello Hydration tube among blue spheres, headline Moisturise, even if oily." },
+        { src: sp("smog-5"), alt: "Slide 5 of 5: Absolut Defence sunscreen bottle on white, headline Then protect from UV." },
+      ],
+    },
+    {
+      id: "brand-line",
+      kind: "post",
+      title: "Skincare you'll actually finish.",
+      thumb: sp("brand-line-thumb"),
+      slides: [{ src: sp("brand-line"), alt: "Moon Kissed serum bottle standing in moonlit water with the headline Skincare you'll actually finish." }],
+    },
+  ] satisfies SocialPost[],
+} as const;
