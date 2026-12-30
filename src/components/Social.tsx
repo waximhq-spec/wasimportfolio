@@ -8,10 +8,7 @@ export function Social() {
       <div className="wrap py-[clamp(48px,6vw,88px)]">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="mono text-muted-dark">{social.label}</span>
-              <span className="mono border border-hairline-dark px-2 py-1 text-ink-dark">{social.tag}</span>
-            </div>
+            <span className="mono text-muted-dark">{social.label}</span>
             <h2 id="h-social" className="mt-3 max-w-[20ch] text-[clamp(28px,3vw,40px)] leading-[1.05] tracking-[-0.02em]">
               {social.heading}
             </h2>
@@ -23,7 +20,7 @@ export function Social() {
           <SocialShowcase />
         </div>
 
-        <p data-reveal className="mono mt-6 max-w-[70ch] text-muted-dark">
+        <p data-reveal className="mono mt-6 text-muted-dark">
           {social.note}
         </p>
       </div>

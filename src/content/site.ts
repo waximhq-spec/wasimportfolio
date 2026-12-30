@@ -495,17 +495,16 @@ export const cookieConsent = {
 } as const;
 
 /**
- * Social design section, straight after the hero. Self-made concept for Humuss Beauty, not a client project.
- * Product photography, packs and logo belong to Humuss: keep the "Concept" label and this note visible.
+ * Social design section, straight after the hero: a redesign proposed to Humuss Beauty (not a confirmed client job).
+ * Product photography, packs and logo belong to Humuss: keep the photo credit visible and do not call this client work unless Wasim says they accepted.
  */
 export type SocialPost = { id: string; kind: "carousel" | "post"; title: string; thumb: string; slides: { src: string; alt: string }[] };
 const sp = (f: string) => `/images/social/${f}.webp`;
 export const social = {
   label: "Social media design",
-  tag: "Concept",
   heading: "Colour, Composed.",
-  intro: "A six-post Instagram set for Humuss Beauty: three carousels and three single posts.",
-  note: "Self-made concept, not a client project. Product photography, packs and logo belong to Humuss Beauty.",
+  intro: "An Instagram redesign I proposed to Humuss Beauty: three carousels and three single posts.",
+  note: "Product photos: Humuss Beauty",
   open: "View",
   close: "Close",
   prev: "Previous slide",
