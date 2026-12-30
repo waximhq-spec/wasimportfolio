@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { HeroVideo } from "./HeroVideo";
-import { Product3D } from "./Product3D";
+import { BottleTurn } from "./BottleTurn";
 import { casePages } from "@/content/cases";
 import { work, type CaseStudy } from "@/content/site";
 
@@ -101,7 +101,7 @@ export function Work() {
             <p className="max-w-[44ch] text-muted">{work.product3d.note}</p>
           </div>
           <div className="mt-6 border border-hairline p-2">
-            <Product3D model="/3d/qayrum_bottle.glb" poster="/3d/qayrum_poster.webp" alt={work.product3d.alt} />
+            <BottleTurn dir={work.product3d.dir} count={work.product3d.count} alt={work.product3d.alt} />
           </div>
         </div>
 

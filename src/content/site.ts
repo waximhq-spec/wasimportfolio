@@ -220,9 +220,12 @@ export const work = {
   },
   product3d: {
     label: "3D product",
-    heading: "QAYRUM. Move your cursor over the bottle.",
-    note: "A product model you can turn, lift and look around, built for a brand's website.",
-    alt: "QAYRUM perfume bottle, 3D render on a warm grey studio background",
+    heading: "Three Bottles. Turn Them By Hand.",
+    note: "A 3D product shot you can turn, made for product pages.",
+    /** Pre-rendered frames: public/3d/turn/f_00.webp ... Made with a placeholder name (NOOR), no real brand. */
+    dir: "/3d/turn",
+    count: 33,
+    alt: "Three white perfume bottles with silver caps on a dark marble floor, 3D render; move the cursor or drag to turn them",
   },
   cases: [
     {
